@@ -112,9 +112,28 @@ header.shrunk .nav{height:56px;box-shadow:0 10px 28px rgba(60,50,40,.12)}
 .scene-slot .row .slot{width:16%;min-width:96px;aspect-ratio:1/1;font-size:10.5px;padding:6px}
 .slot.sq{aspect-ratio:1/1}
 .slot.wide{aspect-ratio:16/9;margin-bottom:22px}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.intro-grid img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block}
-@media (max-width:640px){.intro-grid{grid-template-columns:1fr}}
+/* 角色介紹（2026-12-02 改成網頁排版的角色卡：一隻一張去背圖加文字，之後換形象只要換圖；棚子與格紋用樣式畫） */
+.crew{margin-top:22px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background-color:#FBF6EC;background-image:linear-gradient(90deg,rgba(169,148,130,.09) 50%,transparent 50%),linear-gradient(rgba(169,148,130,.09) 50%,transparent 50%);background-size:48px 48px}
+.crew-awning{height:30px;background:radial-gradient(circle at 30px 0,#A98E7C 29px,transparent 30px) 0 0/120px 30px repeat-x,radial-gradient(circle at 30px 0,#C9B3A3 29px,transparent 30px) 60px 0/120px 30px repeat-x}
+.crew-head{text-align:center;padding:18px 20px 4px}
+.crew-head h3{font-family:var(--serif);font-weight:600;font-size:1.3em;color:var(--head-ink);letter-spacing:.12em;line-height:1.5}
+.crew-head p{font:600 11.5px/1.6 var(--sans);letter-spacing:.28em;color:var(--muted)}
+.crew-grid{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:26px 16px;padding:14px 24px 34px}
+.crew-card{width:calc((100% - 48px)/4);display:flex;flex-direction:column;align-items:center;text-align:center}
+.crew-pic{width:100%;height:150px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
+.crew-pic img{max-width:86%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.crew-en{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 14px 1px;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 13px/1 var(--sans);letter-spacing:.06em;color:var(--head-ink)}
+.crew-name{margin-top:7px;font-weight:600;font-size:15px;line-height:1.5;color:var(--head-ink)}
+.crew-name i{font-style:normal;font-weight:500;font-size:13px;color:var(--pink-ink);margin-left:8px;padding-left:8px;border-left:1.5px solid var(--line)}
+.crew-lines{margin-top:8px;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.crew-lines span{display:block;white-space:nowrap}
+@media (max-width:820px){.crew-card{width:calc((100% - 32px)/3)}}
+@media (max-width:640px){
+  .crew-grid{gap:24px 12px;padding:12px 14px 28px}
+  .crew-card{width:calc((100% - 12px)/2)}
+  .crew-pic{height:122px;margin-bottom:12px}
+  .crew-lines{font-size:12.5px}
+}
 .feat .media.slot{border-radius:0;min-height:0}
 .contact-slot{width:150px;aspect-ratio:1/1;margin:0 auto 18px;font-size:11px;padding:8px}
 .contact-char{display:block;width:150px;height:auto;margin:0 auto 14px}
@@ -775,7 +794,7 @@ dialog{color:var(--ink)}
   <a class="res r-mochi" href="#work/mail" aria-label="糰糰：懂你工作的信箱小幫手"><img src="assets/res-mochi.webp" alt="" width="700" height="507" decoding="async"><span class="tag">糰糰・信箱小幫手</span></a>
   <a class="res r-kueh" href="#work/catlendar" aria-label="粿粿：Catlendar 貓貓日曆"><img src="assets/res-kueh.webp" alt="" width="688" height="700" decoding="async"><span class="tag">粿粿・Catlendar</span></a>
   <a class="res r-niubao" href="#work/nubao" aria-label="店長大牛：AI 助理牛寶系統"><img src="assets/res-niubao.webp" alt="" width="577" height="700" decoding="async"><span class="tag">大牛・AI 助理</span></a>
-  <a class="res r-katsu" href="#work/course" aria-label="豬排：課程異動申請自動化"><img src="assets/res-katsu.webp" alt="" width="700" height="518" decoding="async"><span class="tag">豬排・課程異動</span></a>
+  <a class="res r-katsu" href="#work/course" aria-label="豬排：課程異動申請自動化"><img src="assets/res-katsu.webp" alt="" width="700" height="516" decoding="async"><span class="tag">豬排・課程異動</span></a>
 </div>
 <div class="legend"><em>點角色，直接看對應的作品</em><a href="#work/mail"><i>No.01</i>懂你工作的信箱小幫手 →</a><a href="#work/catlendar"><i>No.02</i>Catlendar →</a><a href="#work/course"><i>No.03</i>課程異動申請自動化 →</a><a href="#work/nubao"><i>No.04</i>我怎麼管理 AI 助理 →</a></div>
 </div>
@@ -889,9 +908,18 @@ dialog{color:var(--ink)}
       </div>
     </div>
   </div>
-  <div class="intro-grid">
-    <img src="assets/intro-1.webp" alt="角色介紹：大牛 Niubao 店長、糰糰 Mochi 收信員、粿粿 Kueh 細心小管家" width="1200" height="900" loading="lazy" decoding="async">
-    <img src="assets/intro-2.webp?v=2" alt="角色介紹：豬排 Katsu 活力小幫手、五花 Bacon 熱情好朋友、小豬 Pudding 常客" width="1200" height="900" loading="lazy" decoding="async">
+  <div class="crew">
+    <div class="crew-awning" aria-hidden="true"></div>
+    <div class="crew-head"><h3>貓咪咖啡廳</h3><p>角色介紹</p></div>
+    <ul class="crew-grid">
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-niubao.webp" alt="大牛拿著布擦杯子" width="577" height="700" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Niubao</span><b class="crew-name">大牛<i>店長</i></b><p class="crew-lines"><span>腦袋裡總有新點子</span><span>把繁瑣慢慢變成簡單</span><span>認真做好每一件小事</span><span>也努力把日子過得喜歡</span></p></li>
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-mochi.webp" alt="糰糰趴在信封堆上打瞌睡" width="700" height="507" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Mochi</span><b class="crew-name">糰糰<i>收信員</i></b><p class="crew-lines"><span>軟軟一團，最愛睡覺</span><span>看似偷懶，其實信都看完</span><span>信封堆就是專屬小床</span><span>被吵醒，也假裝沒聽到</span></p></li>
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-kueh.webp" alt="淺灰色的粿粿翻著桌曆" width="688" height="700" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Kueh</span><b class="crew-name">粿粿<i>細心小管家</i></b><p class="crew-lines"><span>記性超好，做事一絲不苟</span><span>帳不能差，日期不能錯</span><span>小帳本和桌曆隨身帶</span><span>數字對不上，就再算一次</span></p></li>
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-katsu.webp" alt="卡其色的豬排往前衝" width="700" height="516" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Katsu</span><b class="crew-name">豬排<i>活力小幫手</i></b><p class="crew-lines"><span>反應超快，永遠肚子餓</span><span>一有動靜就第一個到</span><span>耳朵豎直，尾巴翹高高</span><span>才等三秒，就開始繞圈</span></p></li>
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-pop.webp" alt="小圓耳的幼貓米花站著微笑" width="574" height="700" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Pop</span><b class="crew-name">米花<i>新來的小學徒</i></b><p class="crew-lines"><span>剛來報到，什麼都想學</span><span>看到新東西眼睛就發亮</span><span>便利貼和場記板不離手</span><span>做完一件，就自己打個勾</span></p></li>
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-bacon.webp" alt="五花舉手打招呼" width="678" height="700" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Bacon</span><b class="crew-name">五花<i>熱情好朋友</i></b><p class="crew-lines"><span>親切話多，走到哪都熱鬧</span><span>記得每位常客愛喝什麼</span><span>沒人說話，就自己接著聊</span><span>最喜歡翹著腳招手</span></p></li>
+      <li class="crew-card"><div class="crew-pic"><img src="assets/res-pig.webp" alt="小豬雙手捧著熱咖啡" width="568" height="654" loading="lazy" decoding="async"></div><span class="crew-en" lang="en">Pudding</span><b class="crew-name">小豬<i>常客</i></b><p class="crew-lines"><span>咖啡廳的熱面孔</span><span>最愛找個位子慢慢坐</span><span>雙手捧著熱熱的咖啡</span><span>陪大家度過悠閒午後</span></p></li>
+    </ul>
   </div>
 </section>
 </main>
