@@ -58,6 +58,9 @@ header.shrunk .nav{height:56px;box-shadow:0 10px 28px rgba(60,50,40,.12)}
 .nav-links{display:flex;gap:4px;font-size:13.5px;letter-spacing:.1em}
 .nav-links a{color:var(--ink);padding:10px 10px;border-radius:10px;white-space:nowrap}
 .nav-links a:hover{color:var(--pink-ink)}
+.nav-links a.on{color:var(--pink-ink);font-weight:600}
+/* 手機的區段導覽：桌機藏起來，手機在頁首膠囊下面排一排 */
+.m-jump{display:none}
 .passport{display:none;align-items:center;gap:6px;height:28px;padding:0 12px 2px;border-radius:999px;background:var(--pink-50);color:var(--pink-ink);font-size:.8em;font-weight:700;white-space:nowrap}
 .passport.on{display:inline-flex}
 
@@ -86,7 +89,7 @@ header.shrunk .nav{height:56px;box-shadow:0 10px 28px rgba(60,50,40,.12)}
 .btn.copied{border-color:var(--pink);color:var(--pink-ink);background:var(--pink-50)}
 .tlink{color:var(--head-ink);font-weight:600;border-bottom:1.5px solid var(--head-ink);padding-bottom:2px;font-size:15px}
 .scene{margin:8px auto 0;border-radius:20px;overflow:hidden;line-height:0;background:#DDEBF5}
-/* 咖啡廳場景：背景圖＋五隻可點的角色（百分比定位，手機只留中間三隻） */
+/* 咖啡廳場景：背景圖＋四隻可點的角色（百分比定位，手機四隻都在） */
 .cafe{position:relative;margin:8px auto 0;border-radius:20px;overflow:hidden;aspect-ratio:1660/948;background:#FBF4EC}
 .cafe-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
 .cafe .res{position:absolute;bottom:3.5%;display:block;line-height:0;transition:transform .22s;filter:drop-shadow(0 10px 10px rgba(80,60,40,.14))}
@@ -98,8 +101,8 @@ header.shrunk .nav{height:56px;box-shadow:0 10px 28px rgba(60,50,40,.12)}
 @media (max-width:640px){
   .cafe{aspect-ratio:4/3;border-radius:0;margin:8px -24px 0}
   .cafe-bg{object-position:center 70%}
-  .cafe .r-mochi{display:none}
-  .cafe .r-kueh{left:3%;width:30%}.cafe .r-niubao{left:35%;width:30%}.cafe .r-katsu{left:64%;width:35%}
+  .cafe .r-mochi{left:0;width:27%;bottom:3%}
+  .cafe .r-kueh{left:26%;width:23%}.cafe .r-niubao{left:48%;width:24%}.cafe .r-katsu{left:70%;width:30%}
   .cafe .res .tag{display:none}
 }
 /* 待放圖規格框（她定：只寫規格，內容她自己安排；圖到了整個換成 <img> 或場景） */
@@ -192,6 +195,7 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .kpi span{font-size:14px;color:var(--muted)}
 .feat .txt{font-size:15px;color:var(--ink)}
 .feat .meta{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.pill-award{background:var(--butter);color:#6B4E1F}
 .pill{display:inline-flex;align-items:center;height:26px;padding:0 12px 2px;background:var(--blue-50);color:var(--blue-ink);border-radius:999px;font-size:12.5px;font-weight:600}
 .open-link{display:inline-block;align-self:flex-start;margin-top:18px;color:var(--head-ink);font-weight:600;font-size:14.5px;border-bottom:1.5px solid var(--head-ink);padding-bottom:2px}
 .link-row{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:baseline}
@@ -213,6 +217,8 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .card .media{height:170px;background:var(--beige);overflow:hidden;position:relative}
 .card .media img{width:100%;height:100%;object-fit:cover;object-position:center}
 .card .media img.char{object-fit:contain;object-position:center;padding:16px}
+.award{position:absolute;top:12px;right:12px;width:84px;height:84px;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(80,60,40,.2))}
+.card .media img.award{top:8px;right:8px;width:56px;height:56px;object-fit:contain}
 .card .media svg{width:100%;height:100%}
 .card .media .card-slot{position:absolute;inset:10px;border-radius:12px;font-size:11px;padding:8px}
 .card .media:has(.card-slot){background:#fff}
@@ -227,6 +233,23 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .visited .media::after{content:"";position:absolute;right:10px;bottom:8px;width:58px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='26' fill='none' stroke='%239E5660' stroke-width='2.6'/%3E%3Ccircle cx='30' cy='30' r='21' fill='none' stroke='%239E5660' stroke-width='1.2' stroke-dasharray='2 2.4'/%3E%3Ctext x='30' y='27' text-anchor='middle' font-size='9.5' font-weight='700' fill='%239E5660' font-family='sans-serif'%3E%E5%B7%B2%E5%8F%83%E8%A7%80%3C/text%3E%3Ctext x='30' y='41' text-anchor='middle' font-size='12' fill='%23DB959C'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E") no-repeat center/contain;opacity:.85;transform:rotate(-10deg);z-index:2;pointer-events:none}
 .just-stamped .media::after{animation:stampIn .4s cubic-bezier(.2,1.6,.4,1)}
 @keyframes stampIn{from{transform:rotate(-10deg) scale(1.8);opacity:0}}
+@media (max-width:640px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px 18px;padding:2px 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .grid{gap:12px}
+  .card{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:start}
+  .card .media{height:auto;aspect-ratio:3/2;margin:14px 0 14px 14px;border-radius:12px}
+  .card .door,.card .status{display:none}
+  .card .body{padding:12px 14px 14px}
+  .card h3{font-size:16.5px;margin-bottom:4px;line-height:1.45}
+  .card .txt,.card .cmeta span:first-child{display:none}
+  .card .num{margin-top:4px;font-size:12.5px;line-height:1.6}
+  .card .cmeta{margin-top:6px;padding-top:0;border-top:0}
+  .card.visited .media::after{width:34px;height:34px;right:3px;bottom:2px}
+  .card .media img.award{top:2px;right:2px;width:34px;height:34px}
+  .dlg-bar{padding-left:16px}.dlg-bar .crumb-cat{display:none}
+}
 
 /* ---------- method / numbers / about ---------- */
 .band{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 36px 30px}
@@ -273,6 +296,10 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
   .scene{border-radius:0;margin:8px -24px 0}
   .sec-head h2{font-size:23px}
   section{padding:56px 0 10px}section.wrap{padding:56px 24px 10px}
+  html{scroll-padding-top:122px}
+  .m-jump{pointer-events:auto;display:flex;gap:2px;margin:6px 2px 0;padding:3px;background:rgba(255,253,250,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 14px rgba(60,50,40,.06)}
+  .m-jump a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 4px 1px;border-radius:999px;color:var(--ink);font-size:13px;letter-spacing:.04em;white-space:nowrap}
+  .m-jump a.on{background:var(--head-ink);color:#fff;font-weight:600}
 }
 
 /* ---------- footer ---------- */
@@ -295,14 +322,15 @@ dialog{color:var(--ink)}
 .dlg-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:10px 14px 10px 22px;background:rgba(251,246,239,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .dlg-bar .crumb{flex:1;min-width:0;font-size:.86em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dlg-bar .crumb b{color:var(--cocoa);margin-right:6px}
+.dlg-bar .crumb-pos{flex:none;font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:4px}
 .dlg-bar button{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);font-size:1.05em;font-family:inherit}
 .dlg-bar button:hover{border-color:var(--pink);background:var(--pink-50)}
 .modal{padding:26px 32px 34px}
 .modal .m-status{display:inline-flex;align-items:center;min-height:26px;padding:2px 12px;border-radius:999px;background:var(--blue-50);color:var(--blue-ink);font-size:.8em;font-weight:700;margin-bottom:10px}
 .modal h3{font-family:var(--serif);font-weight:600;color:var(--blue-ink);font-size:1.6em;line-height:1.4;margin-bottom:12px}
-.modal .role{background:var(--card);border-left:4px solid var(--pink);border-radius:0 12px 12px 0;padding:10px 16px;font-size:.92em;margin:14px 0}
+.modal .role{background:var(--card);border:1px solid #EBCDD0;border-radius:12px;padding:10px 16px;font-size:.92em;margin:14px 0}
 .modal .learn,.modal .tip{border-radius:14px;padding:14px 18px;margin:14px 0;font-size:.92em;line-height:1.7}
-.modal .m-why{border-radius:0 14px 14px 0;padding:14px 18px;margin:4px 0 14px;font-size:.94em;line-height:1.8;background:var(--card);border-left:4px solid var(--blue)}
+.modal .m-why{border-radius:14px;padding:14px 18px;margin:4px 0 14px;font-size:.94em;line-height:1.8;background:var(--card);border:1px solid #CBD6E4}
 .modal .m-why b{display:block;font:600 11.5px/1 var(--sans);letter-spacing:.2em;margin-bottom:8px;color:var(--blue-ink)}
 .modal .m-why p{margin:0}
 .modal .learn{background:var(--pink-50)}
@@ -358,7 +386,7 @@ dialog{color:var(--ink)}
 .shots figcaption{font-size:.82em;color:var(--muted);margin-top:6px;line-height:1.6}
 .annot{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center;margin:16px 0}
 .annot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
-.annot .note{background:var(--card);border-radius:14px;padding:14px 18px;font-size:.88em;line-height:1.8;border-left:4px solid var(--pink)}
+.annot .note{background:var(--card);border-radius:14px;padding:14px 18px;font-size:.88em;line-height:1.8;border:1px solid #EBCDD0}
 .annot .note b{color:var(--blue-ink);display:block;margin-bottom:4px}
 .annot .note .hx{display:inline-block;background:var(--blue-50);color:var(--blue-ink);border-radius:6px;padding:0 8px;font-size:.86em;margin-top:6px}
 .tech-tags{display:flex;gap:7px;flex-wrap:wrap}
@@ -379,7 +407,7 @@ dialog{color:var(--ink)}
 .md-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .md-box{border-radius:14px;padding:12px 14px;font-size:.9em;line-height:1.85}
 .md-mail{background:var(--bg);border:1px dashed var(--blue)}
-.md-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue-ink)}
+.md-card{background:#fff;border:1px solid var(--line)}
 .md-lab{display:block;font-size:.78em;font-weight:700;letter-spacing:.08em;color:var(--blue-deep);margin-bottom:4px}
 .pii{border-radius:5px;padding:0 2px;transition:background .3s;white-space:nowrap}
 .pii.raw{background:#F8E8E5;color:var(--pink-ink);font-weight:700}
@@ -569,6 +597,169 @@ dialog{color:var(--ink)}
 .play .msg.me .bb{background:var(--pink-50);color:var(--pink-ink);border-radius:14px 14px 4px 14px}
 .play .msg .bb small{display:block;color:var(--muted);font-size:.8em;margin-bottom:2px}
 .play .meter{margin:0 12px 10px;padding:8px 10px;border-radius:10px;background:var(--beige);font-size:.82em;color:var(--head-ink);font-weight:600;min-height:34px}
+/* 動手玩 v3（2026-12-16）：狼人殺「記一輪投票」、專案追蹤「只要打勾」、去識別化「前後對照小動畫」。class 與 data 屬性都帶區塊前綴 ww／tk／dv */
+
+/* 去識別化改成「前後對照小動畫」（2026-12-16 她定：看動畫，強調實用與好用）。class 與 data 屬性帶前綴 dv */
+.play .dv-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.play .dv-acts .pb{padding:0 11px 2px;font-size:.82em}
+.play .dv-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.play .dv-count{margin-left:auto;font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums}
+.play .dv-cap{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--beige);color:var(--head-ink);font-size:.9em;font-weight:600;line-height:1.6;min-height:3.2em}
+.play .dv-scroll{overflow-x:auto}
+.play .dv-tbl{width:100%;border-collapse:collapse;font-size:.8em;font-variant-numeric:tabular-nums;transition:opacity .3s}
+.play .dv-tbl.dv-dim{opacity:.45}
+.play .dv-tbl th,.play .dv-tbl td{padding:8px 8px;text-align:left;border-bottom:1px dashed var(--line);white-space:nowrap}
+.play .dv-tbl th{font-weight:600;color:var(--muted);font-size:.94em}
+.play .dv-tbl tbody tr:last-child td{border-bottom:0}
+.play .dv-tbl td.dv-m{color:var(--blue-ink);font-weight:700;background:var(--blue-50)}
+.play .dv-bar{margin:0;padding:9px 12px;min-height:3em;font-size:.82em;line-height:1.7;color:var(--head-ink);background:var(--bg);border-top:1px solid var(--line)}
+.play .dv-chip{display:inline-block;padding:2px 9px 3px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6;background:var(--beige);color:var(--head-ink)}
+.play .dv-chip.dv-new{background:var(--blue-50);color:var(--blue-ink)}
+.play .dv-bar .dv-chip{background:var(--card);border:1px solid var(--line)}
+.play .dv-bar .dv-chip.dv-new{background:var(--blue-50);border-color:transparent}
+.play .dv-ai{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:176px;font-size:.86em;line-height:1.7}
+.play .dv-me{align-self:flex-end;max-width:92%;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.play .dv-bot{align-self:flex-start;max-width:94%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--beige);color:var(--ink)}
+.play .dv-scene mark,.play .dv-scene .dv-ok{white-space:nowrap}
+.play .dv-scene mark{background:#F8E8E5;color:var(--pink-ink);border-radius:5px;padding:0 4px;font-weight:700}
+.play .dv-scene .dv-ok{background:var(--blue-50);color:var(--blue-ink);border-radius:5px;padding:0 4px;font-weight:700}
+.play .dv-verdict{align-self:flex-start;display:inline-block;padding:4px 11px 5px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5}
+.play .dv-verdict.dv-idle{background:var(--beige);color:var(--muted)}
+.play .dv-verdict.dv-bad{background:#F8E8E5;color:var(--pink-ink)}
+.play .dv-verdict.dv-good{background:#E7F1EA;color:#2F5A3C}
+.play .dv-steps{list-style:none;margin:0;padding:4px 14px 8px}
+.play .dv-steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2px 12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line);visibility:hidden}
+.play .dv-steps li:last-child{border-bottom:0}
+.play .dv-steps li.dv-on{visibility:visible}
+.play .dv-steps b{font-size:.86em;font-weight:500;color:var(--muted)}
+.play .dv-steps span{font-size:.9em;font-weight:700;color:var(--head-ink);line-height:1.6}
+.play .dv-sum{padding:12px 14px 14px;font-size:.88em;line-height:1.9}
+.play .dv-cmp{margin:0 0 6px}
+.play .dv-cmp .dv-verdict{margin-right:8px;min-width:5.6em;text-align:center}
+.play .dv-pts{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+.play .dv-pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline;padding:2px 0;line-height:1.7}
+.play .dv-pts b{padding:0 9px 1px;border-radius:999px;background:var(--head-ink);color:#fff;font-size:12px;line-height:1.8}
+.play .dv-in{animation:dvIn .4s ease backwards}
+.play .dv-flip{animation:dvFlip .45s ease backwards}
+@keyframes dvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dvFlip{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .play .dv-acts{flex-wrap:nowrap;gap:5px}
+  .play .dv-acts .pb{flex:1 1 auto;padding:0 4px 2px;font-size:12.5px;white-space:nowrap}
+  .play .dv-ctl{flex-wrap:nowrap;gap:6px}
+  .play .dv-ctl .pb{padding:0 11px 2px;white-space:nowrap}
+  .play .dv-cap{min-height:4.8em}
+  .play .dv-scene{min-height:262px}
+  .play .dv-ai{min-height:190px}
+  .play .dv-tbl{font-size:.76em}
+  .play .dv-tbl th,.play .dv-tbl td{padding:8px 5px}
+  .play .two.dv-f0>.win:last-child,.play .two.dv-f1>.win:first-child{display:none}
+  .play .dv-steps li{grid-template-columns:1fr}
+  .play .dv-cmp .dv-verdict{display:table;margin:0 0 2px}
+}
+
+/* 狼人殺「雙視角」（2026-12-16 她定）。class 與 data 屬性帶前綴 ww */
+.play .ww-bar{gap:8px 14px;margin:0 0 10px}
+.play .ww-seg{display:inline-flex;gap:6px}
+.play .ww-mode{margin:0 0 10px;padding:10px 13px;border-radius:10px;font-size:.9em;font-weight:700;line-height:1.6;background:var(--beige);color:var(--head-ink);transition:background .25s,color .25s}
+.play .ww-mode.is-g{background:var(--head-ink);color:#fff}
+.play .ww-mode.is-f{background:#E7F1EA;color:#2F5A3C}
+.play .ww-god:empty,.play .ww-panel:empty{display:none}
+.play .ww-god{margin:0 0 10px}
+.play .ww-god>b,.play .ww-panel>b,.play .ww-tbl>b{display:block;font-size:.84em;color:var(--muted);margin-bottom:2px}
+.play .ww-god .pbar{margin:6px 0 0;gap:6px}
+.play .ww-god .pb{padding:0 12px 2px;font-size:.84em}
+.play .ww-detail{margin:8px 0 0;font-size:.88em;line-height:1.7;color:var(--ink);min-height:1.7em}
+.play .ww-news{margin:0 0 8px;padding:4px 8px;font-size:.86em;line-height:1.65;color:var(--ink);border-radius:8px}
+.play .ww-news b{color:var(--pink-ink)}
+.play .ww-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.play .ww-seat{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:8px 2px 8px;border:1.5px solid var(--line);border-radius:12px;background:#FFFDFA;text-align:center;transition:border-color .2s,background .2s}
+.play .ww-seat i{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;font:700 12px/1.4 var(--sans);font-style:normal;color:var(--muted)}
+.play .ww-seat>b{font-size:.94em;line-height:1.25;color:var(--head-ink)}
+.play .ww-badge{text-decoration:none;padding:0 5px 1px;border-radius:999px;background:var(--butter);color:var(--head-ink);font-size:11px;white-space:nowrap}
+.play .ww-role{font-size:12px;line-height:1.5;padding:0 8px 1px;border-radius:999px;background:var(--beige);color:var(--head-ink);font-weight:700;white-space:nowrap}
+.play .ww-role.ww-lock{background:transparent;border:1px dashed #B9AB9B;color:var(--muted);font-weight:500}
+.play .ww-seat em{font-style:normal;font-size:12px;line-height:1.4;color:var(--muted);white-space:nowrap;border-radius:5px}
+.play .ww-seat em.ww-rate{color:var(--head-ink);font-weight:700;white-space:normal}
+.play .ww-seat em.ww-rate small{font-size:11px;font-weight:500;color:var(--muted)}
+.play .ww-seat.is-wolf{border-color:var(--pink-deep);background:var(--pink-50)}
+.play .ww-seat.is-wolf i{color:var(--pink-ink)}
+.play .ww-seat.is-wolf .ww-role{background:var(--pink-deep);color:#fff}
+.play .ww-seat.is-good i{color:#3F6B4C}
+.play .ww-seat.is-good .ww-role{background:#E7F1EA;color:#2F5A3C}
+.play .ww-seat.is-dead{opacity:.6}
+.play .ww-seat.is-out>b{text-decoration:line-through}
+.play .ww-seat.ww-flip{animation:dvIn .4s ease backwards}
+.play .ww-tbl{margin:10px 0 0;padding:10px 12px 9px;border:1px solid var(--line);border-radius:12px;background:#FFFDFA}
+.play .ww-tbl ul{list-style:none;margin:0;padding:0;font-size:.9em;line-height:1.7}
+.play .ww-tbl li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:0 8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.play .ww-tbl li>b{color:var(--head-ink);white-space:nowrap}
+.play .ww-tbl li>b u{text-decoration:none;margin-left:6px;padding:0 7px 1px;border-radius:999px;background:var(--pink-50);color:var(--pink-ink);font-size:12px}
+.play .ww-tbl li>span{color:var(--ink)}
+.play .ww-tbl .ww-w{color:var(--pink-ink);font-weight:700}
+.play .ww-star{text-decoration:none;color:#A8791F;border-radius:4px}
+.play .ww-tbl p{margin:6px 0 0;font-size:.82em;color:var(--muted);line-height:1.6}
+.play .ww-tbl p.ww-aha{color:var(--head-ink);font-weight:700;font-size:.86em}
+.play .ww-tbl p.ww-aha:empty{display:none}
+.play .ww-fin{margin:10px 0 0}
+.play .ww-panel{margin-top:12px}
+.play .ww-board.hl-role .ww-role,.play .ww-board.hl-vote .ww-tbl,.play .ww-board.hl-sheriff .ww-badge,.play .ww-board.hl-sheriff .ww-star,.play .ww-board.hl-night .ww-news,.play .ww-board.hl-night .ww-seat.is-dead em,.play .ww-board.hl-end [data-wwfin],.play .ww-board.hl-end .ww-rate{box-shadow:0 0 0 2px var(--blue-ink)}
+.play .ww-board.hl-night .ww-seat.is-dead{opacity:.85}
+@media (max-width:640px){
+  .play .ww-bar{gap:6px;flex-wrap:nowrap}
+  .play .ww-seg{gap:4px}
+  .play .ww-bar .pb{padding:0 7px 2px;font-size:12.5px;white-space:nowrap}
+  .play .ww-detail{min-height:3.4em}
+  .play .ww-god .pb{padding:0 10px 2px}
+  .play .ww-seats{gap:5px}
+  .play .ww-seat{padding:7px 1px}
+  .play .ww-seat>b{font-size:.86em}
+  .play .ww-role{padding:0 6px 1px}
+  .play .ww-tbl li{grid-template-columns:1fr}
+  .play .ww-fin .pb{white-space:normal;height:auto;min-height:38px;padding:6px 14px;line-height:1.4;text-align:left}
+}
+@media (max-width:350px){.play .ww-seats{grid-template-columns:repeat(2,minmax(0,1fr))}.play .ww-bar{flex-wrap:wrap}}
+.play .checks span.ww-lock{background:var(--beige);color:var(--muted)}
+.play .tk-time{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0;font-size:.88em;color:var(--muted)}
+.play .tk-time b{color:var(--head-ink);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.play .tk-time input[type=range]{flex:1 1 180px;width:auto;margin:0}
+.play .tk-stick{position:sticky;top:64px;z-index:2;margin:0 -4px 8px;padding:6px 4px 8px;background:var(--tk-bg,var(--card))}
+.play .tk-say{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--beige);color:var(--head-ink);font-size:.88em;font-weight:600;line-height:1.55;min-height:2.9em}
+.play .tk-chg{box-shadow:0 0 0 2px var(--blue-ink)}
+.play .tk-acts{margin:0 0 10px}
+.play .tk-d{white-space:nowrap}
+@media (max-width:640px){.play .tk-top div{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:7px 4px 6px}.play .tk-top b{font-size:18px}.play .tk-say{min-height:0}}
+.play .tk-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.play .tk-top div{border:1px solid var(--line);border-radius:12px;background:#FFFDFA;padding:9px 8px 8px;text-align:center}
+.play .tk-top b{display:block;font-family:var(--sans);font-weight:600;font-size:22px;line-height:1.15;color:var(--head-ink);font-variant-numeric:tabular-nums}
+.play .tk-top span{font-size:11.5px;color:var(--muted)}
+.play .tk-top div.tk-hot{border-color:var(--pink);background:var(--pink-50)}
+.play .tk-top div.tk-hot b{color:var(--pink-ink)}
+.play .tk-proj{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;font-size:.9em}
+.play .tk-proj b{color:var(--head-ink)}
+.play .tk-proj .bar{flex:1 1 120px;margin-top:0}
+.play .tk-proj .bar i{transition:width .35s ease}
+.play .tk-chip{display:inline-flex;align-items:center;height:22px;padding:0 10px 1px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--beige);color:var(--muted)}
+.play .tk-chip.st-done{background:#E7F1EA;color:#3F6B4C}
+.play .tk-chip.st-late{background:#F8E8E5;color:var(--pink-ink)}
+.play .tk-chip.st-doing{background:var(--blue-50);color:var(--blue-ink)}
+.play .tk-stage{border-top:1px solid var(--line)}
+.play .tk-sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px 6px;font-size:.86em;color:var(--muted)}
+.play .tk-sh b{color:var(--head-ink);font-size:1.04em}
+.play .tk-sh .tk-chip{margin-left:auto}
+.play .tk-tasks{list-style:none;margin:0;padding:0 8px 8px}
+.play .tk-task{display:grid;grid-template-columns:40px minmax(0,1fr) auto 40px;gap:0 8px;align-items:center;padding:4px 4px;border-top:1px dashed var(--line);font-size:.86em}
+.play .tk-ck{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play .tk-ck::before{content:"";width:18px;height:18px;border:1.5px solid #8C7A69;border-radius:5px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff}
+.play .tk-ck[aria-checked="true"]::before{content:"✓";background:#8FB49A;border-color:#8FB49A}
+.play .tk-n{min-width:0}
+.play .tk-n b{display:block;font-weight:600;color:var(--ink)}
+.play .tk-n small{display:block;color:var(--muted);font-size:.88em;line-height:1.5}
+.play .tk-task.is-done .tk-n b{color:var(--muted);text-decoration:line-through}
+.play .tk-flag{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;font-size:15px;line-height:1;color:var(--muted)}
+.play .tk-flag[aria-pressed="true"]{color:var(--pink-deep)}
+.play .tk-task .tk-chip{min-width:78px;justify-content:center}
+@media (max-width:360px){.play .tk-task{grid-template-columns:40px minmax(0,1fr) 40px}.play .tk-task .tk-ck{grid-row:1/3}.play .tk-task .tk-n{grid-column:2;grid-row:1}.play .tk-task .tk-chip{grid-column:2;grid-row:2;justify-self:start;margin:2px 0 6px}.play .tk-task>:last-child{grid-column:3;grid-row:1/3}}
 /* 動手玩 v2 補充：時間軸、上傳模擬、舊首頁找入口、多處手改 */
 .play .tl{list-style:none;margin:12px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
 .play .tl li{position:relative;padding:6px 0 6px 14px;font-size:.86em;color:var(--ink);line-height:1.6;opacity:0;animation:pop .3s ease both}
@@ -632,8 +823,8 @@ dialog{color:var(--ink)}
 /* 交接工作站互動（class 一律 dk- 開頭、data 屬性一律 data-dk 開頭，避免跟其他互動撞名） */
 .play .dk-out{padding:12px 14px;min-height:168px;font-size:.88em;line-height:1.7}
 .play .dk-empty{border:1.5px dashed var(--line);border-radius:12px;padding:34px 12px;text-align:center;color:var(--muted)}
-.play .dk-card{border:1px solid var(--line);border-left:4px solid #8FB49A;border-radius:0 12px 12px 0;padding:10px 14px;background:#F2F8F3;animation:pop .3s ease}
-.play .dk-card.dk-stop{border-left-color:var(--pink);background:var(--pink-50)}
+.play .dk-card{border:1px solid #C9DECF;border-radius:12px;padding:10px 14px;background:#F2F8F3;animation:pop .3s ease}
+.play .dk-card.dk-stop{border-color:var(--pink);background:var(--pink-50)}
 .play .dk-card .dk-h{display:block;color:var(--head-ink);margin-bottom:4px}
 .play .dk-card p{margin:0}
 .play .dk-card dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
@@ -774,6 +965,7 @@ dialog{color:var(--ink)}
       <a class="nav-cta mail-btn" href="mailto:happinesswhatever1030@gmail.com" data-addr="happinesswhatever1030@gmail.com">寫信給我</a>
     </div>
   </div>
+  <nav class="m-jump" aria-label="頁面導覽（手機）"><a href="#featured">精選作品</a><a href="#works">全部作品</a><a href="#method">工作方法</a><a href="#about">關於我</a></nav>
 </header>
 
 <main id="top">
@@ -808,12 +1000,12 @@ dialog{color:var(--ink)}
   </div>
 
   <article class="feat reveal" data-id="mail">
-    <div class="media"><img class="cover" src="assets/cover-mail.webp" alt="信箱小幫手：糰糰趴在信堆上，粿粿在旁邊整理" width="1200" height="800" decoding="async"><span class="door">No.01</span></div>
+    <div class="media"><img class="cover" src="assets/cover-mail.webp" alt="信箱小幫手：糰糰與粿粿整理信件，中間放著一座小獎盃" width="1200" height="800" decoding="async"><span class="door">No.01</span><img class="award" src="assets/award-ribbon.webp" alt="國立陽明交通大學「應用 AI 提升行政效能徵件競賽」特優" width="240" height="240" decoding="async"></div>
     <div class="body">
       <div class="kpi"><b>641 封</b><span>通知信不用再一封封點開</span></div>
       <h3><a class="card-link" href="#work/mail">懂你工作的信箱小幫手</a></h3>
       <p class="txt">兩個計畫（SOS、跨校通識）的共用信箱，SOS 最忙一週有 333&nbsp;封，真正要回的信常被通知淹沒。現在每個工作日 8:00、15:00，兩個 AI 小幫手分工上場：遮遮先把個資蓋起來，信信再讀信分類，整理成一封報告寄給承辦人。我也把它做成公開起始包，作者自測約 20 分鐘就能建好一套。</p>
-      <div class="meta"><span class="pill">隱私先遮再讀</span><span class="pill">雲端排程</span><span class="pill">公開起始包</span></div>
+      <div class="meta"><span class="pill pill-award">競賽特優</span><span class="pill">隱私先遮再讀</span><span class="pill">雲端排程</span><span class="pill">公開起始包</span></div>
       <div class="link-row"><span class="open-link" aria-hidden="true">看信信怎麼工作 →</span><a class="ext-link" href="https://github.com/barefooty/mail-helper-starter-kit" target="_blank" rel="noopener">GitHub 起始包（20 分鐘自建）↗</a></div>
     </div>
   </article>
@@ -855,15 +1047,15 @@ dialog{color:var(--ink)}
 <section id="works" class="wrap">
   <div class="sec-head">
     <h2>全部作品<span class="flower" aria-hidden="true">✿</span></h2><span class="kicker">ALL WORKS</span>
-    <p>精選的四件在上面，這裡列其餘七件。每張截圖都是示範資料或去識別化版本；還在進行中的專案，卡片上會寫明目前進度。</p>
+    <p>每張截圖都是示範資料或去識別化版本；還在進行中的專案，卡片上會寫明目前進度。</p>
   </div>
   <div class="chips" id="chips" role="group" aria-label="篩選作品">
     <button class="chip on" data-f="all">全部</button>
-    <button class="chip" data-f="ai">AI × 自動化</button>
-    <button class="chip" data-f="web">網站 × 設計</button>
-    <button class="chip" data-f="doc">數據 × 文件</button>
-    <button class="chip" data-f="tool">個人工具</button>
-    <button class="chip" data-f="mkt">行銷 × 內容</button>
+    <button class="chip" data-f="flow">自動化流程</button>
+    <button class="chip" data-f="web">網站</button>
+    <button class="chip" data-f="doc">文件與數據</button>
+    <button class="chip" data-f="tool">小工具</button>
+    <button class="chip" data-f="make">內容與創作</button>
   </div>
   <p class="sr-only" id="gridStatus" role="status" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
@@ -944,6 +1136,7 @@ dialog{color:var(--ink)}
 <dialog id="workDlg" aria-labelledby="dlgTitle">
   <div class="dlg-bar">
     <span class="crumb" id="dlgCrumb"></span>
+    <span class="crumb-pos" id="dlgPos"></span>
     <button type="button" data-nav="-1" aria-label="上一件作品">‹</button>
     <button type="button" data-nav="1" aria-label="下一件作品">›</button>
     <button type="button" class="dlg-close" aria-label="關閉">✕</button>
@@ -973,7 +1166,7 @@ yahooux:`<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"><rect wid
 
 /* ---------- 作品資料 ---------- */
 const PROJECTS = [
- {id:"mail", cat:["ai"],
+ {id:"mail", cat:["flow"], award:"國立陽明交通大學「應用 AI 提升行政效能徵件競賽」特優",
   title:"懂你工作的信箱小幫手", status:"live", statusTxt:"✅ 營運中・兩個計畫信箱・每個工作日兩場・起始包已公開",
   one:"先遮個資再讀信，每天寄兩封摘要：要回的信排最前面，通知只留一句。",
   num:"433 封摘要報告・641 封通知免點開・排程寄出 95%",
@@ -1010,7 +1203,7 @@ const PROJECTS = [
          {s:"assets/mail-kit-profile.webp",c:"先掃信箱：只統計寄件網域和主旨，不讀內文（示範資料）"},
          {s:"assets/mail-kit-report.webp",c:"簡易版報告：每天寄到自己的信箱（示範資料）"}]},
 
- {id:"catlendar", cat:["tool","ai"], svg:"catlendar",
+ {id:"catlendar", cat:["tool"], svg:"catlendar",
   title:"🐱 Catlendar 可憐上班族的貓貓日曆", status:"live", statusTxt:"✅ 營運中・v65・GitHub 開源",
   one:"把任務、追案進度、月曆和記帳放進同一個離線網頁，每天早上一眼就知道今天該做什麼。",
   num:"六天做了 27 版，現在到 v65",
@@ -1023,7 +1216,7 @@ const PROJECTS = [
   link:"https://barefooty.github.io/catlendar-app/", linkTxt:"🐱 立即試用 Catlendar",
   shots:[{s:"assets/catlendar-home.png?v=66.4",c:"首頁儀表板（v66.4）：奶白卡片、截止／輪到我／等別人分區與局部日期色；內容為虛構示範資料"},{s:"assets/catlendar-board.png?v=66.4",c:"追案看板（v66.4）：一列一案、一欄一條線，綠色已完成、霧藍目前步驟；合作案皆為虛構示範"},{s:"assets/catlendar-theme.png?v=66.4",c:"設定頁（v66.4）：十二位奶油風夥伴、只有頭／全身、三種點綴色；少框線與展開跨欄"},{s:"assets/catlendar-mobile.png?v=66.4",c:"手機版（v66.4）：底部導覽，任務名稱與分類／日期分行；虛構示範資料"}]},
 
- {id:"course", cat:["ai"], svg:"course",
+ {id:"course", cat:["flow"], svg:"course",
   title:"📋 課程異動申請自動化", status:"live", statusTxt:"✅ 營運中・本季自動產出 37 份收執聯",
   one:"把紙本申請改成線上表單：送出就入庫，審核通過就自動出件，每件處理時間少了八成。",
   num:"20 分鐘 → 3–5 分鐘，轉錄錯誤歸零",
@@ -1035,7 +1228,23 @@ const PROJECTS = [
   tech:["Google Apps Script","Notion API","表單驗證設計","事件驅動架構"],
   shots:[{s:"assets/course-beforeafter.png",c:"Before／After 流程對比：紙本七步驟人工轉錄 vs 填表即入庫、審核即出件"},{s:"assets/course-validation.png",c:"把錯誤擋在源頭：銀行帳號碼數不對就送不出去，補件往返大減"},{s:"assets/course-kanban.png",c:"Notion 協作看板：tech／chrissy 分視圖，各角色只看自己的工作區（測試資料）"},{s:"assets/course-receipt.png",c:"審核狀態改一格，官方版型收執聯自動生成歸檔（測試資料）"},{s:"assets/grades-flow.png",c:"同一條學生異動自動化線的延伸：提前交成績案件的現行自動化流程"}]},
 
- {id:"grades", cat:["ai"], svg:"grades",
+ {id:"nubao", cat:["flow"], svg:"nubao",
+  title:"🐮 AI 助理「牛寶」：我怎麼把 AI 當同事管", status:"live", statusTxt:"✅ 每天在用・持續進化中（這個網站也是牛寶蓋的）",
+  one:"把 AI 當團隊成員管理：43 本工作手冊、長期記憶、自動排程與白紙黑字的權限邊界，任何新的 AI 會話都能立刻接手我的工作。",
+  num:"43 本工作手冊、長期記憶、雲端排程",
+  role:"我的角色：AI 的主管。寫它的工作手冊、定它的權限邊界、驗收它的每一次產出——哪些事永遠要回到人身上，由我決定。",
+  learn:"曾經讓 AI 自動貼信箱標籤，它會誤判；解法不是要求它更準，而是收回那個權限改成人工。學到：把 AI 當同事管，最重要的不是教它做更多，而是寫清楚哪些事永遠要回到人身上。",
+  tip:"把 AI 當團隊成員：給它工作手冊（規則與口吻）、讓它有記憶（踩過的坑）、定它的權限（只建議、只讀）。三件事做到，換模型、換電腦都能接手。",
+  desc:"我最大的差異化不是會用 AI 聊天，而是把「怎麼把 AI 用好」做成一套會自己長大的系統。43 本技能手冊涵蓋三條業務線的規則、對學生／窗口／內部同事三種擬信口吻、我的視覺風格品味、檔案歸檔規範，甚至「交付前要用哪些專家視角自我檢查」；跨對話記憶讓每一次踩雷都變成防呆紀錄；雲端排程讓例行工作在我睡覺時也照跑。",
+  hi:["實際扛起來的工作：兩套信箱分流（SOS＋跨校通識）每日自動運轉、提前交成績主控台、報名分析報告、履歷雙視角總體檢、這個作品集網站——全部在手冊規範下產出，而不是每次重新教",
+   "權限治理白紙黑字：AI 只建議不代行、對外信件只建草稿、自動化只「讀＋報告」不寫入我手動管理的空間；發現自動貼標籤會誤判時，解法是收回權限改人工，而不是要求 AI 更準",
+   "踩雷必留紀錄：每次出錯寫成「症狀→原因→解法」存進手冊，新的 AI 會話不再重犯同一個坑",
+   "交付品質制度化：完成前須自行生成該領域專家（主管、HR、美編、UX……）檢閱修正，我看到的第一版就是檢查過的版本",
+   "可攜性：手冊＋記憶一鍵打包成交接包，換電腦、換 AI 模型都能無痛搬家；Notion 上另有六庫鏡像給人看"],
+  tech:["Claude Code","Skill / Memory 架構","雲端排程","AI 治理"],
+  shots:[{s:"assets/handover-skills.png",c:"牛寶的「工作手冊書櫃」：40+ 本 skill 的 Notion 目錄鏡像（示意版）——業務規則、信件口吻、視覺品味、檔案規範全部成冊，這就是任何新 AI 會話能立刻接手的原因"}]},
+
+ {id:"grades", cat:["flow"], svg:"grades",
   title:"⏰ 提前交成績案件主控台", status:"live", statusTxt:"✅ 營運中・上線首日接管 15 件真實案件",
   one:"每件案子牽涉 5 個角色、12 個步驟，期限各不相同。現在期限自動計算、交棒自動通知、要寄的信自動變成草稿。",
   num:"期限全部由系統追蹤，不再有人工記期限",
@@ -1047,7 +1256,7 @@ const PROJECTS = [
   tech:["Google Apps Script","工作日演算法","狀態機設計","範本引擎"],
   shots:[{s:"assets/grades-flow.png",c:"現行自動化流程：申請自動建檔 → 期限反推（跳週末與暑休）→ 狀態驅動交棒 → 核章文件自動生成"},{s:"assets/grades-guide.png",c:"給學校窗口的公版說明圖：無內部分工版本，來信直接套用"}]},
 
- {id:"vba", cat:["ai"], svg:"vba",
+ {id:"vba", cat:["tool"], svg:"vba",
   title:"🧰 VBA 小工具箱（62 支）", status:"live", statusTxt:"✅ 交接完成・單檔離線",
   one:"原本散在 51 個筆記頁面、一半已經跑不動的巨集，重建成一個檔案裡的 62 支工具，照作業流程一步步帶著做。",
   num:"51 頁散落的巨集整合成 1 個檔案，順手修掉 11 個會毀資料的問題",
@@ -1058,6 +1267,46 @@ const PROJECTS = [
   hi:["重建過程修掉 11 個會毀資料的地雷：永久刪檔、整欄爆填、同課重複匯入……","上傳、處理、下載三步驟，永不修改原始檔案","交接手冊由流程定義檔自動生成，工具更新、文件自動跟上"],
   tech:["HTML/JavaScript","SheetJS/ExcelJS","Python 建置管線","docs-as-code"],
   shots:[{s:"assets/vba-home.jpg",c:"工具箱首頁：左側照「作業流程」導引，三步驟使用方式開門見山（空資料態實拍）"},{s:"assets/vba-tools.jpg",c:"62 支工具總覽：依功能屬性分組、卡片附白話說明與「原 VBA 已修正」標記"}]},
+
+ {id:"deid", cat:["tool"],
+  title:"個資去識別化工具", status:"live", statusTxt:"✅ 完成・離線單機・已包成同事免安裝版",
+  one:"把 Word、PPT、Excel 裡的姓名、學號、電話、信箱、身分證字號遮掉，另存一份副本。不連網，檔案不離開電腦。",
+  num:"5 類個資一次遮；成績表編碼再回填，26,292 格與原檔 0 差異",
+  role:"我的角色：要遮哪些、怎麼遮、畫面怎麼排都是我定的，程式和 AI 一起寫。每加一條規則，先把「不該被遮的例子」寫進測試再改。",
+  learn:"Excel 的公式格會把上次算好的結果存在檔案裡，只改來源那一格，舊結果裡還留著原本的名字。後來副本一律清掉公式的舊結果，打開時重算。另一個坑是放寬一條規則就多一批誤判，所以改規則前先問：有哪些不該遮的字，也會被這條規則抓到。",
+  tip:"資料要交給別人或 AI 之前，先在自己電腦上遮好再傳。遮完產出的是副本，原檔不動；抓到的每一筆列成清單讓人勾，要不要遮由人決定。",
+  desc:"對外分享檔案，或把資料交給 AI 整理之前，我都先過這個工具。它掃過整份檔案，把抓到的姓名、學號、電話、信箱、身分證字號列成清單，逐筆可以勾選，確認後另存副本，原檔不動。全程在自己電腦上跑，不連網、不串任何服務。後來加了進階模式：把成績表裡每個學生換成一個代碼再交給 AI，對照表留在電腦，AI 做完再把真實資料填回去。",
+  hi:["遮完還看得出是哪一類資料：王小明變王O明、0912-345-678 變 0912-***-678，學號與身分證字號留頭尾",
+      "Word、PPT、Excel 都能遮，檔案屬性裡的作者、上次修改者、註解作者一併清掉",
+      "一次處理好幾個檔，副本集中放進新資料夾，原檔不動",
+      "「要遮哪些」可以整類開關，例如這次不遮姓名，產出按鈕旁會有一行字提醒",
+      "編碼給 AI 再回填：三個檔 14 張表、1,194 人實測，26,292 格填回後與原檔 0 差異",
+      "包成免安裝版，同事解壓縮後點兩下就能用"],
+  tech:["Python","桌面視窗程式（Tk）","PyInstaller 免安裝包","Excel／Word／PPT 檔案處理","自動測試"],
+  shots:[{s:"assets/deid-scan.webp",c:"掃好了：抓到的每一筆列成清單，寫出遮成什麼、出現在哪裡；點一列，下面顯示它在原文的前後文（測試用的假資料）"},
+         {s:"assets/deid-toggle.webp",c:"這次不遮姓名：整類關掉後清單還在，只是預設不勾，右下角產出按鈕旁有一行提醒（測試用的假資料）"},
+         {s:"assets/deid-done.webp",c:"產出完：副本集中放進原檔旁邊的新資料夾，原檔沒動；圖片裡的個資，工具遮不到，會提醒要自己處理（測試用的假資料）"},
+         {s:"assets/deid-refill.webp",c:"回填：AI 做完的檔加上留在電腦裡的對照表，把代碼換回真實資料，另存一份（測試用的假資料）"}]},
+ {id:"tracker", cat:["tool"],
+  title:"專案追蹤：只填任務，其他它自己算", status:"live", statusTxt:"✅ 個人版 v0.4 可以用・單一網頁檔・還沒對外發布",
+  one:"把一份靠公式彙總的 Excel 專案追蹤表，改成點兩下就能用的網頁小工具。使用者只填任務和日期，逾期幾天、階段完成數、專案進度都是算出來的。",
+  num:"自動點按測試 193 項，三種螢幕寬度都過",
+  role:"我的角色：要做成什麼樣、哪些先不做由我決定，程式和 AI 一起寫。每一版照同一套流程檢查：先用可用性原則逐條看，再請 AI 扮演專門搗蛋的人亂按一輪，修完回頭再戳一次（AI 模擬，不是真人施測）。",
+  learn:"舊版和新版共用同一份瀏覽器儲存區。拿舊檔去開新資料，一存檔就把新版才有的「封存」洗掉，救不回來。後來替資料加上版本號，舊檔讀到新資料會停在救援畫面、不存檔。另一個坑是打日期：每湊成一個合法日期就存一次，想打 12/15 會先被存成 12/01，後來改成離開欄位或按 Enter 才存。",
+  tip:"把試算表改成工具時，先分清楚哪些是人要填的、哪些是算出來的。算出來的，不要讓人改得到。",
+  desc:"原本的追蹤表是專案、階段、任務三層，完成數與狀態靠公式一層層彙總，要懂公式才不會弄壞，而很多人對 Excel 不熟。我把它改成單一個網頁檔：任務打勾就是完成，過了到期日自動變成逾期幾天，人只需要手動標「有風險」和「這項不做了」。打開先看到三個提醒數字（逾期、本週到期、有風險），再看每個專案做到幾成。資料存在使用者自己的瀏覽器裡，可以匯出備份。",
+  hi:["狀態不用人選：打勾是完成，過了到期日是逾期幾天，還沒到期顯示剩幾天，還沒開始就是未開始",
+      "總覽之外有五種清單：我的任務、本週到期、逾期、有風險、還沒排日期",
+      "複製專案或階段時，任務名稱與負責人照搬，日期、打勾和標記清空，可以拿來當範本",
+      "用 Excel 批量新增：下載範例檔、填好、選檔，先看預覽，確定才加入，一次最多 500 筆",
+      "按錯救得回來：可以復原好幾步；資料檔壞掉會停在救援畫面，不會默默蓋掉原本的內容",
+      "請 AI 扮演搗蛋的人戳了三輪：第一輪 11 個洞都補上，第二輪找到 5 個因為補洞才冒出來的新洞，第三輪沒有新洞"],
+  tech:["單檔 HTML／JavaScript","瀏覽器本機儲存","Excel 檔在瀏覽器裡讀","自動測試","可用性評估"],
+  shots:[{s:"assets/tracker-overview.webp",c:"總覽：一打開先看到三個提醒數字，再看每個專案做到幾成（內建的範例資料）"},
+         {s:"assets/tracker-project.webp",c:"專案裡的階段與任務：只填任務與日期，逾期幾天、剩幾天、階段完成數都由工具算（內建的範例資料）"},
+         {s:"assets/tracker-list.webp",c:"我的任務：把散在各專案裡自己的事排成一張清單（內建的範例資料）"},
+         {s:"assets/tracker-excel.webp",c:"用 Excel 批量新增：選好檔先看預覽，讀到幾筆、跳過哪幾列都寫出來，確定才加入（示範資料）"},
+         {s:"assets/tracker-mobile.webp",c:"手機寬度：提醒數字與專案卡排成一欄（內建的範例資料）"}]},
 
  {id:"sos-site", cat:["web"], svg:"sossite",
   title:"🌐 SOS 學生指南一站式網站", status:"live", statusTxt:"✅ 公開上線中",
@@ -1105,7 +1354,7 @@ const PROJECTS = [
   tech:["資料清理與對帳","Excel 資料建模","HTML/JS 圖表","方法論文件化"],
   shots:[{s:"assets/analysis-kpi.png",c:"報告頭：資料截止時間與每個數字的口徑小字都寫清楚——數字要經得起問（含金額的區塊不在此展示；展示版數字為示意值）"},{s:"assets/analysis-trend.png",c:"歷年報名人次（2020–2026）：只比人次、不混金額——學分費有調漲的年度不可跨年直接換算，口徑紀律的實例（示意值）"},{s:"assets/analysis-class.png",c:"班級規模分佈：各門課依報名人數分級，給成班決策一眼可讀的依據（示意值）"},{s:"assets/analysis-supply.png",c:"課程供需對比：自創「選讀指數」（人次占比 ÷ 門數占比）標紅藍示警，給明年開課規劃一把尺——分析不只是畫圖，是給決策工具（示意值）"}]},
 
- {id:"handover", cat:["doc","ai"], svg:"handover",
+ {id:"handover", cat:["doc"], svg:"handover",
   title:"📚 年度交接系統（一份原稿、三種版本）", status:"live", statusTxt:"✅ 持續維護中",
   one:"同一份業務知識，自動輸出成三種版本：給 AI 讀的手冊、自動產生的 Word 手冊、填三個日期就展開整年的時程表。",
   num:"16 章手冊，驗收標準是「新人照著做就能跑完一年」",
@@ -1117,11 +1366,11 @@ const PROJECTS = [
   tech:["Markdown/JSON 原始碼","Python 產檔腳本","Claude Skill","知識架構設計"],
   shots:[{s:"assets/handover-notion.png",c:"Notion「牛寶工作台」入口（示意版）：六個資料庫鏡像的總覽，頁面裡就寫明「規則正本仍在手冊，Notion 只是鏡像」——單一資料來源的原則貫徹到每個出口"},{s:"assets/handover-skills.png",c:"Skill 目錄（示意版，欄位同真實版、內容為示範）：40+ 本手冊依「工具與技術／本人與業務」分組，每本標註什麼時候用、管哪條業務線、管什麼——接手的人用這張表就能找到所有規則"},{s:"assets/handover-flowcards.png",c:"流程卡（示意版，內容為示範）：一卡一流程的索引——何時做、做完會有什麼、先要有什麼、地雷在哪、對應時程月份；全文在手冊，這裡是給人快速翻的卡片層"},{s:"assets/handover-sop-grade.jpg",c:"對學生端的圖解 SOP：「成績單下載教學」四步驟說明圖——交接不只對同事，對使用者的說明也要圖解到照著走就會（AI 協作製圖）"},{s:"assets/handover-sop-system.jpg",c:"對接手者的系統操作圖解：「已繳款學生統計教學」——後台在哪裡點、每週做一次、統計口徑的提醒都畫進圖裡（畫面為空資料示範）"}]},
 
- {id:"desk", cat:["ai","web"], svg:"desk",
+ {id:"desk", cat:["web"], svg:"desk",
   title:"交接工作站：給新同事的一站式工作網站", status:"live", statusTxt:"✅ 已上線・內部使用中（要登入，不對外公開）",
   one:"把兩個計畫的名單轉檔、進度追蹤和信件範本收進同一個網站，新同事不用再在筆記、試算表和巨集之間跳來跳去。",
   num:"49 種錯檔情境全部擋下，整條流程都用假資料測過",
-  stats:[{n:"16",u:"頁",t:"分共用、跨校通識、SOS 三區"},{n:"13",u:"種",t:"認得出的檔案，丟錯頁會指路"},{n:"10",u:"分鐘",t:"原本四、五小時的工作量（我的估計）"}],
+  stats:[{n:"18",u:"頁",t:"分共用、跨校通識、開課端、SOS 四區"},{n:"13",u:"種",t:"認得出的檔案，丟錯頁會指路"},{n:"10",u:"分鐘",t:"原本四、五小時的工作量（我的估計）"}],
   role:"我的角色：要做什麼、刻意不做什麼由我決定，每一輪都自己看過再回饋，和 AI 結對開發。",
   why:"我剛接工作時連 XLOOKUP 都不會。前承辦人留下的 RPA 我不懂底層邏輯，後來改請 AI 教我寫 VBA，再後來有了能直接幫忙整理資料的 AI 工具，卻卡在學校的資料有個資。所以我換一個做法：AI 只寫程式，我用假資料確認它的思路，再用易用性測試和啟發式評估反覆檢查。AI 從頭到尾沒有碰過原始資料，交接工作站就是這樣做出來的。",
   learn:"一開始只確認「對的檔案轉得對不對」。後來故意把錯的檔案丟進每一個工具，才發現有幾處會安靜地產出錯的結果：丟錯檔還顯示轉換成功，名單少讀了學生卻照樣能下載。學到：使用者經驗課教的啟發式評估真的很重要。讓使用者知道現在的狀態（十大原則的第一條）、預防出錯、做錯了可以復原，這幾點只從行政需求出發很容易漏掉，還好我上過這門課。",
@@ -1131,18 +1380,21 @@ const PROJECTS = [
       "學生個資不離開電腦：名單和報表都在瀏覽器裡處理，不上傳，也不進共用試算表",
       "丟錯檔會被擋下來：網站認得 13 種檔案，49 種錯檔情境全部擋下。提醒固定三段：哪裡不對、這一頁要的檔、怎麼修，認得出是別種檔還會說該拖去哪一頁",
       "用假資料把整條流程測過：做幾份假名單，故意放進打錯的信箱、重複的列、四個字的名字，確認每一種都被檢查抓到",
-      "新同事自己改得動：14 頁說明文字和 14 封信件範本都能在網站上改、可以還原，改錯了有「復原上一步」，另外附維護手冊",
+      "新同事自己改得動：每一頁的說明文字和 13 封信件範本都能在網站上改、可以還原，改錯了有「復原上一步」，另外附維護手冊",
+      "12 月新增開課端成績區：選一個資料夾，成績報表一次做完四件事：找出一般生、刪掉不要的分頁、填上學校欄、接成一張總表。拿三份原始檔實測，一般生加跨校生的人數和原表總數對得上",
+      "多人一起用也不打架：臨時多出來的事放「臨時任務認領」，誰有空誰認領；網站有新版本或同事改了資料，頁面最上面會提醒重新整理",
       "省下的時間：每個工作區原本至少是四、五個小時的工作量，現在大約十分鐘做完（我自己的估計）"],
   tech:["HTML／JavaScript 靜態網站","SheetJS／ExcelJS","Google Apps Script＋試算表","Cloudflare Pages","docxtemplater","AI 結對開發"],
-  feats:[{name:"共用（6 頁）",items:["首頁與建置檢查","學校庫","窗口庫","課程表","信件範本庫","設定"]},
+  feats:[{name:"共用（7 頁）",items:["首頁與建置檢查","學校庫","窗口庫","課程表","信件範本庫","臨時任務認領","設定"]},
          {name:"跨校通識（4 頁，另 1 頁規劃中）",items:["名單工作區","寄信名單轉換","學習概況整理","報價與收據"]},
+         {name:"開課端（1 頁）",items:["成績區：找一般生、刪分頁、填學校欄、接總表"]},
          {name:"SOS 暑期線上學院（6 頁）",items:["窗口簿","學分認抵表統整","學校科系匯入檔","成績公文檔","年度時間線","系統地圖"]},
          {name:"每一頁都有的",items:["丟錯檔提醒（認得 13 種檔案）","上傳的地方都附範例檔","建置檢查 12 項","復原上一步（最近 10 步）","資料只封存不刪除","說明文字可以在站上改","操作紀錄","四段字級"]}],
-  details:[{name:"信件範本庫（14 封）",items:["選好範本與學校，收件人自動帶對應角色的窗口，固定要副本的人也自動加上","金額從報價頁帶、日期從年度時間線帶，寄前要手填的格子集中在上面填一次","寄給很多學校時，一鍵複製整批收件人，沒有信箱的學校會另外列出來","範本可以在站上改，入口只有一個、存檔前再問一次，改壞了能還原","臨時改的字不會存，畫面上直接寫明，免得以為改好了"]},
+  details:[{name:"信件範本庫（13 封）",items:["選好範本與學校，收件人自動帶對應角色的窗口，固定要副本的人也自動加上","金額從報價頁帶、日期從年度時間線帶，寄前要手填的格子集中在上面填一次","寄給很多學校時，一鍵複製整批收件人，沒有信箱的學校會另外列出來","範本可以在站上改，入口只有一個、存檔前再問一次，改壞了能還原","臨時改的字不會存，畫面上直接寫明，免得以為改好了"]},
            {name:"系統地圖（各個網站與系統的統整）",items:["一張「月份 × 系統」的表：哪個月哪個系統要建置、先隱藏、開放，一眼看完","每個系統一張卡：誰在看、什麼時候開什麼、每年要改哪裡、處理步驟","每張卡有年度檢核清單，做完打勾，換年度重新開始","報名開放當天要做的事，獨立成一張清單","帳號只寫提醒，不放密碼"]},
            {name:"年度時間線",items:["填幾個錨點日期，其他日期照關聯自動算","對外的日期一改，跳出要同步更新的地方，逐項打勾","新年度從上一年複製當草稿，每一列標「草稿待確認」"]},
            {name:"交接說明",items:["每一頁頂端的說明與步驟集中在設定裡，承辦人自己改得動，不用碰程式","複雜的做法另外做圖解頁，用一個假例子從頭走一遍","每個上傳的地方旁邊就是範例檔，設定頁再集中列一次","附維護手冊：哪些在網站上改、哪些要改程式，也寫了以後怎麼搬到公司帳號"]},
-           {name:"防呆與體貼",items:["加退選的檔整份沒有標註，就當沒有異動並提醒，不替人猜","產出的檔裡，同課同名的人塗淺藍底，名字不尋常的塗黃底，提醒收檔的人多看一眼","學期、操作者、卸任的窗口都只封存不刪除，紀錄留得住","儲存時按鈕整排鎖住並顯示處理中；連不上試算表時先用上次的資料","操作紀錄一天一組收合，字級有四段可以調"]}],
+           {name:"防呆與體貼",items:["加退選的檔整份沒有標註，就當沒有異動並提醒，不替人猜","產出的檔裡，同課同名的人塗淺藍底，名字不尋常的塗黃底，提醒收檔的人多看一眼","學期、操作者、卸任的窗口都只封存不刪除，紀錄留得住","儲存時按鈕整排鎖住並顯示處理中；連不上試算表時先用上次的資料","還原或合併資料前先列出對照，動手前自動下載一份備份","臨時任務每個動作動手前先重讀最新的清單，同事先認領了會提示，不會蓋掉","說明文字非必要就拿掉，必要的收進折疊，畫面只留要動手的東西","操作紀錄一天一組收合，字級有四段可以調"]}],
   shots:[{s:"assets/desk-home.webp",c:"首頁：一進來先看建置檢查，缺什麼資料、缺了會怎樣都列出來，下面是兩個計畫的快速入口與最近操作（示範資料）"},
          {s:"assets/desk-roster-files.webp",c:"名單工作區第 2 步：一次拖進四個檔，三份名單靠檔名自動對到課程；拖錯頁的那一份被擋下，提醒卡說它是哪種檔、該拖去哪一頁（示範資料）"},
          {s:"assets/desk-roster-check.webp",c:"第 3 步檢查報告：重複列、全校同名、信箱網域打錯、姓名格式都先列出來，紅色的要先處理才能產檔（學生皆為虛構）"},
@@ -1152,25 +1404,32 @@ const PROJECTS = [
          {s:"assets/desk-timeline.webp",c:"年度時間線：填幾個錨點日期，其他日期自動跟著算，紅線是今天；對外的日期改了會提醒要同步哪些地方（日期為示範）"},
          {s:"assets/desk-schools-undo.webp",c:"學校庫：狀態直接用下拉改。剛改完，下方跳出「復原」提示，左下角也留著最近一步（校名皆為虛構）"},
          {s:"assets/desk-settings.webp",c:"設定頁：所有範例檔集中列一次；每一頁的說明文字都能在這裡改，承辦人不用動程式"},
+         {s:"assets/desk-tasks.webp",c:"臨時任務認領（12 月新增）：臨時多出來的事放這裡，誰有空誰認領，做完按已完成、打勾收起來，每一步都留下誰在哪天做的（示範資料）"},
+         {s:"assets/desk-grades.webp",c:"開課端成績區（12 月新增）：選一個資料夾，找一般生、刪分頁、填學校欄、接成一張，四件事一次做完，原本的檔不會被改（還沒選檔的畫面）"},
          {s:"assets/desk-guide.webp",c:"圖解頁「補學號」：用一個假例子從頭走一遍，先講在做什麼，再給公式，最後照著做（姓名與信箱皆為虛構）"}]},
 
- {id:"nubao", cat:["ai"], svg:"nubao",
-  title:"🐮 AI 助理「牛寶」：我怎麼把 AI 當同事管", status:"live", statusTxt:"✅ 每天在用・持續進化中（這個網站也是牛寶蓋的）",
-  one:"把 AI 當團隊成員管理：43 本工作手冊、長期記憶、自動排程與白紙黑字的權限邊界，任何新的 AI 會話都能立刻接手我的工作。",
-  num:"43 本工作手冊、長期記憶、雲端排程",
-  role:"我的角色：AI 的主管。寫它的工作手冊、定它的權限邊界、驗收它的每一次產出——哪些事永遠要回到人身上，由我決定。",
-  learn:"曾經讓 AI 自動貼信箱標籤，它會誤判；解法不是要求它更準，而是收回那個權限改成人工。學到：把 AI 當同事管，最重要的不是教它做更多，而是寫清楚哪些事永遠要回到人身上。",
-  tip:"把 AI 當團隊成員：給它工作手冊（規則與口吻）、讓它有記憶（踩過的坑）、定它的權限（只建議、只讀）。三件事做到，換模型、換電腦都能接手。",
-  desc:"我最大的差異化不是會用 AI 聊天，而是把「怎麼把 AI 用好」做成一套會自己長大的系統。43 本技能手冊涵蓋三條業務線的規則、對學生／窗口／內部同事三種擬信口吻、我的視覺風格品味、檔案歸檔規範，甚至「交付前要用哪些專家視角自我檢查」；跨對話記憶讓每一次踩雷都變成防呆紀錄；雲端排程讓例行工作在我睡覺時也照跑。",
-  hi:["實際扛起來的工作：兩套信箱分流（SOS＋跨校通識）每日自動運轉、提前交成績主控台、報名分析報告、履歷雙視角總體檢、這個作品集網站——全部在手冊規範下產出，而不是每次重新教",
-   "權限治理白紙黑字：AI 只建議不代行、對外信件只建草稿、自動化只「讀＋報告」不寫入我手動管理的空間；發現自動貼標籤會誤判時，解法是收回權限改人工，而不是要求 AI 更準",
-   "踩雷必留紀錄：每次出錯寫成「症狀→原因→解法」存進手冊，新的 AI 會話不再重犯同一個坑",
-   "交付品質制度化：完成前須自行生成該領域專家（主管、HR、美編、UX……）檢閱修正，我看到的第一版就是檢查過的版本",
-   "可攜性：手冊＋記憶一鍵打包成交接包，換電腦、換 AI 模型都能無痛搬家；Notion 上另有六庫鏡像給人看"],
-  tech:["Claude Code","Skill / Memory 架構","雲端排程","AI 治理"],
-  shots:[{s:"assets/handover-skills.png",c:"牛寶的「工作手冊書櫃」：40+ 本 skill 的 Notion 目錄鏡像（示意版）——業務規則、信件口吻、視覺品味、檔案規範全部成冊，這就是任何新 AI 會話能立刻接手的原因"}]},
+ {id:"werewolf", cat:["web"],
+  title:"狼人殺紀錄網站：幫朋友團記每一局", status:"live", statusTxt:"✅ 已上線・朋友團自己用（要密碼，不對外公開）",
+  one:"朋友團每次聚會打狼人殺，要記誰出席、誰拿什麼身分、每一輪怎麼投票。我把它做成三步記完一局的網站，勝率和投狼率自動算。",
+  num:"記一局三步；勝率、投狼率自動算；站內說明 10 章 58 條",
+  role:"我的角色：幫朋友做的私人專案。規則是朋友定的，我負責把規則問清楚，和 AI 一起做成網站；上線後請 AI 模擬資深玩家、設計師、專門搗蛋的人各走一輪，回報的 38 條全部修掉（模擬，不是真人施測）。",
+  learn:"有人想刪一局，結果連當天的出席名單一起不見。程式照寫的做，問題出在那顆鈕叫「刪除這天的紀錄」，旁邊沒寫會連名單一起刪，真正只刪一局的鈕在另一頁。後來加了「復原上一步」（最多 30 步）和伺服器端的還原點（最多 60 份）。學到：會刪東西的按鈕，名字和位置比確認視窗重要。",
+  tip:"多人共用的資料，先想「按錯了怎麼救回來」再想功能。復原留給當下發現的人，還原點留給隔天才發現的人。",
+  desc:"朋友原本有一張紀錄表，網站裡的身分紀錄表就照那張表排。月曆上有開團的日子標出人數與局數，點進去是當天的出席與各局清單。記一局分三步：入座與身分、每輪投票、結果，下一局會自動帶上一局的座位。名冊上的場數、勝率、投狼率（好人投票投中狼人的比例）、警徽投對率（選警長時把票投給好人的比例）、最佳玩家次數都是自動算的。每一團的規則不同，所以版型與角色說明都能自己改。",
+  hi:["兩種視角：玩家打開就能看每一天誰投誰、誰出局；身分、投狼率、技能紀錄要等主持人（上帝）填了勝負才公開，中途打開不會被暴雷",
+      "記一局三步：入座與身分、每輪投票、結果；投票先點被投的人，再點舉手的人，沒點到的算棄票",
+      "版型可以新增、複製、改名，每一局用下拉選單選；臨時多一個特殊角色也記得下來",
+      "兩道密碼：一道進站，一道給主持人解鎖",
+      "按錯救得回來：復原上一步最多 30 步，伺服器另外留最多 60 份還原點",
+      "網頁檔裡沒有任何真實姓名，名單另外匯入"],
+  tech:["Cloudflare Pages","D1 資料庫","Pages Functions","單檔 HTML／JavaScript","站台密碼"],
+  shots:[{s:"assets/werewolf-calendar.webp",c:"月曆：有開團的日子標出到場人數與打了幾局，下面列接下來的團與最近打過的（網站內建的示範資料，玩家皆為虛構）"},
+         {s:"assets/werewolf-vote.webp",c:"記一輪投票：先點被投的人，再點舉手的人，票數自動加總，沒點到的算棄票（示範資料）"},
+         {s:"assets/werewolf-result.webp",c:"身分紀錄表：照朋友原本那張表排，每一局的身分、投狼率、狼人行動並排（示範資料）"},
+         {s:"assets/werewolf-roster.webp",c:"名冊：場數、勝率、投狼率、警徽投對率都是自動算的（示範資料）"},
+         {s:"assets/werewolf-mobile.webp",c:"手機版月曆：聚會現場用手機記，下方是固定的導覽列（示範資料）"}]},
 
- {id:"marketing", cat:["mkt"], svg:"mkt",
+ {id:"marketing", cat:["make"], svg:"mkt",
   title:"🎀 行銷 × 內容作品系列", status:"live", statusTxt:"✅ 已上線：四大系列 13 件作品，持續擴充中",
   one:"年度主視覺、四格漫畫說故事、搭節慶與倒數的檔期、集點抽籤的互動企劃，共四個系列，有專屬頁面。",
   num:"4 個系列、13 件作品",
@@ -1205,6 +1464,9 @@ const FEATURED = ["mail", "catlendar", "course", "nubao"];
 const stripEmoji = t => t.replace(/^\p{Extended_Pictographic}️?\s*/u, "");
 PROJECTS.forEach((p, i) => { p.title = stripEmoji(p.title); p.no = "No." + String(i + 1).padStart(2, "0"); });
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+/* 精選卡與咖啡廳下方連結的門牌號碼一律照資料順序填，不寫死在 HTML */
+document.querySelectorAll(".feat[data-id] .door").forEach(d => { const p = byId[d.closest(".feat").dataset.id]; if (p) d.textContent = p.no; });
+document.querySelectorAll('.legend a[href^="#work/"] i').forEach(i => { const p = byId[i.parentElement.getAttribute("href").slice(6)]; if (p) i.textContent = p.no; });
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 小鎮護照：看過的作品蓋「已參觀」章（記在這台瀏覽器；被擋就不記，頁面照常） ---------- */
@@ -1228,9 +1490,12 @@ function stamp(id) {
   updatePassport();
 }
 
-/* ---------- 全部作品（地標以外） ---------- */
+/* ---------- 全部作品（含精選；一件只歸一類） ---------- */
 const grid = document.getElementById("grid");
-const inFilter = (p, f) => f === "all" ? !FEATURED.includes(p.id) : p.cat.includes(f);
+const inFilter = (p, f) => f === "all" || p.cat.includes(f);
+let curFilter = "all";
+/* 作品視窗的上一件、下一件：跟著目前的篩選走；這件不在篩選結果裡（例如從首頁角色點進來）就走全部 */
+const navList = id => { const l = PROJECTS.filter(p => inFilter(p, curFilter)); return l.length > 1 && l.some(p => p.id === id) ? l : PROJECTS; };
 const statusName = { wip: "進行中", soon: "Coming soon" };
 const readMin = p => Math.max(1, Math.round(((p.desc || "").replace(/<[^>]+>/g, "").length + (p.hi || []).join("").length + (p.learn || "").length + (p.tip || "").length) / 220));
 const shortStatus = p => { const m = p.statusTxt.match(/^(\S+)\s*([^・：（]+)/); return m ? `${m[1]} ${m[2].trim()}` : p.statusTxt; };
@@ -1238,11 +1503,12 @@ function cardHTML(p) {
   /* 卡片圖＝她生的貓咪咖啡廳封面（assets/cover-<id>.webp，1200×800） */
   const media = p.cover === false ? SVGS[p.svg]   /* 還沒有封面圖的作品先用手繪風示意 SVG */
     : `<img class="cover" src="assets/cover-${p.id}.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">`;
-  return `<div class="media">${media}<span class="door">${p.no}</span>${statusName[p.status] ? `<span class="status">${statusName[p.status]}</span>` : ""}</div>
+  return `<div class="media">${media}<span class="door">${p.no}</span>${p.award ? `<img class="award" src="assets/award-ribbon.webp" alt="${p.award}" width="240" height="240" loading="lazy" decoding="async">` : ""}${statusName[p.status] ? `<span class="status">${statusName[p.status]}</span>` : ""}</div>
     <div class="body"><h3><a class="card-link" href="#work/${p.id}">${p.title}</a></h3><p class="txt">${p.one}</p><div class="num">✿ ${p.num}</div>
     <div class="cmeta"><span>⏱ 約 ${readMin(p)} 分鐘讀完</span><span>${shortStatus(p)}</span></div></div>`;
 }
 function render(filter) {
+  curFilter = filter;
   grid.innerHTML = "";
   let n = 0;
   PROJECTS.forEach(p => {
@@ -1259,10 +1525,15 @@ function render(filter) {
   });
   document.getElementById("gridStatus").textContent = `顯示 ${n} 件作品`;
 }
-document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.classList.contains("on"))));
+/* 篩選鈕：件數由程式算，鈕上直接顯示 */
+document.querySelectorAll("#chips .chip").forEach(c => {
+  c.setAttribute("aria-pressed", String(c.classList.contains("on")));
+  c.dataset.label = c.textContent.trim();
+  c.insertAdjacentHTML("beforeend", `<span class="cnt">${PROJECTS.filter(p => inFilter(p, c.dataset.f)).length}</span>`);
+});
 document.getElementById("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
-  document.querySelectorAll(".chip").forEach(c => { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", String(c === b)); });
+  document.querySelectorAll("#chips .chip").forEach(c => { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", String(c === b)); });
   render(b.dataset.f);
 });
 document.querySelectorAll(".feat .media[data-svg]").forEach(m => m.insertAdjacentHTML("afterbegin", SVGS[m.dataset.svg]));
@@ -1683,7 +1954,7 @@ const DKS = [
    "四個步驟帶著做：選學校、拖檔、看檢查報告、下載。檔名自動對到課程，信箱和重複的問題先列出來。檔案統整的工具都附三樣東西：錯誤提醒、範本下載、教學說明（例如怎麼用 XLOOKUP）。", ["四步驟", "認得 13 種檔案", "49 種錯檔情境擋下"]],
   ["信件範本", "信件範本庫", ["desk-templates"],
    "信件範本散落在不同地方，要找歷年的範本很麻煩。Gmail 的範本功能也不好用：不能畫表格，直接改 HTML 又容易跑版。每次寄信還要自己查這所學校該寄給誰，再把校名和日期改進去。",
-   "選好範本和學校，收件人與副本自動帶出，日期從年度時間線帶、金額從報價頁帶，要手填的格子集中在上面。寄給很多學校時，一鍵複製整批收件人。", ["14 封範本", "範本能在站上改"]],
+   "選好範本和學校，收件人與副本自動帶出，日期從年度時間線帶、金額從報價頁帶，要手填的格子集中在上面。寄給很多學校時，一鍵複製整批收件人。", ["13 封範本", "範本能在站上改"]],
   ["系統地圖", "系統地圖（各個網站與系統的統整）", ["desk-systems"],
    "哪個系統什麼時候要開、要關、要改什麼，寫在手冊的文字裡，要整章讀完才拼得出全貌。東西容易找不到，也容易用錯系統、登錯帳號，因為很多帳號的權限不一樣。要一次處理好幾個網站的時候，常常東漏西漏。",
    "一張「月份 × 系統」的表，一眼看完整年。每個系統另有一張卡，寫誰在看、每年要改哪裡、處理步驟，還有年度檢核清單可以打勾。", ["15 列系統與例行工作", "每張卡都能在站上改"]],
@@ -1695,7 +1966,7 @@ const DKS = [
    "學校每學期一組編號與狀態，直接用下拉改。每位窗口標上負責的角色，這所學校誰管名單、誰管經費一眼看得到；換人只標卸任、不刪除。改錯了按「復原上一步」，最近十步都退得回去。", ["復原最近 10 步", "只封存不刪除"]],
   ["交接說明", "交接說明：說明文字、圖解頁、範例檔", ["desk-settings", "desk-guide"],
    "長篇的做法說明擠在工具頁上，新同事讀不完。說明寫死在程式裡，我不在就沒有人改得動。",
-   "說明就放在要用的那一頁，需要的時候馬上看得到，也都能在設定裡改。複雜的做法另外做成圖解頁，用一個假例子從頭走一遍。每個上傳的地方旁邊就是範例檔。", ["15 頁說明可改", "18 個範例檔與模板"]]
+   "說明就放在要用的那一頁，需要的時候馬上看得到，也都能在設定裡改。複雜的做法另外做成圖解頁，用一個假例子從頭走一遍。每個上傳的地方旁邊就是範例檔。", ["說明能在站上改", "18 個範例檔與模板"]]
 ];
 PLAY.desk = {
   html: () => ph("七站走一遍：以前怎麼做，現在怎麼做", "點任何一站，或按「下一站」；圖可以點開放大") +
@@ -1902,6 +2173,258 @@ PLAY.marketing = {
     r.addEventListener("input", draw); draw();
   }
 };
+/* 12 個資去識別化：前後對照小動畫（2026-12-16 她定：改成看動畫，強調實用與好用。遮法與「抓到 9 筆」照工具核心實際跑出來的結果；第三段照工具進度快照 12/09 她試用 50 個檔後改的項目；內容全是虛構） */
+const DV_ROWS = [["王小明", "王O明", "110550123", "11*****23", "0912-345-678", "0912-***-678", 88],
+                 ["歐陽小美", "歐OO美", "110550456", "11*****56", "0933-222-111", "0933-***-111", 92],
+                 ["林大華", "林O華", "110550789", "11*****89", "0955-888-777", "0955-***-777", 59]];
+const DV = [
+  { a: 0, f: 0, ms: 2400, cap: "一份成績表，有 3 位學生的姓名、學號、電話。想請 AI 幫忙算平均。" },
+  { a: 0, f: 1, ms: 1600, cap: "最省事的做法：整個檔案直接傳上去。" },
+  { a: 0, f: 1, ms: 4400, cap: "AI 算好了。可是 3 個人的姓名、學號、電話，也一起離開了你的電腦。" },
+  { a: 1, f: 0, ms: 2400, cap: "好用 ① 拖進去：上傳之前，先把檔案拖進小工具。" },
+  { a: 1, f: 0, ms: 3400, cap: "好用 ② 看一眼：它抓到 9 筆，先遮給你看。" },
+  { a: 1, f: 0, ms: 2800, cap: "好用 ③ 按一下：另存一份遮好的副本，原檔沒有動。" },
+  { a: 1, f: 1, ms: 4600, cap: "實用：把副本傳給 AI，平均照樣算得出來，它讀到的只有遮過的字。" },
+  { a: 2, ms: 3000, cap: "做好之後先找洞：請 AI 扮演專門亂按的人，丟各種怪檔案進去。" },
+  { a: 2, ms: 4200, cap: "再自己拿 50 個檔跑一批，卡住的地方一個個改掉。" },
+  { a: 2, ms: 3000, cap: "最後包成免安裝版，同事解壓縮、點兩下就能用。" },
+  { a: 3, ms: 0, cap: "同一份成績表，差在上傳之前多了三個動作。" }
+];
+const DV_ACTS = ["直接傳", "先遮再傳", "改順手", "一句話"];
+const DV_STEPS = [[7, "請 AI 扮演亂按的人找洞", "「以為遮了、其實沒遮」的地方最先補"],
+                  [8, "跑一批檔的時候", "有進度條，知道跑到第幾個"],
+                  [8, "想確認有沒有抓錯", "點一列，就看得到前後文"],
+                  [8, "一次遮很多檔", "副本集中放進一個新資料夾"],
+                  [9, "同事也要用", "解壓縮、點兩下，不用安裝"]];
+PLAY.deid = {
+  html: () => ph("交給 AI 之前，先遮一下", "半分鐘小動畫，內容全是假資料") +
+    `<div class="dv-acts" role="group" aria-label="動畫分四段，可以直接跳">${DV_ACTS.map((t, i) => `<button class="pb" type="button" data-dvact="${i}">${t}</button>`).join("")}</div>
+     <div class="dv-ctl"><button class="pb ghost" type="button" data-dv="prev">上一步</button><button class="pb go" type="button" data-dv="play">▶ 播放</button><button class="pb ghost" type="button" data-dv="next">下一步</button><span class="dv-count" data-dvcount></span></div>
+     <p class="dv-cap" data-dvcap aria-live="polite"></p>
+     <div class="dv-scene" data-dvscene></div>`,
+  init: root => {
+    const q = s => root.querySelector(s), N = DV.length;
+    const scene = q("[data-dvscene]"), cap = q("[data-dvcap]"), count = q("[data-dvcount]");
+    const playBtn = q('[data-dv="play"]'), prevBtn = q('[data-dv="prev"]'), nextBtn = q('[data-dv="next"]');
+    let k = 0, fwd = true, playing = false, timer = 0, guard = 0;
+    const fresh = on => (on && fwd ? " dv-in" : "");
+    const lag = (on, ms) => (on && fwd ? ` style="animation-delay:${ms}ms"` : "");
+    const table = (masked, flip, dim) => `<div class="dv-scroll"><table class="dv-tbl${dim ? " dv-dim" : ""}"><thead><tr><th>姓名</th><th>學號</th><th>電話</th><th>成績</th></tr></thead><tbody>${DV_ROWS.map((r, i) =>
+      `<tr>${[0, 2, 4].map(c => `<td${masked ? ` class="dv-m${flip ? " dv-flip" : ""}"${flip ? ` style="animation-delay:${i * 200 + c * 45}ms"` : ""}` : ""}>${r[c + (masked ? 1 : 0)]}</td>`).join("")}<td>${r[6]}</td></tr>`).join("")}</tbody></table></div>`;
+    const fileWin = () => {
+      const tool = DV[k].a === 1, masked = tool && k >= 4;
+      const bar = k === 3 ? "成績表.xlsx 拖進來了，掃描中。" : k === 4 ? "抓到 9 筆：姓名 3、學號 3、電話 3。不想遮的可以取消。" :
+        `<span class="dv-chip">成績表.xlsx・原檔沒動</span> <span class="dv-chip dv-new">成績表_去識別化.xlsx・副本</span>`;
+      return win(tool ? "個資去識別化工具" : "成績表.xlsx", table(masked, k === 4 && fwd, k === 3) + (tool ? `<p class="dv-bar${fresh(k <= 5)}">${bar}</p>` : ""));
+    };
+    const quote = m => { const r = DV_ROWS[2], mk = t => (m ? `<span class="dv-ok">${t}</span>` : `<mark>${t}</mark>`); return `${mk(r[m ? 1 : 0])}（${mk(r[m ? 3 : 2])}，${mk(r[m ? 5 : 4])}）`; };
+    const aiWin = () => {
+      const m = DV[k].a === 1, sentAt = m ? 6 : 1, doneAt = m ? 6 : 2, done = k >= doneAt;
+      let h = `<span class="dv-verdict ${done ? (m ? "dv-good" : "dv-bad") : "dv-idle"}${fresh(k === doneAt)}"${lag(k === doneAt, m ? 1100 : 600)}>${done ? (m ? "AI 只讀到遮過的字，個資留在電腦裡" : "AI 讀到了 3 個人的真實個資") : "AI 還沒讀到任何東西"}</span>`;
+      if (k >= sentAt) h += `<div class="dv-me${fresh(k === sentAt)}"><span class="dv-chip${m ? " dv-new" : ""}">${m ? "成績表_去識別化.xlsx" : "成績表.xlsx"}</span> 幫我算平均，看誰不及格</div>`;
+      if (done) h += `<div class="dv-bot${fresh(k === doneAt)}"${lag(k === doneAt && m, 500)}>平均 79.7 分。不及格 1 位：${quote(m)}。</div>`;
+      return win("AI 助理", `<div class="dv-ai">${h}</div>`);
+    };
+    const stepsWin = () => win("自己用過之後，改了這幾個地方", `<ol class="dv-steps">${DV_STEPS.map((s, i) =>
+      `<li class="${k >= s[0] ? "dv-on" + fresh(k === s[0]) : ""}"${lag(k === s[0], (i - DV_STEPS.findIndex(x => x[0] === s[0])) * 260)}><b>${s[1]}</b><span>→ ${s[2]}</span></li>`).join("")}</ol>`);
+    const sumWin = () => win("前後對照", `<div class="dv-sum">
+      <p class="dv-cmp${fresh(true)}"><span class="dv-verdict dv-bad">直接傳</span>AI 讀到 ${quote(false)}</p>
+      <p class="dv-cmp${fresh(true)}"${lag(true, 300)}><span class="dv-verdict dv-good">先遮再傳</span>AI 讀到 ${quote(true)}</p>
+      <ul class="dv-pts${fresh(true)}"${lag(true, 650)}><li><b>實用</b>平均 79.7 分照樣算得出來，個資沒有離開電腦。</li><li><b>好用</b>拖進去、看一眼、按一下。同事解壓縮就能用。</li></ul></div>`);
+    const draw = () => {
+      const a = DV[k].a, end = k === N - 1;
+      scene.innerHTML = a === 3 ? sumWin() : a === 2 ? stepsWin() : `<div class="two dv-f${DV[k].f}">${fileWin()}${aiWin()}</div>`;
+      cap.textContent = DV[k].cap;
+      count.textContent = `${k + 1}／${N}`;
+      root.querySelectorAll("[data-dvact]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.dvact === a)));
+      prevBtn.disabled = k === 0; nextBtn.disabled = end;
+      playBtn.textContent = playing ? "⏸ 暫停" : end ? "↻ 重看" : "▶ 播放";
+    };
+    const go = n => { fwd = n > k; k = n; draw(); };
+    const stop = () => { clearTimeout(timer); playing = false; };
+    const tick = () => {
+      timer = setTimeout(() => {
+        if (!root.isConnected || !root.getClientRects().length) { stop(); draw(); return; }
+        const lost = document.activeElement === nextBtn;
+        go(k + 1);
+        if (k < N - 1) tick(); else { stop(); playBtn.textContent = "↻ 重看"; if (lost) { guard = Date.now(); playBtn.focus(); } }
+      }, DV[k].ms);
+    };
+    const play = () => { stop(); if (k === N - 1) { k = 0; fwd = true; } playing = true; draw(); tick(); };
+    root.addEventListener("click", e => {
+      const b = e.target.closest("[data-dv],[data-dvact]"); if (!b || !root.contains(b)) return;
+      if (b.dataset.dvact != null) { stop(); k = -1; go(DV.findIndex(f => f.a === +b.dataset.dvact)); return; }
+      if (b.dataset.dv === "play") { if (Date.now() - guard < 700) return; if (playing) { stop(); fwd = false; draw(); } else play(); return; }
+      stop(); go(Math.max(0, Math.min(N - 1, k + (b.dataset.dv === "next" ? 1 : -1))));
+      if (b.disabled) { guard = Date.now(); playBtn.focus(); }
+    });
+    draw();
+    if (!RM && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); if (!playing && k === 0) play(); } }, { threshold: .5 });
+      io.observe(scene);
+    }
+  }
+};
+
+/* 13 專案追蹤：你只要打勾，其他它自己算（示範專案，今天從 12/16 開始；「它改了幾個地方」是前後畫面實際比出來的數字） */
+const TK_DAY0 = 16, TK_DAYMAX = 26;
+const TK = [["場地與報名", [["訂場地", "Chrissy", 1, 5, 1], ["開報名表", "阿凱", 8, 12, 0], ["寄邀請信", "小魚", 15, 18, 0]]], ["當天流程", [["排流程表", "Chrissy", 16, 19, 0], ["印名牌", "阿凱", 22, 23, 0], ["整理回饋", "小魚", 0, 0, 0]]]];
+const TK_HELLO = "現在有 1 項逾期。打個勾把它清掉，或按「過一週」看放著不管會怎樣。";
+PLAY.tracker = {
+  html: () => ph("你只要打勾，其他它自己算", "示範專案「期末成果展」，內容是假資料") +
+    `<div class="tk-stick"><div class="tk-top" data-tktop></div><p class="tk-say" data-tksay role="status"></p></div>
+     <div class="pbar tk-acts"><button type="button" class="pb go" data-tk="week">▶ 什麼都不做，過一週</button><button type="button" class="pb ghost" data-tk="reset">重來</button></div>
+     ${win("期末成果展（示範）", `<div class="tk-proj" data-tkproj></div><div data-tkstages></div>`)}
+     <label class="tk-time"><span>今天是 <b data-tkday>12/16</b></span><input type="range" min="10" max="${TK_DAYMAX}" value="${TK_DAY0}" data-tktime aria-label="把今天往前或往後拉"></label>
+     <p class="note">原本是一份 Excel 追蹤表，完成數與狀態靠公式一層層加總，不懂公式的人一改就壞。改成工具之後，人只填任務，其他都是算出來的。</p>`,
+  init: root => {
+    const q = s => root.querySelector(s), top = q("[data-tktop]"), proj = q("[data-tkproj]"), stages = q("[data-tkstages]"), say = q("[data-tksay]");
+    const slider = q("[data-tktime]"), dayLab = q("[data-tkday]"), weekBtn = q('[data-tk="week"]');
+    let S, day, week, C, base, baseDay, timer = 0, running = false;
+    const setDay = d => { day = d; const mon = d - (((d - 14) % 7) + 7) % 7; week = [mon, mon + 6]; dayLab.textContent = `12/${d}`; slider.value = d; slider.setAttribute("aria-valuetext", `12 月 ${d} 日`); };
+    const state = (t, x) => x.done ? ["done", "完成"] : !t[3] ? ["none", "還沒排日期"] : day > t[3] ? ["late", `逾期 ${day - t[3]} 天`] : day >= t[2] ? ["doing", t[3] === day ? "今天到期" : `剩 ${t[3] - day} 天`] : ["todo", "未開始"];
+    const roll = list => list.every(s => s === "done") ? ["done", "完成"] : list.includes("late") ? ["late", "有逾期"] : list.some(s => s === "doing" || s === "done") ? ["doing", "進行中"] : ["todo", "未開始"];
+    const draw = () => {
+      let late = 0, wk = 0, risk = 0, done = 0, total = 0; const all = [];
+      stages.innerHTML = TK.map((st, a) => {
+        const kinds = [];
+        const rows = st[1].map((t, b) => {
+          const x = S[a][b], s = state(t, x); kinds.push(s[0]); all.push(s[0]); total++;
+          if (x.done) done++; else { if (s[0] === "late") late++; else if (t[3] && t[3] >= week[0] && t[3] <= week[1]) wk++; if (x.risk) risk++; }
+          return `<li class="tk-task${x.done ? " is-done" : ""}"><button type="button" class="tk-ck" role="checkbox" aria-checked="${x.done}" aria-label="${t[0]}：打勾完成" data-tkck="${a}-${b}"></button><span class="tk-n"><b>${t[0]}</b><small>${t[1]}・<span class="tk-d">${t[3] ? `12/${t[2]} 到 12/${t[3]}` : "還沒排日期"}</span></small></span><span class="tk-chip st-${s[0]}" data-tkv="t${a}-${b}">${s[1]}</span>${x.done ? "<span></span>" : `<button type="button" class="tk-flag" aria-pressed="${x.risk}" aria-label="${t[0]}：標成有風險" data-tkflag="${a}-${b}">⚑</button>`}</li>`;
+        }).join("");
+        const r = roll(kinds), n = S[a].filter(x => x.done).length;
+        return `<div class="tk-stage"><div class="tk-sh"><b>${st[0]}</b><span data-tkv="sc${a}">${n}／${st[1].length} 完成</span><span class="tk-chip st-${r[0]}" data-tkv="sp${a}">${r[1]}</span></div><ul class="tk-tasks">${rows}</ul></div>`;
+      }).join("");
+      const r = roll(all);
+      proj.innerHTML = `<b>整個專案</b><span data-tkv="pc">${done}／${total} 完成</span><div class="bar"><i style="width:${Math.round(100 * done / total)}%"></i></div><span class="tk-chip st-${r[0]}" data-tkv="pp">${r[1]}</span>`;
+      top.innerHTML = [["逾期", late], ["本週到期", wk], ["有風險", risk]].map((k, i) => `<div class="${k[1] ? "tk-hot" : ""}"><b data-tkv="n${i}">${k[1]}</b><span>${k[0]}</span></div>`).join("");
+      weekBtn.disabled = running || day >= TK_DAYMAX;
+      C = { late, wk, risk, done, total };
+    };
+    const snap = () => new Map([...root.querySelectorAll("[data-tkv]")].map(e => [e.dataset.tkv, e.textContent]));
+    const mark = prev => { let n = 0; root.querySelectorAll("[data-tkv]").forEach(e => { if (prev.get(e.dataset.tkv) !== e.textContent) { n++; (e.dataset.tkv[0] === "n" ? e.parentElement : e).classList.add("tk-chg"); } }); return n; };
+    const rebase = () => { base = snap(); baseDay = day; };
+    const halt = () => { clearTimeout(timer); running = false; };
+    const fresh = () => { halt(); S = TK.map(st => st[1].map(t => ({ done: !!t[4], risk: false }))); setDay(TK_DAY0); draw(); rebase(); say.textContent = TK_HELLO; };
+    const passWeek = () => {
+      rebase();
+      const goal = Math.min(TK_DAYMAX, day + 7), from = day, late0 = C.late, kb = document.activeElement === weekBtn, done = () => {
+        halt(); draw(); const n = mark(base); rebase();
+        say.textContent = C.late !== late0 ? `過了 ${day - from} 天，你一格都沒填，逾期從 ${late0} 項變成 ${C.late} 項。它每天自己重算。` : n ? `過了 ${day - from} 天，你一格都沒填，它自己改了 ${n} 個地方。` : `過了 ${day - from} 天，沒有東西需要它改。`;
+        if (day >= TK_DAYMAX) say.textContent += " 示範到 12/26 為止，按「重來」再玩一次。";
+        if (kb && (weekBtn.disabled || !document.activeElement || document.activeElement === document.body)) (weekBtn.disabled ? root.querySelector('[data-tk="reset"]') : weekBtn).focus();
+      };
+      if (RM) { setDay(goal); done(); return; }
+      running = true; weekBtn.disabled = true; say.textContent = "時間在走，你什麼都沒按。";
+      const step = () => { timer = setTimeout(() => { if (!root.isConnected || !root.getClientRects().length) { halt(); draw(); return; } setDay(day + 1); draw(); mark(base); if (day < goal) step(); else done(); }, 350); };
+      step();
+    };
+    root.addEventListener("click", e => {
+      const ck = e.target.closest("[data-tkck]"), fl = e.target.closest("[data-tkflag]"), bt = e.target.closest("[data-tk]");
+      if (bt) { if (bt.dataset.tk === "reset") fresh(); else if (!bt.disabled) passWeek(); return; }
+      const el = ck || fl; if (!el || !root.contains(el)) return;
+      halt();
+      const [a, b] = (ck ? ck.dataset.tkck : fl.dataset.tkflag).split("-").map(Number), x = S[a][b], prev = snap();
+      if (ck) { x.done = !x.done; if (x.done) x.risk = false; } else x.risk = !x.risk;
+      draw(); const n = mark(prev); rebase();
+      say.textContent = fl ? `${x.risk ? "你標了 1 面旗子" : "旗子拿掉了"}，「有風險」自己變成 ${C.risk}。` :
+        C.done === C.total ? "六個勾打完，兩個階段和整個專案都自己變成「完成」。你沒有碰任何公式。" : `你動了 1 格，它自己改了 ${n} 個地方（框起來的那些）。`;
+      (root.querySelector(ck ? `[data-tkck="${a}-${b}"]` : `[data-tkflag="${a}-${b}"]`) || root.querySelector(`[data-tkck="${a}-${b}"]`)).focus();
+    });
+    slider.addEventListener("input", () => {
+      halt(); setDay(+slider.value); draw(); const n = mark(base);
+      say.textContent = n ? `今天換成 12/${day}：你一格都沒動，它自己改了 ${n} 個地方。` : day === baseDay ? `回到 12/${baseDay}，畫面跟剛才一樣。` : `今天換成 12/${day}，沒有東西需要它改。`;
+    });
+    fresh();
+  }
+};
+
+/* 14 狼人殺紀錄：同一局，玩家和主持人看到的不一樣（2026-12-16 她定：強調雙視角、玩家看得到每天誰投誰、上帝能記什麼、設計小細節。誰看得到什麼照站內說明「誰看得到什麼」「一天的順序與警徽票」；8 位都是虛構玩家。投狼率＝好人投給狼人的次數 ÷ 真的投出去的票，棄票不算） */
+const WW_SEATS = [["阿哲", "平民"], ["小魚", "預言家"], ["大頭", "狼人"], ["Momo", "獵人"], ["阿凱", "女巫"], ["芋圓", "平民"], ["Ray", "狼人"], ["小安", "平民"]];
+const WW_SHERIFF = 1;
+const WW_DAYS = [{ ballots: [{ t: 2, v: [0, 1, 3, 4] }, { t: 1, v: [2, 6, 7] }], out: 2, dead: [] },
+                 { ballots: [{ t: 6, v: [0, 1, 4, 5] }, { t: 1, v: [6] }], out: 6, dead: [2, 3, 7] }];
+const WW_GOD = [
+  ["role", "入座與身分", "排座位、填每個人的身分。下一局會自動帶上一局的座位，不用重排。"],
+  ["vote", "每輪投票", "先點被投的人，再點舉手的人。票數自己加總，沒點到的就算棄票。"],
+  ["sheriff", "警長", "警長（★）的票算 1.5 票，所以 4 個人投出 4.5 票。警長把票歸給兩個人時，可以改回 1 票。"],
+  ["night", "死訊與技能", "點座位標成出局；昨天被投出局的人會自動帶到今天。獵人開槍帶走誰也記得下來，這一段只有上帝看得到。"],
+  ["end", "結果", "按好人勝或狼人勝、選 MVP，狼人可以記這局的打法和一句心得。勝負一填，身分與投狼率才對所有人公開。"],
+  ["undo", "按錯了", "按「復原」最多往回 30 步。每 10 分鐘和每次刪東西之前，還會自動留一份還原點。"]
+];
+PLAY.werewolf = {
+  html: () => ph("同一局，玩家和主持人看到的不一樣", "8 位都是虛構玩家") +
+    `<div class="pbar ww-bar">
+       <span class="ww-seg" role="group" aria-label="切換視角"><button type="button" class="pb" data-wwv="p">玩家視角</button><button type="button" class="pb" data-wwv="g">上帝視角</button></span>
+       <span class="ww-seg" role="group" aria-label="切換天數"><button type="button" class="pb" data-wwd="0">第 1 天</button><button type="button" class="pb" data-wwd="1">第 2 天</button></span>
+     </div>
+     <p class="ww-mode" data-wwhint role="status"></p>
+     <div class="ww-god" data-wwgod></div>
+     <div class="ww-board" data-wwboard>
+       <p class="ww-news" data-wwnews></p>
+       <div class="ww-seats" data-wwseats></div>
+       <div class="ww-tbl" data-wwtbl></div>
+       <div class="pbar ww-fin"><button type="button" class="pb" data-wwfin></button></div>
+     </div>
+     <div class="ww-panel" data-wwpanel></div>
+     <p class="note">朋友原本用一張表記，票要自己數、比例要自己算。現在聚會現場用手機記，玩家隨時打開都能看，又不會提早看到身分。</p>`,
+  init: root => {
+    const q = s => root.querySelector(s), seats = q("[data-wwseats]"), hint = q("[data-wwhint]"), news = q("[data-wwnews]"), tbl = q("[data-wwtbl]"),
+      godBox = q("[data-wwgod]"), board = q("[data-wwboard]"), panel = q("[data-wwpanel]"), finBtn = q("[data-wwfin]");
+    const nm = i => WW_SEATS[i][0], wolf = i => WW_SEATS[i][1] === "狼人", ids = WW_SEATS.map((s, i) => i);
+    const rate = (i, last) => { let hit = 0, n = 0; WW_DAYS.slice(0, last + 1).forEach(d => d.ballots.forEach(b => { if (b.v.includes(i)) { n++; if (wolf(b.t)) hit++; } })); return [hit, n]; };
+    const pct = r => `${Math.round(100 * r[0] / r[1])}%`;
+    let view = "p", day = 0, fin = false, feat = "", flip = false;
+    const draw = () => {
+      const D = WW_DAYS[day], god = view === "g", open = god || fin, last = fin ? WW_DAYS.length - 1 : day, voted = new Set();
+      D.ballots.forEach(b => b.v.forEach(i => voted.add(i)));
+      const votes = b => b.v.length + (b.v.includes(WW_SHERIFF) ? .5 : 0), prevOut = day ? WW_DAYS[day - 1].out : -1;
+      root.querySelectorAll("[data-wwv]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wwv === view)));
+      root.querySelectorAll("[data-wwd]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.wwd === day)));
+      hint.className = `ww-mode ${fin ? "is-f" : god ? "is-g" : "is-p"}`;
+      hint.textContent = fin ? (god ? "✓ 勝負填了。切回玩家視角，看那邊解鎖了什麼。" : "✓ 勝負填了，玩家這邊也解鎖：身分、投狼率、技能紀錄都看得到。") :
+        god ? "🔓 上帝視角（主持人）：8 個人的身分全開，也只有這裡能記錄。" : "🔒 玩家視角：這一局還在打。誰投誰、誰出局都看得到，身分鎖著。";
+      godBox.innerHTML = god ? `<b>上帝可以記的事和小細節，點一項看</b><div class="pbar">${WW_GOD.map(g => `<button type="button" class="pb" data-wwf="${g[0]}" aria-pressed="${feat === g[0]}">${g[1]}</button>`).join("")}</div><p class="ww-detail">${feat ? WW_GOD.find(g => g[0] === feat)[2] : "一局分三步記完：入座與身分、每輪投票、結果。"}</p>` : "";
+      board.className = `ww-board${god && feat ? ` hl-${feat}` : ""}`;
+      news.innerHTML = day === 0 ? "第 1 天：大家先選出警長小魚，再投票決定誰出局。" :
+        `第 2 天死訊：Momo、小安出局。${open ? "<b>技能紀錄：Momo 發動「獵人開槍」，帶走小安。</b>" : "怎麼出局的，玩家現在看不到。"}`;
+      seats.innerHTML = ids.map(i => {
+        const s = WW_SEATS[i], cls = [];
+        let st = "";
+        if (D.dead.includes(i)) { cls.push("is-dead"); st = `<em>${i === prevOut ? "昨天出局" : "已出局"}</em>`; }
+        else if (i === D.out) { cls.push("is-out"); st = "<em>被投出局</em>"; }
+        if (open) {
+          cls.push(wolf(i) ? "is-wolf" : "is-good"); if (flip) cls.push("ww-flip");
+          if (!wolf(i)) { const r = rate(i, last); st += `<em class="ww-rate">${r[1] ? `<small>投狼率</small> ${pct(r)}` : "還沒投過票"}</em>`; }
+        }
+        return `<div class="ww-seat ${cls.join(" ")}"${flip && open ? ` style="animation-delay:${i * 60}ms"` : ""}><i>${i + 1} 號${i === WW_SHERIFF ? `<u class="ww-badge">★ 警長</u>` : ""}</i><b>${s[0]}</b><span class="ww-role${open ? "" : " ww-lock"}">${open ? s[1] : "🔒 身分"}</span>${st}</div>`;
+      }).join("");
+      flip = false;
+      const who = i => `<span${open && wolf(i) ? ` class="ww-w"` : ""}>${nm(i)}${i === WW_SHERIFF ? `<u class="ww-star">★</u>` : ""}${open && wolf(i) ? "（狼）" : ""}</span>`;
+      const abst = ids.filter(i => !D.dead.includes(i) && !voted.has(i));
+      const fooled = D.ballots.find(b => !wolf(b.t) && b.v.some(wolf)), fw = fooled ? fooled.v.filter(wolf).length : 0;
+      tbl.innerHTML = `<b>第 ${day + 1} 天誰投誰</b><ul>${D.ballots.map(b => `<li><b>${nm(b.t)}　${votes(b)} 票${b.t === D.out ? "<u>出局</u>" : ""}</b><span>← ${b.v.map(who).join("、")}</span></li>`).join("")}${abst.length ? `<li><b>棄票</b><span>${abst.map(who).join("、")}</span></li>` : ""}</ul>
+        <p>★ 是警長，一票算 1.5 票。${open ? "投狼率＝好人投出去的票，有幾成投中狼人，網站自己算。" : ""}</p>
+        <p class="ww-aha">${open ? (fooled ? (fw === fooled.v.length ? `身分一開，票就看得懂了：投給${nm(fooled.t)}的票全是狼人投的。` : `身分一開，票就看得懂了：投給${nm(fooled.t)}的 ${fooled.v.length} 票裡，有 ${fw} 票是狼人投的。`) : "") : "只看票，猜得出誰是狼人嗎？切到上帝視角對答案。"}</p>`;
+      finBtn.setAttribute("aria-pressed", String(fin)); finBtn.textContent = fin ? "✓ 勝負填了：好人勝（再按一次回到還在打）" : "▶ 這局打完了：上帝填勝負";
+      panel.innerHTML = god ? "" : `<b>玩家打開網站</b><div class="checks">${["每天誰投誰", "誰出局", "誰是警長"].map(t => `<span>✓ ${t}</span>`).join("")}${["身分", "號碼的紅綠色", "投狼率", "誰用了什麼技能"].map(t => `<span class="${fin ? "" : "ww-lock"}">${fin ? "✓" : "🔒"} ${t}</span>`).join("")}<span class="ww-lock">🔒 本名，只有上帝看得到</span></div>`;
+    };
+    root.addEventListener("click", e => {
+      const b = e.target.closest("[data-wwv],[data-wwd],[data-wwfin],[data-wwf]"); if (!b || !root.contains(b)) return;
+      const was = view === "g" || fin, f = b.dataset.wwf;
+      if (b.dataset.wwv) view = b.dataset.wwv;
+      else if (b.dataset.wwd) day = +b.dataset.wwd;
+      else if (f) { feat = feat === f ? "" : f; if (feat === "night") day = 1; }
+      else fin = !fin;
+      flip = !RM && !was && (view === "g" || fin);
+      draw();
+      if (f) godBox.querySelector(`[data-wwf="${f}"]`).focus();
+    });
+    draw();
+  }
+};
+
 function playHTML(p, heading = true) { const P = PLAY[p.id]; return P ? `${heading ? "<h4>動手玩</h4>" : ""}<div class="play" data-play="${p.id}">${P.html()}</div>` : ""; }
 const linkRow = p => p.link ? `<div class="links"><a class="btn btn-line" href="${p.link}" target="_blank" rel="noopener">${p.linkTxt}</a></div>` : "";
 function playInit(scope) { scope.querySelectorAll(".play[data-play]").forEach(el => { const P = PLAY[el.dataset.play]; if (P && !el.dataset.ready) { el.dataset.ready = "1"; P.init(el); } }); }
@@ -1910,7 +2433,7 @@ function playInit(scope) { scope.querySelectorAll(".play[data-play]").forEach(el
 const dlg = document.getElementById("workDlg"), modal = document.getElementById("modal"), crumb = document.getElementById("dlgCrumb");
 let lastFocus = null, pushed = false, curId = null;
 function modalHTML(p) {
-  const i = PROJECTS.indexOf(p), prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  const list = navList(p.id), i = list.indexOf(p), prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   const head = `<span class="m-status">${p.statusTxt}</span>
     <h3 id="dlgTitle" tabindex="-1">${p.title}</h3>
     ${p.stats ? `<div class="stats">${p.stats.map(s => `<div><b>${s.n}<small>${s.u}</small></b><span>${s.t}</span></div>`).join("")}</div>${p.statsNote ? `<p class="stats-note">${p.statsNote}</p>` : ""}` : ""}`;
@@ -1931,9 +2454,9 @@ function modalHTML(p) {
 `;
   const evidence = `${p.annotated ? `<h4>${p.annotTitle || "逐區段設計思維"}</h4>` + p.annotated.map(a => `<div class="annot"><img src="${a.s}" alt="${a.t}" loading="lazy" decoding="async" data-cap="${a.t}：${a.n.replace(/<[^>]+>/g, "")}"><div class="note"><b>${a.t}</b>${a.n}</div></div>`).join("") : ""}
     ${p.shots && p.shots.length ? `<h4>截圖（示範資料／去識別化）</h4><div class="shots">${p.shots.map(x => `<figure><img src="${x.s}" alt="${x.c}" loading="lazy" decoding="async" data-cap="${x.c}"><figcaption>${x.c}</figcaption></figure>`).join("")}</div>` : ""}`;
-  const nav = `<div class="m-next"><button type="button" class="btn btn-line" data-nav="-1">← ${prev.title}</button><button type="button" class="btn btn-main" data-nav="1">下一件：${next.title} →</button></div>`;
   const evCount = (p.annotated ? p.annotated.length : 0) + (p.shots ? p.shots.length : 0);
-  const staged = evCount >= 3 || !!p.demo;   /* 內容長的才分段：先玩 → 故事 → 證據；短的一頁到底、互動置頂 */
+  const staged = evCount >= 3 || !!p.demo;
+  const nav = `<div class="m-next"><button type="button" class="btn btn-line" data-nav="-1">← ${prev.title}</button><button type="button" class="btn ${staged ? "btn-line" : "btn-main"}" data-nav="1">下一件：${next.title} →</button></div>`;   /* 內容長的才分段：先玩 → 故事 → 證據；短的一頁到底、互動置頂 */
   if (!staged) return head + `<p class="lede">${p.one}</p>` + linkRow(p) + (playPart ? `<h4>動手玩</h4>` + playPart : "") + story + evidence + nav;
   const hasEv = evCount > 0;
   return head + `
@@ -1953,8 +2476,8 @@ function setStage(n) {
   const tabs = modal.querySelector(".stages"); if (tabs) dlg.scrollTo({ top: Math.max(0, tabs.offsetTop - 12), behavior: RM ? "auto" : "smooth" });
 }
 function navBy(step) {
-  const i = PROJECTS.findIndex(p => p.id === curId);
-  openModal(PROJECTS[(i + step + PROJECTS.length) % PROJECTS.length]);
+  const list = navList(curId), i = list.findIndex(p => p.id === curId);
+  openModal(list[(i + step + list.length) % list.length]);
 }
 function openModal(p, { push = true } = {}) {
   const wasOpen = dlg.open;
@@ -1962,6 +2485,8 @@ function openModal(p, { push = true } = {}) {
   curId = p.id;
   modal.innerHTML = modalHTML(p);
   crumb.innerHTML = `<b>${p.no}</b>${p.title}`;
+  const navL = navList(p.id), chipOn = curFilter === "all" || navL === PROJECTS ? null : document.querySelector(`#chips .chip[data-f="${curFilter}"]`);
+  document.getElementById("dlgPos").innerHTML = `${navL.indexOf(p) + 1}／${navL.length}${chipOn ? `<span class="crumb-cat">・${chipOn.dataset.label}</span>` : ""}`;
   modal.querySelectorAll(".shots img, .annot img").forEach(im => im.addEventListener("click", () => openLight(im.src, im.dataset.cap)));
   modal.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => navBy(+b.dataset.nav)));
   playInit(modal);
@@ -2032,6 +2557,15 @@ setTimeout(() => document.querySelectorAll(".reveal:not(.in)").forEach(el => el.
 const hdr = document.querySelector("header");
 addEventListener("scroll", () => { toTop.style.display = scrollY > 600 ? "flex" : "none"; hdr.classList.toggle("shrunk", scrollY > 40); }, { passive: true });
 toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }));
+/* 導覽：標出目前在哪一區（桌機那排與手機那排共用） */
+const jumpLinks = [...document.querySelectorAll(".nav-links a, .m-jump a")];
+const jumpSecs = ["featured", "works", "method", "about"].map(id => document.getElementById(id)).filter(Boolean);
+const markSec = () => {
+  const y = innerHeight * .4; let cur = "";
+  jumpSecs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s.id; });
+  jumpLinks.forEach(a => { const on = a.getAttribute("href") === "#" + cur; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+};
+addEventListener("scroll", markSec, { passive: true }); markSec();
 const heroSvg = document.querySelector(".hero-art > svg");
 /* 手機只顯示場景中間（三棟房子＋三隻居民），桌機看整張 */
 if (heroSvg && heroSvg.dataset.mobileViewbox) {
