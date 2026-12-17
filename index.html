@@ -384,6 +384,10 @@ dialog{color:var(--ink)}
 .shots img{border-radius:12px;border:1px solid var(--line);cursor:zoom-in;transition:transform .15s;background:#fff;width:100%;height:auto}
 .shots img:hover{transform:scale(1.02)}
 .shots figcaption{font-size:.82em;color:var(--muted);margin-top:6px;line-height:1.6}
+.shots.pages{grid-template-columns:repeat(4,1fr)}
+.shots.pages img{aspect-ratio:1240/1754;object-fit:cover}
+@media (max-width:640px){.shots.pages{grid-template-columns:repeat(2,1fr)}}
+.shots-note{margin:6px 0 2px;font-size:.9em;line-height:1.8;color:var(--muted)}
 .annot{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center;margin:16px 0}
 .annot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
 .annot .note{background:var(--card);border-radius:14px;padding:14px 18px;font-size:.88em;line-height:1.8;border:1px solid #EBCDD0}
@@ -418,11 +422,23 @@ dialog{color:var(--ink)}
 @media (max-width:640px){.md-grid{grid-template-columns:1fr}}
 
 /* ---------- 放大圖（也是 dialog，疊在作品彈窗上面；Esc 只關最上層） ---------- */
-#lightbox{max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;margin:0;border:0;padding:16px;background:rgba(43,58,69,.92);cursor:zoom-out}
-#lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#lightbox{max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;margin:0;border:0;padding:16px;background:rgba(43,58,69,.92);cursor:zoom-out;overflow:auto}
+#lightbox[open]{display:flex;flex-direction:column;align-items:center;gap:12px}
 #lightbox::backdrop{background:transparent}
-#lightbox img{max-width:96vw;max-height:80vh;width:auto;height:auto;border-radius:10px;background:#fff}
-.lb-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);font-size:1.1em;cursor:pointer;color:var(--ink)}
+#lightbox img{max-width:96vw;max-height:76vh;width:auto;height:auto;border-radius:10px;background:#fff;margin-top:auto;flex:none}
+#lightbox img.can-zoom{cursor:zoom-in}
+/* 放大後：整個放大層可以上下左右捲，說明與按鈕固定在下緣 */
+#lightbox.zoomed[open]{display:block;padding:64px 12px 96px;cursor:default}
+#lightbox.zoomed img{display:block;max-width:none;max-height:none;margin:0 auto;cursor:zoom-out}
+.lb-bar{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(720px,94vw);margin-bottom:auto;cursor:default}
+#lightbox.zoomed .lb-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;margin:0;padding:8px 10px;border-radius:999px;background:rgba(43,58,69,.94);box-shadow:0 6px 20px rgba(0,0,0,.28)}
+#lightbox.zoomed .lb-cap{display:none}
+.lb-ctl{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.lb-ctl button{min-width:46px;height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.92em;cursor:pointer}
+.lb-ctl .lb-nav{padding:0;font-size:1.25em;line-height:1}
+.lb-ctl button:focus-visible,.lb-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lb-count{min-width:52px;text-align:center;color:#fff;font-size:.9em;font-weight:700}
+.lb-close{position:fixed;z-index:2;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);font-size:1.1em;cursor:pointer;color:var(--ink)}
 .lb-cap{max-width:720px;background:rgba(255,253,248,.96);color:var(--ink);border-radius:12px;padding:10px 18px;font-size:.9em;line-height:1.7;text-align:center}
 .lb-cap:empty{display:none}
 .toast{visibility:hidden;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--blue-ink);color:#fff;border-radius:999px;padding:9px 24px;font-size:.9em;transition:transform .3s;z-index:130;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -1079,14 +1095,14 @@ dialog{color:var(--ink)}
   <a class="res r-niubao" href="#work/nubao" aria-label="店長大牛：AI 助理牛寶系統"><img src="assets/res-niubao.webp" alt="" width="577" height="700" decoding="async"><span class="tag">大牛・AI 助理</span></a>
   <a class="res r-katsu" href="#work/course" aria-label="豬排：課程異動申請自動化"><img src="assets/res-katsu.webp" alt="" width="700" height="516" decoding="async"><span class="tag">豬排・課程異動</span></a>
 </div>
-<div class="legend"><em>點角色，直接看對應的作品</em><a href="#work/mail"><i>No.01</i>懂你工作的信箱小幫手 →</a><a href="#work/catlendar"><i>No.02</i>Catlendar →</a><a href="#work/course"><i>No.03</i>課程異動申請自動化 →</a><a href="#work/nubao"><i>No.04</i>我怎麼管理 AI 助理 →</a></div>
+<div class="legend"><em>點角色，直接看對應的作品</em><a href="#work/mail"><i>No.01</i>懂你工作的信箱小幫手 →</a><a href="#work/catlendar"><i>No.02</i>Catlendar →</a><a href="#work/course"><i>No.03</i>課程異動申請自動化 →</a><a href="#work/nubao"><i>No.04</i>我怎麼跟 AI 助理合作 →</a></div>
 </div>
 
 
 <section id="featured" class="wrap" style="padding-top:46px">
   <div class="sec-head">
     <h2>精選作品<span class="flower" aria-hidden="true">✿</span></h2><span class="kicker">FEATURED</span>
-    <p>最能代表我的四件作品：三個每天在跑的系統，加上我管理 AI 的方法。點卡片可以看完整說明與截圖。</p>
+    <p>最能代表我的四件作品：三個每天在跑的系統，加上我跟 AI 合作的方法。點卡片可以看完整說明與截圖。</p>
     <p class="gloss"><b>名詞說明</b><span><i>SOS</i>暑期線上學院，我獨立營運的全國性大學暑期線上課程計畫</span><span><i>跨校通識</i>多所大學共享線上通識課，我負責名單、成績與各校窗口</span><span><i>ewant</i>育網，台灣的開放式線上課程平台，兩個計畫都在這上面跑</span></p>
   </div>
 
@@ -1127,10 +1143,10 @@ dialog{color:var(--ink)}
     <div class="media"><img class="cover" src="assets/cover-nubao.webp" alt="AI 助理牛寶：店長大牛" width="1200" height="800" loading="lazy" decoding="async"><span class="door">No.04</span></div>
     <div class="body">
       <div class="kpi"><b>43 本</b><span>給 AI 讀的工作手冊</span></div>
-      <h3><a class="card-link" href="#work/nubao">AI 助理「牛寶」：我怎麼把 AI 當同事管</a></h3>
+      <h3><a class="card-link" href="#work/nubao">AI 助理「牛寶」：把 AI 養成懂我工作的夥伴</a></h3>
       <p class="txt">我不把 AI 當聊天工具，而是當一位需要工作手冊、會累積經驗、權限有邊界的同事。43 本手冊寫清楚三條業務線的規則、信件口吻與設計品味，長期記憶讓每次踩過的坑都變成防呆紀錄，雲端排程讓例行工作在我睡覺時照常進行。任何新的 AI 對話打開手冊就能立刻接手，這個網站也是這樣做出來的。</p>
       <div class="meta"><span class="pill">技能手冊</span><span class="pill">長期記憶</span><span class="pill">權限邊界</span></div>
-      <span class="open-link" aria-hidden="true">看我怎麼管理 AI →</span>
+      <span class="open-link" aria-hidden="true">看我怎麼跟 AI 合作 →</span>
     </div>
   </article>
 </section>
@@ -1234,7 +1250,7 @@ dialog{color:var(--ink)}
   </div>
   <div class="modal" id="modal"></div>
 </dialog>
-<dialog id="lightbox" aria-label="圖片放大檢視"><button type="button" class="lb-close" aria-label="關閉放大圖">✕</button><img id="lightImg" alt=""><div class="lb-cap" id="lightCap"></div></dialog>
+<dialog id="lightbox" aria-label="圖片放大檢視"><button type="button" class="lb-close" aria-label="關閉放大圖">✕</button><img id="lightImg" alt=""><div class="lb-bar"><div class="lb-cap" id="lightCap"></div><div class="lb-ctl"><button type="button" class="lb-nav lb-prev" aria-label="上一張" hidden>‹</button><span class="lb-count" id="lightCount" hidden></span><button type="button" class="lb-zoom" id="lightZoom" hidden>放大看</button><button type="button" class="lb-nav lb-next" aria-label="下一張" hidden>›</button></div></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1290,10 +1306,16 @@ const PROJECTS = [
    {s:"assets/mail-architecture-v2.webp",t:"每天兩場，自己跑",n:"平日 8:00、15:00 雲端排程喚醒，電腦關機照跑、國定假日自動跳過。只貼允許清單裡的標籤，不改已讀、不動人工標籤。<span class='hx'>人只處理要判斷的信</span>"},
    {s:"assets/mail-report-annot.webp",t:"報告長這樣",n:"① 頁首：場次、涵蓋時間、本輪統計 ② 自己的工作區排最前 ③ 每封一張卡：寄件人、主旨、摘要、建議 ④ 小標籤：主題、後續來信 ⑤ 討論區追蹤：老師已回／待追蹤／公告 ⑥ 待辦追蹤：貼了「待解決」就會一直追。<span class='hx'>依實際報告重製並去識別（校名、課名改代號）</span>"}
   ],
-  shots:[{s:"assets/mail-kit-manual.webp",c:"起始包教學手冊：先講清楚它會做什麼、永遠不會做什麼"},
-         {s:"assets/mail-kit-survey.webp",c:"不想用聊的，也可以領 Word 問卷慢慢填：必答紅字黃框，其他選填"},
-         {s:"assets/mail-kit-profile.webp",c:"先掃信箱：只統計寄件網域和主旨，不讀內文（示範資料）"},
-         {s:"assets/mail-kit-report.webp",c:"簡易版報告：每天寄到自己的信箱（示範資料）"}]},
+  shotsTitle:"信箱小幫手是怎麼做出來的（8 頁）", shotsCls:"pages",
+  shotsNote:"決賽後很多人問我怎麼做的，我把將近五個月的過程整理成這 8 頁：怎麼開始、中間改了什麼、踩過哪些坑、別人要怎麼裝。畫面都是示意或虛構資料，數字統計到 2026-11-26。點任何一頁可以放大，放大後能換上下頁。",
+  shots:[{s:"assets/mail-story-p1.webp",t:"assets/mail-story-p1-s.webp",c:"第 1 頁：30 秒版，和它每天做的五件事"},
+         {s:"assets/mail-story-p2.webp",t:"assets/mail-story-p2-s.webp",c:"第 2 頁：一場報告怎麼跑完，收到的報告長什麼樣"},
+         {s:"assets/mail-story-p3.webp",t:"assets/mail-story-p3-s.webp",c:"第 3 頁：六個轉折，從解自己的痛到別人也能裝"},
+         {s:"assets/mail-story-p4.webp",t:"assets/mail-story-p4-s.webp",c:"第 4 頁：信交給 AI 之前先遮；我做的，和 AI 做的"},
+         {s:"assets/mail-story-p5.webp",t:"assets/mail-story-p5-s.webp",c:"第 5 頁：踩過的坑，還有換成 Gemini 跑一次"},
+         {s:"assets/mail-story-p6.webp",t:"assets/mail-story-p6-s.webp",c:"第 6 頁：起始包，回答 8 題就有自己的版本"},
+         {s:"assets/mail-story-p7.webp",t:"assets/mail-story-p7-s.webp",c:"第 7 頁：開始之前，先裝好瀏覽器擴充功能"},
+         {s:"assets/mail-story-p8.webp",t:"assets/mail-story-p8-s.webp",c:"第 8 頁：常被問的四個問題"}]},
 
  {id:"catlendar", cat:["tool"], svg:"catlendar",
   title:"🐱 Catlendar 可憐上班族的貓貓日曆", status:"live", statusTxt:"✅ 營運中・v65・GitHub 開源",
@@ -1306,7 +1328,7 @@ const PROJECTS = [
   hi:["追案看板「一校一卡、球在誰手上」，21 所學校的交辦進度一眼掌握；v65 起每張卡直接畫出每條線的進度","v65 奶油風改版：請美編與 UI 設計視角會診，把 1,258 個 emoji 換成線條圖示、按鈕層級收斂、色票提亮，再由模擬使用者跑 heuristic 複檢","經歷資料清空事故後，把備份匯出與自動快照升級為一級功能","可以交接：改版歷程、維運手冊、連「給下一個 AI 的說明書」都寫好了"],
   tech:["HTML/CSS/JS 單檔","localStorage","GAS 雲端同步","AI 結對開發"],
   link:"https://barefooty.github.io/catlendar-app/", linkTxt:"🐱 立即試用 Catlendar",
-  shots:[{s:"assets/catlendar-home.png?v=66.4",c:"首頁儀表板（v66.4）：奶白卡片、截止／輪到我／等別人分區與局部日期色；內容為虛構示範資料"},{s:"assets/catlendar-board.png?v=66.4",c:"追案看板（v66.4）：一列一案、一欄一條線，綠色已完成、霧藍目前步驟；合作案皆為虛構示範"},{s:"assets/catlendar-theme.png?v=66.4",c:"設定頁（v66.4）：十二位奶油風夥伴、只有頭／全身、三種點綴色；少框線與展開跨欄"},{s:"assets/catlendar-mobile.png?v=66.4",c:"手機版（v66.4）：底部導覽，任務名稱與分類／日期分行；虛構示範資料"}]},
+  shots:[{s:"assets/catlendar-home.png?v=67.2",c:"首頁儀表板（v67.2）：奶白卡片、截止／輪到我／等別人分區與局部日期色；內容為虛構示範資料"},{s:"assets/catlendar-board.png?v=67.2",c:"追案看板（v67.2）：一列一案、一欄一條線，綠色已完成、霧藍目前步驟；合作案皆為虛構示範"},{s:"assets/catlendar-theme.png?v=67.2",c:"設定頁（v67.2）：十二位奶油風夥伴、只有頭／全身、三種點綴色；少框線與展開跨欄"},{s:"assets/catlendar-mobile.png?v=67.2",c:"手機版（v67.2）：底部導覽，任務名稱與分類／日期分行；虛構示範資料"}]},
 
  {id:"course", cat:["flow"], svg:"course",
   title:"📋 課程異動申請自動化", status:"live", statusTxt:"✅ 營運中・本季自動產出 37 份收執聯",
@@ -1321,11 +1343,11 @@ const PROJECTS = [
   shots:[{s:"assets/course-beforeafter.png",c:"Before／After 流程對比：紙本七步驟人工轉錄 vs 填表即入庫、審核即出件"},{s:"assets/course-validation.png",c:"把錯誤擋在源頭：銀行帳號碼數不對就送不出去，補件往返大減"},{s:"assets/course-kanban.png",c:"Notion 協作看板：tech／chrissy 分視圖，各角色只看自己的工作區（測試資料）"},{s:"assets/course-receipt.png",c:"審核狀態改一格，官方版型收執聯自動生成歸檔（測試資料）"},{s:"assets/grades-flow.png",c:"同一條學生異動自動化線的延伸：提前交成績案件的現行自動化流程"}]},
 
  {id:"nubao", cat:["flow"], svg:"nubao",
-  title:"🐮 AI 助理「牛寶」：我怎麼把 AI 當同事管", status:"live", statusTxt:"✅ 每天在用・持續進化中（這個網站也是牛寶蓋的）",
-  one:"把 AI 當團隊成員管理：43 本工作手冊、長期記憶、自動排程與白紙黑字的權限邊界，任何新的 AI 會話都能立刻接手我的工作。",
+  title:"🐮 AI 助理「牛寶」：把 AI 養成懂我工作的夥伴", status:"live", statusTxt:"✅ 每天在用・持續進化中（這個網站也是牛寶蓋的）",
+  one:"我給 AI 43 本工作手冊、長期記憶、自動排程，還有白紙黑字的權限邊界，任何新的 AI 會話都能立刻接手我的工作。",
   num:"43 本工作手冊、長期記憶、雲端排程",
-  role:"我的角色：AI 的主管。寫它的工作手冊、定它的權限邊界、驗收它的每一次產出——哪些事永遠要回到人身上，由我決定。",
-  learn:"曾經讓 AI 自動貼信箱標籤，它會誤判；解法不是要求它更準，而是收回那個權限改成人工。學到：把 AI 當同事管，最重要的不是教它做更多，而是寫清楚哪些事永遠要回到人身上。",
+  role:"我的角色：帶 AI 的人。寫它的工作手冊、定它的權限邊界、驗收它的每一次產出——哪些事永遠要回到人身上，由我決定。",
+  learn:"曾經讓 AI 自動貼信箱標籤，它會誤判；解法不是要求它更準，而是收回那個權限改成人工。學到：把 AI 養成夥伴，最重要的不是教它做更多，而是寫清楚哪些事永遠要回到人身上。",
   tip:"把 AI 當團隊成員：給它工作手冊（規則與口吻）、讓它有記憶（踩過的坑）、定它的權限（只建議、只讀）。三件事做到，換模型、換電腦都能接手。",
   desc:"我最大的差異化不是會用 AI 聊天，而是把「怎麼把 AI 用好」做成一套會自己長大的系統。43 本技能手冊涵蓋三條業務線的規則、對學生／窗口／內部同事三種擬信口吻、我的視覺風格品味、檔案歸檔規範，甚至「交付前要用哪些專家視角自我檢查」；跨對話記憶讓每一次踩雷都變成防呆紀錄；雲端排程讓例行工作在我睡覺時也照跑。",
   hi:["實際扛起來的工作：兩套信箱分流（SOS＋跨校通識）每日自動運轉、提前交成績主控台、報名分析報告、履歷雙視角總體檢、這個作品集網站——全部在手冊規範下產出，而不是每次重新教",
@@ -2605,7 +2627,7 @@ function modalHTML(p) {
     ${p.scenes?.end ? `<figure class="scene end"><img src="${p.scenes.end.img}" alt="" width="${p.scenes.end.w}" height="${p.scenes.end.h}" loading="lazy"><figcaption>${p.scenes.end.cap}</figcaption></figure>` : ""}
 `;
   const evidence = `${p.annotated ? `<h4>${p.annotTitle || "逐區段設計思維"}</h4>` + p.annotated.map(a => `<div class="annot"><img src="${a.s}" alt="${a.t}" loading="lazy" decoding="async" data-cap="${a.t}：${a.n.replace(/<[^>]+>/g, "")}"><div class="note"><b>${a.t}</b>${a.n}</div></div>`).join("") : ""}
-    ${p.shots && p.shots.length ? `<h4>截圖（示範資料／去識別化）</h4><div class="shots">${p.shots.map(x => `<figure><img src="${x.s}" alt="${x.c}" loading="lazy" decoding="async" data-cap="${x.c}"><figcaption>${x.c}</figcaption></figure>`).join("")}</div>` : ""}`;
+    ${p.shots && p.shots.length ? `<h4>${p.shotsTitle || "截圖（示範資料／去識別化）"}</h4>${p.shotsNote ? `<p class="shots-note">${p.shotsNote}</p>` : ""}<div class="shots${p.shotsCls ? " " + p.shotsCls : ""}">${p.shots.map(x => `<figure><img src="${x.t || x.s}"${x.t ? ` data-full="${x.s}"` : ""} alt="${x.c}" loading="lazy" decoding="async" data-cap="${x.c}"><figcaption>${x.c}</figcaption></figure>`).join("")}</div>` : ""}`;
   const evCount = (p.annotated ? p.annotated.length : 0) + (p.shots ? p.shots.length : 0);
   const staged = evCount >= 3 || !!p.demo || !!p.staged;
   const nav = `<div class="m-next"><button type="button" class="btn btn-line" data-nav="-1">← ${prev.title}</button><button type="button" class="btn ${staged ? "btn-line" : "btn-main"}" data-nav="1">下一件：${next.title} →</button></div>`;   /* 內容長的才分段：先玩 → 故事 → 證據；短的一頁到底、互動置頂 */
@@ -2639,7 +2661,8 @@ function openModal(p, { push = true } = {}) {
   crumb.innerHTML = `<b>${p.no}</b>${p.title}`;
   const navL = navList(p.id), chipOn = curFilter === "all" || navL === PROJECTS ? null : document.querySelector(`#chips .chip[data-f="${curFilter}"]`);
   document.getElementById("dlgPos").innerHTML = `${navL.indexOf(p) + 1}／${navL.length}${chipOn ? `<span class="crumb-cat">・${chipOn.dataset.label}</span>` : ""}`;
-  modal.querySelectorAll(".shots img, .annot img").forEach(im => im.addEventListener("click", () => openLight(im.src, im.dataset.cap)));
+  modal.querySelectorAll(".annot img").forEach(im => im.addEventListener("click", () => openLight(im.src, im.dataset.cap)));
+  modal.querySelectorAll(".shots").forEach(box => { const ims = [...box.querySelectorAll("img")], g = ims.map(im => ({ s: im.dataset.full || im.getAttribute("src"), c: im.dataset.cap })); ims.forEach((im, i) => im.addEventListener("click", () => openLight(g[i].s, g[i].c, g, i))); });
   modal.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => navBy(+b.dataset.nav)));
   playInit(modal);
   modal.querySelectorAll(".stages [data-stage][role=tab], .stage-next [data-go]").forEach(b => b.addEventListener("click", () => setStage(b.dataset.stage || b.dataset.go)));
@@ -2680,8 +2703,55 @@ addEventListener("popstate", () => {
 
 /* ---------- 放大圖（疊在彈窗上的另一個 dialog；Esc 只關最上層） ---------- */
 const lightbox = document.getElementById("lightbox"), lightImg = document.getElementById("lightImg"), lightCap = document.getElementById("lightCap");
-function openLight(src, cap) { lightImg.src = src; lightImg.alt = cap || ""; lightCap.textContent = cap || ""; lightbox.showModal(); }
-lightbox.addEventListener("click", () => lightbox.close());
+const lightZoom = document.getElementById("lightZoom"), lightCount = document.getElementById("lightCount"), lbPrev = lightbox.querySelector(".lb-prev"), lbNext = lightbox.querySelector(".lb-next");
+let lbGroup = null, lbIdx = 0, lbLevel = 0, lbSteps = [];
+/* 能放大幾段：第一段放到原圖寬（最少 600、最多貼齊螢幕），手機上再多一段兩倍寬，可以左右捲 */
+function lbFit() { lbLevel = 0; lightbox.classList.remove("zoomed"); lightImg.style.width = ""; }
+function lbLabel() { lightZoom.hidden = !lbSteps.length; lightZoom.textContent = !lbLevel ? "放大看" : lbLevel < lbSteps.length ? "再放大" : "縮回整張"; lightImg.classList.toggle("can-zoom", lbSteps.length > 0); }
+function lbPlan() {
+  lbFit(); lbSteps = [];
+  const nat = lightImg.naturalWidth, fit = lightImg.getBoundingClientRect().width;
+  if (nat && fit) {
+    const want = Math.max(nat, 600), w1 = Math.min(want, window.innerWidth - 24), w2 = Math.min(want, w1 * 2);
+    if (w1 > fit * 1.15) lbSteps.push(Math.round(w1));
+    if (w2 > (lbSteps.length ? lbSteps[0] : fit) * 1.3) lbSteps.push(Math.round(w2));
+  }
+  lbLabel();
+}
+function lbZoom() {
+  if (!lbSteps.length) return;
+  lbLevel = (lbLevel + 1) % (lbSteps.length + 1);
+  if (lbLevel) { lightbox.classList.add("zoomed"); lightImg.style.width = lbSteps[lbLevel - 1] + "px"; } else lbFit();
+  lightbox.scrollTop = 0; lightbox.scrollLeft = Math.max(0, (lightbox.scrollWidth - lightbox.clientWidth) / 2);
+  lbLabel();
+}
+function lbShow(src, cap) {
+  lbFit(); lbSteps = []; lbLabel();
+  lightImg.src = src; lightImg.alt = cap || ""; lightCap.textContent = cap || "";
+  const many = !!lbGroup;
+  lbPrev.hidden = lbNext.hidden = lightCount.hidden = !many;
+  if (many) lightCount.textContent = `${lbIdx + 1}／${lbGroup.length}`;
+}
+function lbGo(d) { if (!lbGroup) return; lbIdx = (lbIdx + d + lbGroup.length) % lbGroup.length; lbShow(lbGroup[lbIdx].s, lbGroup[lbIdx].c); if (lightImg.complete && lightImg.naturalWidth) lbPlan(); }
+function openLight(src, cap, group, idx) {
+  lbGroup = group && group.length > 1 ? group : null; lbIdx = idx || 0;
+  lbShow(src, cap);
+  if (!lightbox.open) lightbox.showModal();
+  if (lightImg.complete && lightImg.naturalWidth) lbPlan();
+}
+lightImg.addEventListener("load", () => { if (lightbox.open) lbPlan(); });
+lightbox.addEventListener("click", e => {
+  if (e.target.closest(".lb-zoom") || (e.target === lightImg && lbSteps.length)) { lbZoom(); return; }
+  if (e.target.closest(".lb-prev")) { lbGo(-1); return; }
+  if (e.target.closest(".lb-next")) { lbGo(1); return; }
+  if (e.target.closest(".lb-ctl")) return;
+  lightbox.close();
+});
+lightbox.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" && lbGroup) { e.preventDefault(); lbGo(-1); }
+  else if (e.key === "ArrowRight" && lbGroup) { e.preventDefault(); lbGo(1); }
+});
+lightbox.addEventListener("close", () => { lbFit(); lbGroup = null; });
 
 /* ---------- toast／信箱按鈕／回頂端／進場 ---------- */
 let toastTimer;
