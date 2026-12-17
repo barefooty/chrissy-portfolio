@@ -599,77 +599,133 @@ dialog{color:var(--ink)}
 .play .meter{margin:0 12px 10px;padding:8px 10px;border-radius:10px;background:var(--beige);font-size:.82em;color:var(--head-ink);font-weight:600;min-height:34px}
 /* 動手玩 v3（2026-12-16）：狼人殺「記一輪投票」、專案追蹤「只要打勾」、去識別化「前後對照小動畫」。class 與 data 屬性都帶區塊前綴 ww／tk／dv */
 
-/* 去識別化改成「前後對照小動畫」（2026-12-16 她定：看動畫，強調實用與好用）。class 與 data 屬性帶前綴 dv */
+/* 去識別化「前後對照小動畫」第三版（2026-12-16 她看線上版後定：不自動播、Before 粉 After 綠分色、放慢、第三段講清楚）。class 與 data 屬性帶前綴 dv */
 .play .dv-acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.play .dv-acts .pb{padding:0 11px 2px;font-size:.82em}
+.play .dv-acts .pb{padding:0 12px 2px;font-size:.82em}
+.play .dv-acts .pb[data-dvact="0"]{border-color:var(--pink);color:var(--pink-ink)}
+.play .dv-acts .pb[data-dvact="1"]{border-color:#9CC3A8;color:#2F5A3C}
+.play .dv-acts .pb[data-dvact="0"][aria-pressed="true"]{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff}
+.play .dv-acts .pb[data-dvact="1"][aria-pressed="true"]{background:#3F6B4C;border-color:#3F6B4C;color:#fff}
 .play .dv-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .play .dv-count{margin-left:auto;font-size:.8em;color:var(--muted);font-variant-numeric:tabular-nums}
-.play .dv-cap{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--beige);color:var(--head-ink);font-size:.9em;font-weight:600;line-height:1.6;min-height:3.2em}
+.play .dv-cap{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--beige);color:var(--head-ink);font-size:.92em;font-weight:600;line-height:1.6;min-height:3.2em;transition:background .3s,color .3s}
+.play .dv-cap.is-before{background:#F8E8E5;color:var(--pink-ink)}
+.play .dv-cap.is-after{background:#E7F1EA;color:#2F5A3C}
+.play .dv-scene.is-before,.play .dv-scene.is-after{padding:10px;border-radius:16px}
+.play .dv-scene.is-before{background:#FBF1EF;border:1px solid #EBCDD0}
+.play .dv-scene.is-after{background:#EEF5F0;border:1px solid #CFE3D6}
+.play .dv-tag{display:inline-block;margin:0 0 8px;padding:2px 12px 3px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.6;color:#fff}
+.play .dv-scene.is-before .dv-tag{background:var(--pink-deep)}
+.play .dv-scene.is-after .dv-tag{background:#3F6B4C}
+.play .dv-scene.is-before .win .wt{background:#F3DAD6;color:var(--pink-ink)}
+.play .dv-scene.is-after .win .wt{background:#D9EADF;color:#2F5A3C}
 .play .dv-scroll{overflow-x:auto}
-.play .dv-tbl{width:100%;border-collapse:collapse;font-size:.8em;font-variant-numeric:tabular-nums;transition:opacity .3s}
+.play .dv-tbl{width:100%;border-collapse:collapse;font-size:.8em;font-variant-numeric:tabular-nums;transition:opacity .5s}
 .play .dv-tbl.dv-dim{opacity:.45}
 .play .dv-tbl th,.play .dv-tbl td{padding:8px 8px;text-align:left;border-bottom:1px dashed var(--line);white-space:nowrap}
 .play .dv-tbl th{font-weight:600;color:var(--muted);font-size:.94em}
 .play .dv-tbl tbody tr:last-child td{border-bottom:0}
-.play .dv-tbl td.dv-m{color:var(--blue-ink);font-weight:700;background:var(--blue-50)}
+.play .dv-tbl td.dv-raw{color:var(--pink-ink);font-weight:700;background:#FBEFED}
+.play .dv-tbl td.dv-m{color:#2F5A3C;font-weight:700;background:#E7F1EA}
 .play .dv-bar{margin:0;padding:9px 12px;min-height:3em;font-size:.82em;line-height:1.7;color:var(--head-ink);background:var(--bg);border-top:1px solid var(--line)}
 .play .dv-chip{display:inline-block;padding:2px 9px 3px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6;background:var(--beige);color:var(--head-ink)}
-.play .dv-chip.dv-new{background:var(--blue-50);color:var(--blue-ink)}
+.play .dv-chip.dv-new{background:#E7F1EA;color:#2F5A3C}
 .play .dv-bar .dv-chip{background:var(--card);border:1px solid var(--line)}
-.play .dv-bar .dv-chip.dv-new{background:var(--blue-50);border-color:transparent}
+.play .dv-bar .dv-chip.dv-new{background:#E7F1EA;border-color:transparent}
 .play .dv-ai{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:176px;font-size:.86em;line-height:1.7}
 .play .dv-me{align-self:flex-end;max-width:92%;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .play .dv-bot{align-self:flex-start;max-width:94%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--beige);color:var(--ink)}
 .play .dv-scene mark,.play .dv-scene .dv-ok{white-space:nowrap}
 .play .dv-scene mark{background:#F8E8E5;color:var(--pink-ink);border-radius:5px;padding:0 4px;font-weight:700}
-.play .dv-scene .dv-ok{background:var(--blue-50);color:var(--blue-ink);border-radius:5px;padding:0 4px;font-weight:700}
+.play .dv-scene .dv-ok{background:#E7F1EA;color:#2F5A3C;border-radius:5px;padding:0 4px;font-weight:700}
+.play .dv-scene.is-before .dv-bot mark{background:#fff}
+.play .dv-scene.is-after .dv-bot .dv-ok{background:#fff}
 .play .dv-verdict{align-self:flex-start;display:inline-block;padding:4px 11px 5px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5}
 .play .dv-verdict.dv-idle{background:var(--beige);color:var(--muted)}
-.play .dv-verdict.dv-bad{background:#F8E8E5;color:var(--pink-ink)}
-.play .dv-verdict.dv-good{background:#E7F1EA;color:#2F5A3C}
-.play .dv-steps{list-style:none;margin:0;padding:4px 14px 8px}
-.play .dv-steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2px 12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line);visibility:hidden}
-.play .dv-steps li:last-child{border-bottom:0}
-.play .dv-steps li.dv-on{visibility:visible}
-.play .dv-steps b{font-size:.86em;font-weight:500;color:var(--muted)}
-.play .dv-steps span{font-size:.9em;font-weight:700;color:var(--head-ink);line-height:1.6}
-.play .dv-sum{padding:12px 14px 14px;font-size:.88em;line-height:1.9}
-.play .dv-cmp{margin:0 0 6px}
-.play .dv-cmp .dv-verdict{margin-right:8px;min-width:5.6em;text-align:center}
-.play .dv-pts{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+.play .dv-verdict.dv-bad{background:var(--pink-deep);color:#fff}
+.play .dv-verdict.dv-good{background:#3F6B4C;color:#fff}
+.play .dv-intro{padding:14px 16px 16px}
+.play .dv-intro p{margin:0 0 10px;font-size:.9em;line-height:1.7;color:var(--ink)}
+.play .dv-intro ol{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.play .dv-intro li{padding:9px 12px 10px;border-radius:12px;border:1px solid var(--line);background:#FFFDFA;line-height:1.55}
+.play .dv-intro li b{display:block;font-size:.9em;color:var(--head-ink)}
+.play .dv-intro li span{font-size:.82em;color:var(--muted)}
+.play .dv-intro li.is-before{background:#FBF1EF;border-color:#EBCDD0}
+.play .dv-intro li.is-before b{color:var(--pink-ink)}
+.play .dv-intro li.is-after{background:#EEF5F0;border-color:#CFE3D6}
+.play .dv-intro li.is-after b{color:#2F5A3C}
+.play .dv-start{min-height:46px;padding:0 22px 2px;font-size:.95em}
+.play .dv-steps{list-style:none;margin:0;padding:10px 12px 12px;display:grid;gap:8px}
+.play .dv-steps>li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px 11px;border:1px solid var(--line);border-radius:12px;background:#FFFDFA;opacity:.38;transition:opacity .5s,border-color .5s,background .5s}
+.play .dv-steps>li.dv-on{opacity:1}
+.play .dv-steps>li.dv-now{border-color:var(--blue);background:var(--blue-50)}
+.play .dv-steps i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--head-ink);color:#fff;font:700 13px/28px var(--sans);font-style:normal;text-align:center}
+.play .dv-steps b{display:block;font-size:.92em;color:var(--head-ink);line-height:1.6}
+.play .dv-steps b small{font-weight:500;color:var(--muted);font-size:.92em;margin-left:8px}
+.play .dv-steps span{display:block;font-size:.86em;line-height:1.7;color:var(--ink)}
+.play .dv-sum{padding:12px}
+.play .dv-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.play .dv-cmp{margin:0;padding:10px 12px 12px;border-radius:12px;font-size:.88em;line-height:1.9}
+.play .dv-cmp.is-before{background:#FBF1EF;border:1px solid #EBCDD0}
+.play .dv-cmp.is-after{background:#EEF5F0;border:1px solid #CFE3D6}
+.play .dv-cmp b{display:block;margin-bottom:2px}
+.play .dv-cmp.is-before b{color:var(--pink-ink)}
+.play .dv-cmp.is-after b{color:#2F5A3C}
+.play .dv-pts{list-style:none;margin:12px 0 0;padding:10px 2px 0;border-top:1px dashed var(--line);font-size:.88em}
 .play .dv-pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline;padding:2px 0;line-height:1.7}
 .play .dv-pts b{padding:0 9px 1px;border-radius:999px;background:var(--head-ink);color:#fff;font-size:12px;line-height:1.8}
-.play .dv-in{animation:dvIn .4s ease backwards}
-.play .dv-flip{animation:dvFlip .45s ease backwards}
-@keyframes dvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.play .dv-in{animation:dvIn .7s ease backwards}
+.play .dv-flip{animation:dvFlip .7s ease backwards}
+@keyframes dvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes dvFlip{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
 @media (max-width:640px){
-  .play .dv-acts{flex-wrap:nowrap;gap:5px}
-  .play .dv-acts .pb{flex:1 1 auto;padding:0 4px 2px;font-size:12.5px;white-space:nowrap}
+  .play .dv-acts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .play .dv-acts .pb{padding:0 6px 2px;font-size:12.5px;white-space:nowrap}
   .play .dv-ctl{flex-wrap:nowrap;gap:6px}
   .play .dv-ctl .pb{padding:0 11px 2px;white-space:nowrap}
-  .play .dv-cap{min-height:4.8em}
-  .play .dv-scene{min-height:262px}
+  .play .dv-cap{min-height:4.9em}
+  .play .dv-scene{min-height:300px}
+  .play .dv-scene.is-before,.play .dv-scene.is-after{padding:8px}
   .play .dv-ai{min-height:190px}
   .play .dv-tbl{font-size:.76em}
   .play .dv-tbl th,.play .dv-tbl td{padding:8px 5px}
   .play .two.dv-f0>.win:last-child,.play .two.dv-f1>.win:first-child{display:none}
-  .play .dv-steps li{grid-template-columns:1fr}
-  .play .dv-cmp .dv-verdict{display:table;margin:0 0 2px}
+  .play .dv-vs,.play .dv-intro ol{grid-template-columns:1fr}
+  .play .dv-intro{padding:12px 12px 14px}
+  .play .dv-start{width:100%}
 }
 
-/* 狼人殺「雙視角」（2026-12-16 她定）。class 與 data 屬性帶前綴 ww */
-.play .ww-bar{gap:8px 14px;margin:0 0 10px}
-.play .ww-seg{display:inline-flex;gap:6px}
+/* 狼人殺「雙視角」第三版（2026-12-16 她看線上版後定：視角是第一層、天數是紀錄板裡的第二層；玩家視角沒有任何上帝的按鈕；上帝功能是六張直接看得到說明的卡）。class 與 data 屬性帶前綴 ww */
+.play .ww-q{margin:0 0 6px;font-size:.84em;font-weight:600;color:var(--muted)}
+.play .ww-views{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--beige);margin:0 0 10px}
+.play .ww-views button{min-height:54px;padding:6px 8px 7px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.35;transition:background .2s,color .2s}
+.play .ww-views b{font-size:.95em;font-weight:700}
+.play .ww-views small{font-size:11.5px}
+.play .ww-views button[aria-pressed="true"]{background:#FFFDFA;color:var(--head-ink);box-shadow:0 1px 5px rgba(60,50,40,.16)}
+.play .ww-views button[data-wwv="g"][aria-pressed="true"]{background:var(--head-ink);color:#fff}
 .play .ww-mode{margin:0 0 10px;padding:10px 13px;border-radius:10px;font-size:.9em;font-weight:700;line-height:1.6;background:var(--beige);color:var(--head-ink);transition:background .25s,color .25s}
 .play .ww-mode.is-g{background:var(--head-ink);color:#fff}
 .play .ww-mode.is-f{background:#E7F1EA;color:#2F5A3C}
 .play .ww-god:empty,.play .ww-panel:empty{display:none}
-.play .ww-god{margin:0 0 10px}
-.play .ww-god>b,.play .ww-panel>b,.play .ww-tbl>b{display:block;font-size:.84em;color:var(--muted);margin-bottom:2px}
-.play .ww-god .pbar{margin:6px 0 0;gap:6px}
-.play .ww-god .pb{padding:0 12px 2px;font-size:.84em}
-.play .ww-detail{margin:8px 0 0;font-size:.88em;line-height:1.7;color:var(--ink);min-height:1.7em}
+.play .ww-god{margin:0 0 12px}
+.play .ww-god>b{display:block;font-size:.95em;color:var(--head-ink)}
+.play .ww-god>small{display:block;font-size:.82em;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.play .ww-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.play .ww-feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;align-items:start;text-align:left;padding:8px 10px 9px;border:1px solid var(--line);border-radius:12px;background:#FFFDFA;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s}
+.play .ww-feat i{grid-row:1/3;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--beige);color:var(--head-ink);font:700 12px/22px var(--sans);font-style:normal;text-align:center}
+.play .ww-feat b{font-size:.88em;color:var(--head-ink)}
+.play .ww-feat span{font-size:12px;color:var(--muted)}
+.play .ww-feat[aria-pressed="true"]{border-color:var(--blue-ink);background:var(--blue-50)}
+.play .ww-feat[aria-pressed="true"] i{background:var(--blue-ink);color:#fff}
+.play .ww-detail{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:var(--beige);font-size:.86em;line-height:1.7;color:var(--ink)}
+.play .ww-detail b{color:var(--head-ink)}
+.play .ww-board{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}
+.play .ww-board.is-g{border-color:#B9AB9B}
+.play .ww-days{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:.84em;color:var(--muted)}
+.play .ww-days span{margin-right:auto;font-weight:600}
+.play .ww-days button{min-height:36px;padding:0 13px 1px;border:1px solid var(--line);border-radius:9px;background:#FFFDFA;color:var(--ink);font:600 1em/1 inherit;font-family:inherit;cursor:pointer}
+.play .ww-days button[aria-pressed="true"]{border-color:var(--blue-ink);background:var(--blue-50);color:var(--blue-ink)}
+.play .ww-panel>b,.play .ww-tbl>b{display:block;font-size:.84em;color:var(--muted);margin-bottom:2px}
 .play .ww-news{margin:0 0 8px;padding:4px 8px;font-size:.86em;line-height:1.65;color:var(--ink);border-radius:8px}
 .play .ww-news b{color:var(--pink-ink)}
 .play .ww-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -702,15 +758,14 @@ dialog{color:var(--ink)}
 .play .ww-tbl p.ww-aha{color:var(--head-ink);font-weight:700;font-size:.86em}
 .play .ww-tbl p.ww-aha:empty{display:none}
 .play .ww-fin{margin:10px 0 0}
+.play .ww-wait{margin:0;padding:8px 12px;border-radius:10px;border:1px dashed #B9AB9B;font-size:.84em;line-height:1.6;color:var(--muted)}
+.play .ww-wait.is-f{border-style:solid;border-color:#CFE3D6;background:#E7F1EA;color:#2F5A3C;font-weight:700}
 .play .ww-panel{margin-top:12px}
 .play .ww-board.hl-role .ww-role,.play .ww-board.hl-vote .ww-tbl,.play .ww-board.hl-sheriff .ww-badge,.play .ww-board.hl-sheriff .ww-star,.play .ww-board.hl-night .ww-news,.play .ww-board.hl-night .ww-seat.is-dead em,.play .ww-board.hl-end [data-wwfin],.play .ww-board.hl-end .ww-rate{box-shadow:0 0 0 2px var(--blue-ink)}
 .play .ww-board.hl-night .ww-seat.is-dead{opacity:.85}
 @media (max-width:640px){
-  .play .ww-bar{gap:6px;flex-wrap:nowrap}
-  .play .ww-seg{gap:4px}
-  .play .ww-bar .pb{padding:0 7px 2px;font-size:12.5px;white-space:nowrap}
-  .play .ww-detail{min-height:3.4em}
-  .play .ww-god .pb{padding:0 10px 2px}
+  .play .ww-feats{grid-template-columns:1fr 1fr}
+  .play .ww-board{padding:8px 8px 10px}
   .play .ww-seats{gap:5px}
   .play .ww-seat{padding:7px 1px}
   .play .ww-seat>b{font-size:.86em}
@@ -718,48 +773,84 @@ dialog{color:var(--ink)}
   .play .ww-tbl li{grid-template-columns:1fr}
   .play .ww-fin .pb{white-space:normal;height:auto;min-height:38px;padding:6px 14px;line-height:1.4;text-align:left}
 }
-@media (max-width:350px){.play .ww-seats{grid-template-columns:repeat(2,minmax(0,1fr))}.play .ww-bar{flex-wrap:wrap}}
+@media (max-width:350px){.play .ww-seats{grid-template-columns:repeat(2,minmax(0,1fr))}.play .ww-views small{display:none}}
 .play .checks span.ww-lock{background:var(--beige);color:var(--muted)}
-.play .tk-time{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0;font-size:.88em;color:var(--muted)}
-.play .tk-time b{color:var(--head-ink);font-family:var(--sans);font-variant-numeric:tabular-nums}
-.play .tk-time input[type=range]{flex:1 1 180px;width:auto;margin:0}
-.play .tk-stick{position:sticky;top:64px;z-index:2;margin:0 -4px 8px;padding:6px 4px 8px;background:var(--tk-bg,var(--card))}
-.play .tk-say{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--beige);color:var(--head-ink);font-size:.88em;font-weight:600;line-height:1.55;min-height:2.9em}
-.play .tk-chg{box-shadow:0 0 0 2px var(--blue-ink)}
-.play .tk-acts{margin:0 0 10px}
-.play .tk-d{white-space:nowrap}
-@media (max-width:640px){.play .tk-top div{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:7px 4px 6px}.play .tk-top b{font-size:18px}.play .tk-say{min-height:0}}
-.play .tk-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.play .tk-top div{border:1px solid var(--line);border-radius:12px;background:#FFFDFA;padding:9px 8px 8px;text-align:center}
-.play .tk-top b{display:block;font-family:var(--sans);font-weight:600;font-size:22px;line-height:1.15;color:var(--head-ink);font-variant-numeric:tabular-nums}
-.play .tk-top span{font-size:11.5px;color:var(--muted)}
-.play .tk-top div.tk-hot{border-color:var(--pink);background:var(--pink-50)}
-.play .tk-top div.tk-hot b{color:var(--pink-ink)}
-.play .tk-proj{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;font-size:.9em}
-.play .tk-proj b{color:var(--head-ink)}
-.play .tk-proj .bar{flex:1 1 120px;margin-top:0}
-.play .tk-proj .bar i{transition:width .35s ease}
-.play .tk-chip{display:inline-flex;align-items:center;height:22px;padding:0 10px 1px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--beige);color:var(--muted)}
-.play .tk-chip.st-done{background:#E7F1EA;color:#3F6B4C}
-.play .tk-chip.st-late{background:#F8E8E5;color:var(--pink-ink)}
-.play .tk-chip.st-doing{background:var(--blue-50);color:var(--blue-ink)}
-.play .tk-stage{border-top:1px solid var(--line)}
-.play .tk-sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px 6px;font-size:.86em;color:var(--muted)}
-.play .tk-sh b{color:var(--head-ink);font-size:1.04em}
-.play .tk-sh .tk-chip{margin-left:auto}
-.play .tk-tasks{list-style:none;margin:0;padding:0 8px 8px}
-.play .tk-task{display:grid;grid-template-columns:40px minmax(0,1fr) auto 40px;gap:0 8px;align-items:center;padding:4px 4px;border-top:1px dashed var(--line);font-size:.86em}
-.play .tk-ck{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.play .tk-ck::before{content:"";width:18px;height:18px;border:1.5px solid #8C7A69;border-radius:5px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff}
-.play .tk-ck[aria-checked="true"]::before{content:"✓";background:#8FB49A;border-color:#8FB49A}
-.play .tk-n{min-width:0}
-.play .tk-n b{display:block;font-weight:600;color:var(--ink)}
-.play .tk-n small{display:block;color:var(--muted);font-size:.88em;line-height:1.5}
-.play .tk-task.is-done .tk-n b{color:var(--muted);text-decoration:line-through}
-.play .tk-flag{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;font-size:15px;line-height:1;color:var(--muted)}
-.play .tk-flag[aria-pressed="true"]{color:var(--pink-deep)}
-.play .tk-task .tk-chip{min-width:78px;justify-content:center}
-@media (max-width:360px){.play .tk-task{grid-template-columns:40px minmax(0,1fr) 40px}.play .tk-task .tk-ck{grid-row:1/3}.play .tk-task .tk-n{grid-column:2;grid-row:1}.play .tk-task .tk-chip{grid-column:2;grid-row:2;justify-self:start;margin:2px 0 6px}.play .tk-task>:last-child{grid-column:3;grid-row:1/3}}
+
+/* 專案追蹤「前後對照加左圖右說明」（2026-12-16 她看線上版後定：不做互動遊戲，截圖和說明放一起，排法照 ewant 首頁改版的逐區段說明）。class 與 data 屬性帶前綴 tkw */
+.play .tkw-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
+.play .tkw-side{padding:12px 14px 12px;border-radius:14px;line-height:1.7}
+.play .tkw-side.is-before{background:#FBF1EF;border:1px solid #EBCDD0}
+.play .tkw-side.is-after{background:#EEF5F0;border:1px solid #CFE3D6}
+.play .tkw-side>b{display:inline-block;padding:1px 12px 2px;border-radius:999px;color:#fff;font-size:12px;letter-spacing:.06em;line-height:1.7}
+.play .tkw-side.is-before>b{background:var(--pink-deep)}
+.play .tkw-side.is-after>b{background:#3F6B4C}
+.play .tkw-mess,.play .tkw-one{display:flex;flex-wrap:wrap;gap:10px 6px;align-items:center;justify-content:center;min-height:86px;margin:8px 0 6px;padding:6px 4px}
+.play .tkw-mess span{padding:4px 10px 5px;border-radius:6px;background:#FFFDFA;border:1px solid #EBCDD0;font-size:12px;line-height:1.4;color:var(--pink-ink);box-shadow:0 2px 5px rgba(120,70,70,.1)}
+.play .tkw-mess span:nth-child(1){transform:rotate(-5deg)}
+.play .tkw-mess span:nth-child(2){transform:rotate(4deg) translateY(5px);background:var(--butter);border-color:transparent;color:var(--head-ink)}
+.play .tkw-mess span:nth-child(3){transform:rotate(3deg) translateY(-2px)}
+.play .tkw-mess span:nth-child(4){transform:rotate(-3deg) translateY(4px)}
+.play .tkw-one span{padding:10px 18px 11px;border-radius:12px;background:#FFFDFA;border:1px solid #CFE3D6;font-size:.88em;font-weight:700;color:#2F5A3C;box-shadow:0 2px 6px rgba(60,100,70,.1)}
+.play .tkw-side ul{list-style:none;margin:0;padding:0;font-size:.86em}
+.play .tkw-side li{position:relative;padding:2px 0 2px 1.5em;color:var(--ink)}
+.play .tkw-side li::before{position:absolute;left:0;font-weight:700}
+.play .tkw-side.is-before li::before{content:"✕";color:var(--pink-ink)}
+.play .tkw-side.is-after li::before{content:"✓";color:#3F6B4C}
+.play .tkw-h{margin:20px 0 0;font-family:var(--serif);font-weight:600;font-size:1.02em;color:var(--head-ink)}
+.play .tkw-row{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center;margin:14px 0}
+.play .tkw-row img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.play .tkw-row.is-tall img{width:min(230px,64%);height:300px;object-fit:cover;object-position:top;justify-self:center}
+.play .tkw-note{background:var(--card);border-radius:14px;padding:14px 18px 15px;font-size:.88em;line-height:1.8;border:1px solid #EBCDD0}
+.play .tkw-note>b{display:block;color:var(--head-ink);font-size:1.06em;margin-bottom:4px}
+.play .tkw-note p{margin:0 0 6px;color:var(--ink)}
+.play .tkw-note p i{font-style:normal;display:inline-block;margin-right:7px;padding:0 8px 1px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.7}
+.play .tkw-note p i.is-before{background:#F8E8E5;color:var(--pink-ink)}
+.play .tkw-note p i.is-after{background:#E7F1EA;color:#2F5A3C}
+.play .tkw-hx{display:inline-block;background:var(--blue-50);color:var(--blue-ink);border-radius:6px;padding:0 8px;font-size:.86em;margin-top:2px}
+/* 米花放映室：片單＋YouTube 播放區（按了才載入）＋每支六格畫面＋六步流程＋左圖右說明（2026-12-17；影片檔不放網站，她傳到 YouTube） */
+.play .scr-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.play .scr-pick{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:9px 14px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.play .scr-pick b{font-size:.95em;color:var(--head-ink)}
+.play .scr-pick small{font-size:12px;line-height:1.5;color:var(--muted)}
+.play .scr-pick[aria-pressed="true"]{background:var(--blue-50);border-color:var(--blue-ink);box-shadow:inset 0 0 0 1px var(--blue-ink)}
+.play .scr-pick[aria-pressed="true"] small{color:var(--blue-ink)}
+.play .scr-pick:focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px}
+.play .scr-yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#2F3440}
+.play .scr-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play .scr-ytgo{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:#fff}
+.play .scr-ytgo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play .scr-ytgo::after{content:"";position:absolute;inset:0;background:rgba(47,52,64,.28);transition:background .2s}
+.play .scr-ytgo:hover::after{background:rgba(47,52,64,.16)}
+.play .scr-ytgo span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 22px 13px;border-radius:14px;background:rgba(47,52,64,.86);text-align:center;line-height:1.5;white-space:nowrap}
+.play .scr-ytgo span b{font-size:1.02em}
+.play .scr-ytgo span small{font-size:12px;opacity:.92}
+.play .scr-ytgo:focus-visible{outline:3px solid var(--blue-ink);outline-offset:-3px}
+.play .scr-ytout{margin:8px 0 0;font-size:.84em;line-height:1.7;color:var(--muted)}
+.play .scr-ytout a{color:var(--blue-ink)}
+.play .scr-sub{margin:18px 0 8px;font-size:.9em;font-weight:700;color:var(--head-ink)}
+.play .scr-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+.play .scr-strip figure{margin:0;min-width:0}
+.play .scr-strip img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.play .scr-strip figcaption{margin-top:5px;font-size:.84em;line-height:1.55;color:var(--ink)}
+.play .scr-strip figcaption i{font-style:normal;display:inline-block;margin-right:6px;padding:0 7px 1px;border-radius:999px;background:var(--blue-50);color:var(--blue-ink);font-size:12px;font-weight:700;line-height:1.7;font-variant-numeric:tabular-nums}
+.play .scr-cap{margin:10px 0 0;font-size:.9em;line-height:1.8;color:var(--ink)}
+.play .scr-h{margin:22px 0 0;font-family:var(--serif);font-weight:600;font-size:1.02em;color:var(--head-ink)}
+.play .scr-flow{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:scr}
+.play .scr-flow li{counter-increment:scr;position:relative;padding:10px 12px 11px 40px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.86em;line-height:1.65;color:var(--ink)}
+.play .scr-flow li::before{content:counter(scr);position:absolute;left:11px;top:11px;width:21px;height:21px;border-radius:50%;background:var(--blue-ink);color:#fff;font-size:12px;font-weight:700;line-height:21px;text-align:center}
+.play .scr-flow li b{display:block;color:var(--head-ink)}
+.play .scr-flow li i{font-style:normal;display:inline-block;margin-top:4px;padding:0 8px 1px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.7}
+.play .scr-flow li i.is-me{background:#F8E8E5;color:var(--pink-ink)}
+.play .scr-flow li i.is-ai{background:var(--blue-50);color:var(--blue-ink)}
+.play .scr-row{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center;margin:14px 0}
+.play .scr-row img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.play .scr-note{background:var(--card);border-radius:14px;padding:14px 18px 15px;font-size:.88em;line-height:1.8;border:1px solid #EBCDD0}
+.play .scr-note>b{display:block;color:var(--head-ink);font-size:1.06em;margin-bottom:4px}
+.play .scr-note p{margin:0 0 6px;color:var(--ink)}
+.play .scr-hx{display:inline-block;background:var(--blue-50);color:var(--blue-ink);border-radius:6px;padding:0 8px;font-size:.86em;margin-top:2px}
+@media (max-width:640px){.play .scr-list{grid-template-columns:1fr}.play .scr-strip{grid-template-columns:1fr 1fr;gap:10px 8px}.play .scr-flow{grid-template-columns:1fr}.play .scr-row{grid-template-columns:1fr;gap:10px}.play .scr-note{padding:12px 14px 13px}}
+@media (max-width:359px){.play .scr-strip{grid-template-columns:1fr}.play .scr-ytgo span{padding:9px 16px 10px}}
+@media (max-width:640px){.play .tkw-vs{grid-template-columns:1fr}.play .tkw-row{grid-template-columns:1fr;gap:10px}.play .tkw-mess,.play .tkw-one{min-height:66px}.play .tkw-note{padding:12px 14px 13px}}
 /* 動手玩 v2 補充：時間軸、上傳模擬、舊首頁找入口、多處手改 */
 .play .tl{list-style:none;margin:12px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
 .play .tl li{position:relative;padding:6px 0 6px 14px;font-size:.86em;color:var(--ink);line-height:1.6;opacity:0;animation:pop .3s ease both}
@@ -1189,7 +1280,8 @@ const PROJECTS = [
       "隱私三道打碼：程式讀信當下先遮（身分證、電話、學號、帳密）→ 報告只寫「附了哪類個資」→ 寄出前再掃一次；遮罩規則有 41 項自動檢查",
       "AI 的邊界寫在設計裡：不回信、不刪信、不標已讀；沒把握就寫「請人工判斷」，已回、未回由程式判斷，不讓 AI 猜",
       "可以複製：公開起始包＋8 題 AI 訪談，作者自測約 20 分鐘建好；成本每人每月約 NT$640（Claude Pro）",
-      "穩定運轉三個多月：433 封摘要報告，排程寄出 95%（209／220 場）；垃圾信匣也一起掃，上線初期就撈回 2 封差點漏接的學生求助信"],
+      "穩定運轉三個多月：433 封摘要報告，排程寄出 95%（209／220 場）；垃圾信匣也一起掃，上線初期就撈回 2 封差點漏接的學生求助信",
+      "決賽簡報用了兩支說明短片，影片和做法放在<a href=\"#work/screening\">米花放映室</a>：一封信怎麼被處理、別人怎麼開始安裝，各一支"],
   tech:["Python","Gmail API（唯讀＋貼標籤）","Claude 雲端排程","隱私遮罩＋41 項自動檢查","訪談式建置（8 題）"],
   link:"https://github.com/barefooty/mail-helper-starter-kit", linkTxt:"看公開起始包（GitHub）",
   annotTitle:"從一封信到一份報告・三張圖看懂",
@@ -1283,13 +1375,14 @@ const PROJECTS = [
       "編碼給 AI 再回填：三個檔 14 張表、1,194 人實測，26,292 格填回後與原檔 0 差異",
       "包成免安裝版，同事解壓縮後點兩下就能用"],
   tech:["Python","桌面視窗程式（Tk）","PyInstaller 免安裝包","Excel／Word／PPT 檔案處理","自動測試"],
+  tab1:"看動畫",
   shots:[{s:"assets/deid-scan.webp",c:"掃好了：抓到的每一筆列成清單，寫出遮成什麼、出現在哪裡；點一列，下面顯示它在原文的前後文（測試用的假資料）"},
          {s:"assets/deid-toggle.webp",c:"這次不遮姓名：整類關掉後清單還在，只是預設不勾，右下角產出按鈕旁有一行提醒（測試用的假資料）"},
          {s:"assets/deid-done.webp",c:"產出完：副本集中放進原檔旁邊的新資料夾，原檔沒動；圖片裡的個資，工具遮不到，會提醒要自己處理（測試用的假資料）"},
          {s:"assets/deid-refill.webp",c:"回填：AI 做完的檔加上留在電腦裡的對照表，把代碼換回真實資料，另存一份（測試用的假資料）"}]},
  {id:"tracker", cat:["tool"],
   title:"專案追蹤：只填任務，其他它自己算", status:"live", statusTxt:"✅ 個人版 v0.4 可以用・單一網頁檔・還沒對外發布",
-  one:"把一份靠公式彙總的 Excel 專案追蹤表，改成點兩下就能用的網頁小工具。使用者只填任務和日期，逾期幾天、階段完成數、專案進度都是算出來的。",
+  one:"任務以前散在各處，誰負責、什麼時候到期都不清楚。現在收進一個點兩下就能用的網頁小工具：只填任務和日期，逾期幾天、階段完成數、專案進度都是算出來的，重複的工作複製一份就能再用。",
   num:"自動點按測試 193 項，三種螢幕寬度都過",
   role:"我的角色：要做成什麼樣、哪些先不做由我決定，程式和 AI 一起寫。每一版照同一套流程檢查：先用可用性原則逐條看，再請 AI 扮演專門搗蛋的人亂按一輪，修完回頭再戳一次（AI 模擬，不是真人施測）。",
   learn:"舊版和新版共用同一份瀏覽器儲存區。拿舊檔去開新資料，一存檔就把新版才有的「封存」洗掉，救不回來。後來替資料加上版本號，舊檔讀到新資料會停在救援畫面、不存檔。另一個坑是打日期：每湊成一個合法日期就存一次，想打 12/15 會先被存成 12/01，後來改成離開欄位或按 Enter 才存。",
@@ -1302,11 +1395,7 @@ const PROJECTS = [
       "按錯救得回來：可以復原好幾步；資料檔壞掉會停在救援畫面，不會默默蓋掉原本的內容",
       "請 AI 扮演搗蛋的人戳了三輪：第一輪 11 個洞都補上，第二輪找到 5 個因為補洞才冒出來的新洞，第三輪沒有新洞"],
   tech:["單檔 HTML／JavaScript","瀏覽器本機儲存","Excel 檔在瀏覽器裡讀","自動測試","可用性評估"],
-  shots:[{s:"assets/tracker-overview.webp",c:"總覽：一打開先看到三個提醒數字，再看每個專案做到幾成（內建的範例資料）"},
-         {s:"assets/tracker-project.webp",c:"專案裡的階段與任務：只填任務與日期，逾期幾天、剩幾天、階段完成數都由工具算（內建的範例資料）"},
-         {s:"assets/tracker-list.webp",c:"我的任務：把散在各專案裡自己的事排成一張清單（內建的範例資料）"},
-         {s:"assets/tracker-excel.webp",c:"用 Excel 批量新增：選好檔先看預覽，讀到幾筆、跳過哪幾列都寫出來，確定才加入（示範資料）"},
-         {s:"assets/tracker-mobile.webp",c:"手機寬度：提醒數字與專案卡排成一欄（內建的範例資料）"}]},
+  staged:true, tab1:"前後對照", shots:[]},
 
  {id:"sos-site", cat:["web"], svg:"sossite",
   title:"🌐 SOS 學生指南一站式網站", status:"live", statusTxt:"✅ 公開上線中",
@@ -1423,6 +1512,7 @@ const PROJECTS = [
       "按錯救得回來：復原上一步最多 30 步，伺服器另外留最多 60 份還原點",
       "網頁檔裡沒有任何真實姓名，名單另外匯入"],
   tech:["Cloudflare Pages","D1 資料庫","Pages Functions","單檔 HTML／JavaScript","站台密碼"],
+  tab1:"雙視角",
   shots:[{s:"assets/werewolf-calendar.webp",c:"月曆：有開團的日子標出到場人數與打了幾局，下面列接下來的團與最近打過的（網站內建的示範資料，玩家皆為虛構）"},
          {s:"assets/werewolf-vote.webp",c:"記一輪投票：先點被投的人，再點舉手的人，票數自動加總，沒點到的算棄票（示範資料）"},
          {s:"assets/werewolf-result.webp",c:"身分紀錄表：照朋友原本那張表排，每一局的身分、投狼率、狼人行動並排（示範資料）"},
@@ -1440,6 +1530,25 @@ const PROJECTS = [
   hi:["創意是主菜：故事型四格、節慶與倒數檔期，讓學生主動靠過來","把遊戲化融入宣傳：集點卡要答題和尋寶才能蓋章、抽籤要先打卡，獎品是我設計的週邊（鑰匙圈、籤卡）","一套視覺語言跑完整個招生檔期：預告→報名→倒數→開課","資訊五層架構＋吉祥物雙角色敘事，資訊多也有秩序","各平台用原生比例：IG 4:5、LINE 1.11:1，不硬裁","所有展出作品皆為實際公開發布過的文宣"],
   tech:["Canva","Adobe Illustrator","AI 生圖","創意敘事","遊戲化宣傳","社群經營"],
   link:"marketing.html", linkTxt:"🎀 進入行銷作品專區", shots:[]},
+
+ {id:"screening", cat:["make"],
+  title:"米花放映室：一句旁白配一個畫面的說明短片", status:"live", statusTxt:"✅ 兩支成品・做給競賽決賽的簡報用",
+  one:"替信箱小幫手做的兩支說明短片：一支講一封信從信箱到承辦人手上會經過哪些關卡，一支示範別人要怎麼開始安裝。旁白和角色圖是我的，畫面由程式一格一格產出來。",
+  num:"2 支短片，共 3 分 55 秒",
+  why:"信箱小幫手進了競賽決賽。簡報第 2 頁要讓評審先看懂一封信會經過哪些關卡，第 12 頁要示範別人怎麼開始安裝，這兩段做成短片放進簡報。",
+  role:"我的角色：主題、旁白、角色與道具的圖、每一版過不過都由我決定，聲音也是我的。AI 負責把旁白拆成鏡頭表、寫出會動的畫面、逐格輸出成影片，還有每一輪的檢查。",
+  learn:"第一版一個畫面同時塞了角色、道具、文件框和集點卡，字又小，看起來醜、單調，動畫也不順，而且是整支做完才看，只好整支重做。後來改成先看幾格方向稿，方向對了才換素材、補聲音。",
+  tip:"說明型的短片先把旁白定下來，一句話配一個畫面排成表，再決定要畫什麼。整支做完才看很容易整支重來，先看幾格靜態的方向稿比較省。",
+  desc:"做法是一句旁白配一個畫面。我先定旁白，AI 把它拆成鏡頭表，列出需要哪些圖：圓滾滾的角色和道具由我生圖，卡片、信紙和字由程式畫。動畫寫在一個網頁上，瀏覽器打開就能播，確定沒問題才讓程式每秒截 30 張圖接成影片。最後配上旁白，聲音先定，畫面再去配聲音。兩支片介紹的是<a href=\"#work/mail\">信箱小幫手</a>，片中的信件、人名、學校都是虛構資料。",
+  hi:["畫面只有三種鏡頭輪流：分身主講、圖卡、角色演出。一個鏡頭只放一個主角或一句話，字放很大",
+      "東西跟著旁白一個一個出現，講過的就變淡",
+      "旁白用我自己的聲音合成，要台灣口音，每一句的音量都拉齊",
+      "第一支改到第 5 版，第二支改到第 4 版，每一版都排成每 2 秒一格的總覽圖逐張看"],
+  details:[{name:"畫面", items:["圓滾滾的東西用生圖，方正的東西用程式畫。兩種混著畫，畫風會打架", "配角站的位置先量過，離卡片邊至少留 10px，才不會蓋到字", "放大鏡這類會擋到字的道具，換字之前先移開"]},
+           {name:"聲音", items:["配旁白時壓縮的是畫面停留的時間，動作本身的長短不變。712 個動作只有 5 個因為來不及做完被縮短", "要換某一句旁白時，新的那句放得進原本的空檔，就只重新合成聲音，不用重出整支畫面", "換成自己的聲音後念得比較慢，兩支片各多了 7 到 9 秒，簡報的總時間要重算", "有些問題耳朵聽得出來、程式量不出來。句子開頭兩個字卡卡的，量音量都正常，只能一句一句點名重做"]},
+           {name:"檢查", items:["用文字辨識掃過畫面，再掃一次原始碼，確認沒有真實姓名、信箱和網址", "從成品量每一句實際出聲的時間，跟字幕出現的時間比，不是只看排好的時間表"]}],
+  tech:["HTML／JavaScript 動畫","瀏覽器自動化逐格截圖","影片編碼","AI 生圖","語音合成","文字辨識檢查"],
+  staged:true, tab1:"看影片", shots:[]},
 
  {id:"yahoo-ux", cat:["web"], svg:"yahooux",
   title:"Yahoo 拍賣 App 使用者研究（課堂專案）", status:"live", statusTxt:"✅ 完成・2023 課堂產學專案",
@@ -2173,31 +2282,30 @@ PLAY.marketing = {
     r.addEventListener("input", draw); draw();
   }
 };
-/* 12 個資去識別化：前後對照小動畫（2026-12-16 她定：改成看動畫，強調實用與好用。遮法與「抓到 9 筆」照工具核心實際跑出來的結果；第三段照工具進度快照 12/09 她試用 50 個檔後改的項目；內容全是虛構） */
+/* 12 個資去識別化：前後對照小動畫（2026-12-16 她定：改成看動畫，強調實用與好用；同日看線上版後再定：不自動播、先說明這段動畫講什麼、Before 粉 After 綠、放慢、第三段改成三步。遮法與「抓到 9 筆」照工具核心實際跑出來的結果；第三段照工具進度快照 12/09 她試用 50 個檔後改的項目；內容全是虛構） */
 const DV_ROWS = [["王小明", "王O明", "110550123", "11*****23", "0912-345-678", "0912-***-678", 88],
                  ["歐陽小美", "歐OO美", "110550456", "11*****56", "0933-222-111", "0933-***-111", 92],
                  ["林大華", "林O華", "110550789", "11*****89", "0955-888-777", "0955-***-777", 59]];
 const DV = [
-  { a: 0, f: 0, ms: 2400, cap: "一份成績表，有 3 位學生的姓名、學號、電話。想請 AI 幫忙算平均。" },
-  { a: 0, f: 1, ms: 1600, cap: "最省事的做法：整個檔案直接傳上去。" },
-  { a: 0, f: 1, ms: 4400, cap: "AI 算好了。可是 3 個人的姓名、學號、電話，也一起離開了你的電腦。" },
-  { a: 1, f: 0, ms: 2400, cap: "好用 ① 拖進去：上傳之前，先把檔案拖進小工具。" },
-  { a: 1, f: 0, ms: 3400, cap: "好用 ② 看一眼：它抓到 9 筆，先遮給你看。" },
-  { a: 1, f: 0, ms: 2800, cap: "好用 ③ 按一下：另存一份遮好的副本，原檔沒有動。" },
-  { a: 1, f: 1, ms: 4600, cap: "實用：把副本傳給 AI，平均照樣算得出來，它讀到的只有遮過的字。" },
-  { a: 2, ms: 3000, cap: "做好之後先找洞：請 AI 扮演專門亂按的人，丟各種怪檔案進去。" },
-  { a: 2, ms: 4200, cap: "再自己拿 50 個檔跑一批，卡住的地方一個個改掉。" },
-  { a: 2, ms: 3000, cap: "最後包成免安裝版，同事解壓縮、點兩下就能用。" },
+  { a: -1, ms: 500, cap: "按「播放」開始，或按「下一步」自己一格一格看。" },
+  { a: 0, t: 1, f: 0, ms: 4200, cap: "一份成績表，有 3 位學生的姓名、學號、電話。想請 AI 幫忙算平均。" },
+  { a: 0, t: 2, f: 1, ms: 3200, cap: "最省事的做法：整個檔案直接傳上去。" },
+  { a: 0, t: 3, f: 1, ms: 7000, cap: "AI 算好了。可是 3 個人的姓名、學號、電話，也一起離開了你的電腦。" },
+  { a: 1, t: 1, f: 0, ms: 4200, cap: "好用 ① 拖進去：上傳之前，先把檔案拖進小工具。" },
+  { a: 1, t: 2, f: 0, ms: 5800, cap: "好用 ② 看一眼：它抓到 9 筆，先遮給你看。" },
+  { a: 1, t: 3, f: 0, ms: 4800, cap: "好用 ③ 按一下：另存一份遮好的副本，原檔沒有動。" },
+  { a: 1, t: 4, f: 1, ms: 7500, cap: "實用：把副本傳給 AI，平均照樣算得出來，它讀到的只有遮過的字。" },
+  { a: 2, s: 1, ms: 6000, cap: "工具做出來不代表好用。第 1 步先找洞：請 AI 扮演專門亂按的人，丟各種怪檔案進去。" },
+  { a: 2, s: 2, ms: 6500, cap: "第 2 步自己用：拿 50 個檔跑一批，卡住的地方一個個改掉。" },
+  { a: 2, s: 3, ms: 5000, cap: "第 3 步給同事：包成免安裝版，解壓縮、點兩下就能用。" },
   { a: 3, ms: 0, cap: "同一份成績表，差在上傳之前多了三個動作。" }
 ];
-const DV_ACTS = ["直接傳", "先遮再傳", "改順手", "一句話"];
-const DV_STEPS = [[7, "請 AI 扮演亂按的人找洞", "「以為遮了、其實沒遮」的地方最先補"],
-                  [8, "跑一批檔的時候", "有進度條，知道跑到第幾個"],
-                  [8, "想確認有沒有抓錯", "點一列，就看得到前後文"],
-                  [8, "一次遮很多檔", "副本集中放進一個新資料夾"],
-                  [9, "同事也要用", "解壓縮、點兩下，不用安裝"]];
+const DV_ACTS = ["① 沒遮就傳", "② 先遮再傳", "③ 工具怎麼改好用", "④ 前後對照"];
+const DV_STEPS = [["找洞", "請 AI 扮演專門亂按的人", ["「以為遮了、其實沒遮」的地方最先補"]],
+                  ["自己用一批", "拿 50 個檔實際跑", ["加進度條，知道跑到第幾個", "點一列，就看得到前後文", "副本集中放進一個新資料夾"]],
+                  ["給同事用", "包成免安裝版", ["解壓縮、點兩下，不用安裝"]]];
 PLAY.deid = {
-  html: () => ph("交給 AI 之前，先遮一下", "半分鐘小動畫，內容全是假資料") +
+  html: () => ph("交給 AI 之前，先遮一下", "約 1 分鐘小動畫，內容全是假資料") +
     `<div class="dv-acts" role="group" aria-label="動畫分四段，可以直接跳">${DV_ACTS.map((t, i) => `<button class="pb" type="button" data-dvact="${i}">${t}</button>`).join("")}</div>
      <div class="dv-ctl"><button class="pb ghost" type="button" data-dv="prev">上一步</button><button class="pb go" type="button" data-dv="play">▶ 播放</button><button class="pb ghost" type="button" data-dv="next">下一步</button><span class="dv-count" data-dvcount></span></div>
      <p class="dv-cap" data-dvcap aria-live="polite"></p>
@@ -2209,36 +2317,43 @@ PLAY.deid = {
     let k = 0, fwd = true, playing = false, timer = 0, guard = 0;
     const fresh = on => (on && fwd ? " dv-in" : "");
     const lag = (on, ms) => (on && fwd ? ` style="animation-delay:${ms}ms"` : "");
-    const table = (masked, flip, dim) => `<div class="dv-scroll"><table class="dv-tbl${dim ? " dv-dim" : ""}"><thead><tr><th>姓名</th><th>學號</th><th>電話</th><th>成績</th></tr></thead><tbody>${DV_ROWS.map((r, i) =>
-      `<tr>${[0, 2, 4].map(c => `<td${masked ? ` class="dv-m${flip ? " dv-flip" : ""}"${flip ? ` style="animation-delay:${i * 200 + c * 45}ms"` : ""}` : ""}>${r[c + (masked ? 1 : 0)]}</td>`).join("")}<td>${r[6]}</td></tr>`).join("")}</tbody></table></div>`;
+    const table = (masked, flip, dim, raw) => `<div class="dv-scroll"><table class="dv-tbl${dim ? " dv-dim" : ""}"><thead><tr><th>姓名</th><th>學號</th><th>電話</th><th>成績</th></tr></thead><tbody>${DV_ROWS.map((r, i) =>
+      `<tr>${[0, 2, 4].map(c => `<td${masked ? ` class="dv-m${flip ? " dv-flip" : ""}"${flip ? ` style="animation-delay:${i * 320 + c * 70}ms"` : ""}` : raw ? ` class="dv-raw"` : ""}>${r[c + (masked ? 1 : 0)]}</td>`).join("")}<td>${r[6]}</td></tr>`).join("")}</tbody></table></div>`;
     const fileWin = () => {
-      const tool = DV[k].a === 1, masked = tool && k >= 4;
-      const bar = k === 3 ? "成績表.xlsx 拖進來了，掃描中。" : k === 4 ? "抓到 9 筆：姓名 3、學號 3、電話 3。不想遮的可以取消。" :
+      const F = DV[k], tool = F.a === 1, masked = tool && F.t >= 2;
+      const bar = F.t === 1 ? "成績表.xlsx 拖進來了，掃描中。" : F.t === 2 ? "抓到 9 筆：姓名 3、學號 3、電話 3。不想遮的可以取消。" :
         `<span class="dv-chip">成績表.xlsx・原檔沒動</span> <span class="dv-chip dv-new">成績表_去識別化.xlsx・副本</span>`;
-      return win(tool ? "個資去識別化工具" : "成績表.xlsx", table(masked, k === 4 && fwd, k === 3) + (tool ? `<p class="dv-bar${fresh(k <= 5)}">${bar}</p>` : ""));
+      return win(tool ? "個資去識別化工具" : "成績表.xlsx", table(masked, tool && F.t === 2 && fwd, tool && F.t === 1, !tool) + (tool ? `<p class="dv-bar${fresh(F.t <= 3)}">${bar}</p>` : ""));
     };
     const quote = m => { const r = DV_ROWS[2], mk = t => (m ? `<span class="dv-ok">${t}</span>` : `<mark>${t}</mark>`); return `${mk(r[m ? 1 : 0])}（${mk(r[m ? 3 : 2])}，${mk(r[m ? 5 : 4])}）`; };
     const aiWin = () => {
-      const m = DV[k].a === 1, sentAt = m ? 6 : 1, doneAt = m ? 6 : 2, done = k >= doneAt;
-      let h = `<span class="dv-verdict ${done ? (m ? "dv-good" : "dv-bad") : "dv-idle"}${fresh(k === doneAt)}"${lag(k === doneAt, m ? 1100 : 600)}>${done ? (m ? "AI 只讀到遮過的字，個資留在電腦裡" : "AI 讀到了 3 個人的真實個資") : "AI 還沒讀到任何東西"}</span>`;
-      if (k >= sentAt) h += `<div class="dv-me${fresh(k === sentAt)}"><span class="dv-chip${m ? " dv-new" : ""}">${m ? "成績表_去識別化.xlsx" : "成績表.xlsx"}</span> 幫我算平均，看誰不及格</div>`;
-      if (done) h += `<div class="dv-bot${fresh(k === doneAt)}"${lag(k === doneAt && m, 500)}>平均 79.7 分。不及格 1 位：${quote(m)}。</div>`;
+      const F = DV[k], m = F.a === 1, sentAt = m ? 4 : 2, doneAt = m ? 4 : 3, done = F.t >= doneAt;
+      let h = `<span class="dv-verdict ${done ? (m ? "dv-good" : "dv-bad") : "dv-idle"}${fresh(F.t === doneAt)}"${lag(F.t === doneAt, m ? 1900 : 1000)}>${done ? (m ? "AI 只讀到遮過的字，個資留在電腦裡" : "AI 讀到了 3 個人的真實個資") : "AI 還沒讀到任何東西"}</span>`;
+      if (F.t >= sentAt) h += `<div class="dv-me${fresh(F.t === sentAt)}"><span class="dv-chip${m ? " dv-new" : ""}">${m ? "成績表_去識別化.xlsx" : "成績表.xlsx"}</span> 幫我算平均，看誰不及格</div>`;
+      if (done) h += `<div class="dv-bot${fresh(F.t === doneAt)}"${lag(F.t === doneAt && m, 900)}>平均 79.7 分。不及格 1 位：${quote(m)}。</div>`;
       return win("AI 助理", `<div class="dv-ai">${h}</div>`);
     };
-    const stepsWin = () => win("自己用過之後，改了這幾個地方", `<ol class="dv-steps">${DV_STEPS.map((s, i) =>
-      `<li class="${k >= s[0] ? "dv-on" + fresh(k === s[0]) : ""}"${lag(k === s[0], (i - DV_STEPS.findIndex(x => x[0] === s[0])) * 260)}><b>${s[1]}</b><span>→ ${s[2]}</span></li>`).join("")}</ol>`);
-    const sumWin = () => win("前後對照", `<div class="dv-sum">
-      <p class="dv-cmp${fresh(true)}"><span class="dv-verdict dv-bad">直接傳</span>AI 讀到 ${quote(false)}</p>
-      <p class="dv-cmp${fresh(true)}"${lag(true, 300)}><span class="dv-verdict dv-good">先遮再傳</span>AI 讀到 ${quote(true)}</p>
-      <ul class="dv-pts${fresh(true)}"${lag(true, 650)}><li><b>實用</b>平均 79.7 分照樣算得出來，個資沒有離開電腦。</li><li><b>好用</b>拖進去、看一眼、按一下。同事解壓縮就能用。</li></ul></div>`);
+    const introWin = () => win("這段動畫講什麼", `<div class="dv-intro"><p>同一份成績表，交給 AI 的兩種做法，再看這個小工具是怎麼改到好用的。</p>
+      <ol><li class="is-before"><b>① 沒遮就傳</b><span>整個檔案直接給 AI，會發生什麼事</span></li>
+      <li class="is-after"><b>② 先遮再傳</b><span>上傳前多三個動作：拖進去、看一眼、按一下</span></li>
+      <li><b>③ 工具怎麼改好用</b><span>做出來之後，又花三步把它改順手</span></li>
+      <li><b>④ 前後對照</b><span>兩種做法放在一起看</span></li></ol>
+      <button class="pb go dv-start" type="button" data-dv="play">▶ 開始播放（約 1 分鐘）</button></div>`);
+    const stepsWin = () => { const s = DV[k].s; return win("工具做出來之後，花三步改到好用", `<ol class="dv-steps">${DV_STEPS.map((x, i) =>
+      `<li class="${i < s ? "dv-on" : ""}${i === s - 1 ? " dv-now" + fresh(true) : ""}"><i>${i + 1}</i><div><b>${x[0]}<small>${x[1]}</small></b>${x[2].map(v => `<span>→ ${v}</span>`).join("")}</div></li>`).join("")}</ol>`); };
+    const sumWin = () => win("前後對照", `<div class="dv-sum"><div class="dv-vs">
+      <p class="dv-cmp is-before${fresh(true)}"><b>Before｜沒遮就傳</b>AI 讀到 ${quote(false)}</p>
+      <p class="dv-cmp is-after${fresh(true)}"${lag(true, 500)}><b>After｜先遮再傳</b>AI 讀到 ${quote(true)}</p></div>
+      <ul class="dv-pts${fresh(true)}"${lag(true, 1000)}><li><b>實用</b>平均 79.7 分照樣算得出來，個資沒有離開電腦。</li><li><b>好用</b>拖進去、看一眼、按一下。同事解壓縮就能用。</li></ul></div>`);
     const draw = () => {
-      const a = DV[k].a, end = k === N - 1;
-      scene.innerHTML = a === 3 ? sumWin() : a === 2 ? stepsWin() : `<div class="two dv-f${DV[k].f}">${fileWin()}${aiWin()}</div>`;
-      cap.textContent = DV[k].cap;
-      count.textContent = `${k + 1}／${N}`;
+      const a = DV[k].a, end = k === N - 1, tone = a === 0 ? " is-before" : a === 1 ? " is-after" : "";
+      scene.className = "dv-scene" + tone;
+      scene.innerHTML = a < 0 ? introWin() : a === 3 ? sumWin() : a === 2 ? stepsWin() : `<p class="dv-tag">${a ? "After｜先遮再傳" : "Before｜沒遮就傳"}</p><div class="two dv-f${DV[k].f}">${fileWin()}${aiWin()}</div>`;
+      cap.className = "dv-cap" + tone; cap.textContent = DV[k].cap;
+      count.textContent = k ? `${k}／${N - 1}` : "";
       root.querySelectorAll("[data-dvact]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.dvact === a)));
       prevBtn.disabled = k === 0; nextBtn.disabled = end;
-      playBtn.textContent = playing ? "⏸ 暫停" : end ? "↻ 重看" : "▶ 播放";
+      playBtn.textContent = playing ? "⏸ 暫停" : end ? "↻ 重看" : k ? "▶ 繼續" : "▶ 播放";
     };
     const go = n => { fwd = n > k; k = n; draw(); };
     const stop = () => { clearTimeout(timer); playing = false; };
@@ -2254,128 +2369,160 @@ PLAY.deid = {
     root.addEventListener("click", e => {
       const b = e.target.closest("[data-dv],[data-dvact]"); if (!b || !root.contains(b)) return;
       if (b.dataset.dvact != null) { stop(); k = -1; go(DV.findIndex(f => f.a === +b.dataset.dvact)); return; }
-      if (b.dataset.dv === "play") { if (Date.now() - guard < 700) return; if (playing) { stop(); fwd = false; draw(); } else play(); return; }
+      if (b.dataset.dv === "play") {
+        if (e.detail === 0 && Date.now() - guard < 700) return;   /* 只擋鍵盤連按，滑鼠點不擋 */
+        const inScene = b !== playBtn;
+        if (playing) { stop(); fwd = false; draw(); } else play();
+        if (inScene) playBtn.focus({ preventScroll: true });
+        return;
+      }
       stop(); go(Math.max(0, Math.min(N - 1, k + (b.dataset.dv === "next" ? 1 : -1))));
       if (b.disabled) { guard = Date.now(); playBtn.focus(); }
     });
     draw();
-    if (!RM && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); if (!playing && k === 0) play(); } }, { threshold: .5 });
-      io.observe(scene);
-    }
   }
 };
 
-/* 13 專案追蹤：你只要打勾，其他它自己算（示範專案，今天從 12/16 開始；「它改了幾個地方」是前後畫面實際比出來的數字） */
-const TK_DAY0 = 16, TK_DAYMAX = 26;
-const TK = [["場地與報名", [["訂場地", "Chrissy", 1, 5, 1], ["開報名表", "阿凱", 8, 12, 0], ["寄邀請信", "小魚", 15, 18, 0]]], ["當天流程", [["排流程表", "Chrissy", 16, 19, 0], ["印名牌", "阿凱", 22, 23, 0], ["整理回饋", "小魚", 0, 0, 0]]]];
-const TK_HELLO = "現在有 1 項逾期。打個勾把它清掉，或按「過一週」看放著不管會怎樣。";
+/* 13 專案追蹤：前後對照加左圖右說明（2026-12-16 她看線上版後定：不做互動遊戲，截圖和說明放一起，排法照 ewant 首頁改版的逐區段說明。主軸照她的話：以前任務散在各處、誰負責與到期日都不清楚，現在全部收在一頁，重複性的工作也好管。畫面是工具內建的範例資料） */
+const TKW_VS = [["任務散在各處", "全部收進同一頁"], ["誰負責看不出來", "每件事都寫誰負責"], ["到期日各記各的", "到期日它自己盯"], ["重複的工作每次重拉表格", "重複的工作複製就好"]];
+const TKW = [
+  { s: "overview", w: 1400, h: 741, t: "全部收進同一頁", x: "解決：任務散在各處",
+    b: "任務散在 Excel、便利貼、信件和聊天訊息裡，要找之前得先想它記在哪。",
+    a: "一打開先看三個數字：逾期、本週到期、有風險。每個專案做到幾成，一排卡片看完。",
+    c: "總覽：一打開先看到三個提醒數字，再看每個專案做到幾成（內建的範例資料）" },
+  { s: "list", w: 1400, h: 576, t: "每件事都寫誰負責", x: "解決：權責不清楚",
+    b: "一件事到底誰負責，要翻紀錄或開口問。",
+    a: "每項任務都有負責人。「我的任務」把散在各專案裡自己的事排成一張清單。",
+    c: "我的任務：把散在各專案裡自己的事排成一張清單（內建的範例資料）" },
+  { s: "project", w: 1400, h: 1246, t: "到期日它自己盯", x: "解決：Deadline 亂",
+    b: "到期日各記各的，過期了也沒人發現。",
+    a: "只填任務和日期。逾期幾天、剩幾天、每個階段做完幾項，都是它算出來的，狀態不用自己選。",
+    c: "專案裡的階段與任務：只填任務與日期，逾期幾天、剩幾天、階段完成數都由工具算（內建的範例資料）" },
+  { s: "excel", w: 1400, h: 586, t: "重複的工作不用重打", x: "解決：重複性的工作",
+    b: "會一做再做的工作，每次都要從空白表格重新整理。",
+    a: "複製專案或階段當範本：任務名稱與負責人照搬，日期和打勾清空。也可以用 Excel 一次加進很多筆，加之前先看預覽。",
+    c: "用 Excel 批量新增：選好檔先看預覽，讀到幾筆、跳過哪幾列都寫出來，確定才加入（示範資料）" },
+  { s: "mobile", w: 780, h: 2268, t: "手機打開也是同一份", x: "隨時看", tall: true,
+    b: "",
+    a: "同一個網頁檔，手機寬度會把提醒數字與專案卡排成一欄。點圖看整張。",
+    c: "手機寬度：提醒數字與專案卡排成一欄（內建的範例資料）" }
+];
 PLAY.tracker = {
-  html: () => ph("你只要打勾，其他它自己算", "示範專案「期末成果展」，內容是假資料") +
-    `<div class="tk-stick"><div class="tk-top" data-tktop></div><p class="tk-say" data-tksay role="status"></p></div>
-     <div class="pbar tk-acts"><button type="button" class="pb go" data-tk="week">▶ 什麼都不做，過一週</button><button type="button" class="pb ghost" data-tk="reset">重來</button></div>
-     ${win("期末成果展（示範）", `<div class="tk-proj" data-tkproj></div><div data-tkstages></div>`)}
-     <label class="tk-time"><span>今天是 <b data-tkday>12/16</b></span><input type="range" min="10" max="${TK_DAYMAX}" value="${TK_DAY0}" data-tktime aria-label="把今天往前或往後拉"></label>
-     <p class="note">原本是一份 Excel 追蹤表，完成數與狀態靠公式一層層加總，不懂公式的人一改就壞。改成工具之後，人只填任務，其他都是算出來的。</p>`,
+  html: () => ph("以前散在各處，現在一頁看完", "畫面是工具內建的範例資料") +
+    `<div class="tkw-vs">
+       <div class="tkw-side is-before"><b>以前</b><div class="tkw-mess" aria-hidden="true">${["Excel 的某個分頁", "便利貼", "信件裡的一句話", "聊天訊息"].map(v => `<span>${v}</span>`).join("")}</div><ul>${TKW_VS.map(v => `<li>${v[0]}</li>`).join("")}</ul></div>
+       <div class="tkw-side is-after"><b>現在</b><div class="tkw-one" aria-hidden="true"><span>專案追蹤：一個網頁檔</span></div><ul>${TKW_VS.map(v => `<li>${v[1]}</li>`).join("")}</ul></div>
+     </div>
+     <p class="tkw-h">一項一項看畫面</p>
+     ${TKW.map(r => `<div class="tkw-row${r.tall ? " is-tall" : ""}"><img src="assets/tracker-${r.s}.webp" alt="${r.c}" width="${r.w}" height="${r.h}" loading="lazy" decoding="async" data-tkwcap="${r.c}"><div class="tkw-note"><b>${r.t}</b>${r.b ? `<p><i class="is-before">以前</i>${r.b}</p>` : ""}<p><i class="is-after">現在</i>${r.a}</p><span class="tkw-hx">${r.x}</span></div></div>`).join("")}
+     <p class="note">點圖可以放大。畫面裡的專案與人名，都是工具內建的範例資料。</p>`,
   init: root => {
-    const q = s => root.querySelector(s), top = q("[data-tktop]"), proj = q("[data-tkproj]"), stages = q("[data-tkstages]"), say = q("[data-tksay]");
-    const slider = q("[data-tktime]"), dayLab = q("[data-tkday]"), weekBtn = q('[data-tk="week"]');
-    let S, day, week, C, base, baseDay, timer = 0, running = false;
-    const setDay = d => { day = d; const mon = d - (((d - 14) % 7) + 7) % 7; week = [mon, mon + 6]; dayLab.textContent = `12/${d}`; slider.value = d; slider.setAttribute("aria-valuetext", `12 月 ${d} 日`); };
-    const state = (t, x) => x.done ? ["done", "完成"] : !t[3] ? ["none", "還沒排日期"] : day > t[3] ? ["late", `逾期 ${day - t[3]} 天`] : day >= t[2] ? ["doing", t[3] === day ? "今天到期" : `剩 ${t[3] - day} 天`] : ["todo", "未開始"];
-    const roll = list => list.every(s => s === "done") ? ["done", "完成"] : list.includes("late") ? ["late", "有逾期"] : list.some(s => s === "doing" || s === "done") ? ["doing", "進行中"] : ["todo", "未開始"];
-    const draw = () => {
-      let late = 0, wk = 0, risk = 0, done = 0, total = 0; const all = [];
-      stages.innerHTML = TK.map((st, a) => {
-        const kinds = [];
-        const rows = st[1].map((t, b) => {
-          const x = S[a][b], s = state(t, x); kinds.push(s[0]); all.push(s[0]); total++;
-          if (x.done) done++; else { if (s[0] === "late") late++; else if (t[3] && t[3] >= week[0] && t[3] <= week[1]) wk++; if (x.risk) risk++; }
-          return `<li class="tk-task${x.done ? " is-done" : ""}"><button type="button" class="tk-ck" role="checkbox" aria-checked="${x.done}" aria-label="${t[0]}：打勾完成" data-tkck="${a}-${b}"></button><span class="tk-n"><b>${t[0]}</b><small>${t[1]}・<span class="tk-d">${t[3] ? `12/${t[2]} 到 12/${t[3]}` : "還沒排日期"}</span></small></span><span class="tk-chip st-${s[0]}" data-tkv="t${a}-${b}">${s[1]}</span>${x.done ? "<span></span>" : `<button type="button" class="tk-flag" aria-pressed="${x.risk}" aria-label="${t[0]}：標成有風險" data-tkflag="${a}-${b}">⚑</button>`}</li>`;
-        }).join("");
-        const r = roll(kinds), n = S[a].filter(x => x.done).length;
-        return `<div class="tk-stage"><div class="tk-sh"><b>${st[0]}</b><span data-tkv="sc${a}">${n}／${st[1].length} 完成</span><span class="tk-chip st-${r[0]}" data-tkv="sp${a}">${r[1]}</span></div><ul class="tk-tasks">${rows}</ul></div>`;
-      }).join("");
-      const r = roll(all);
-      proj.innerHTML = `<b>整個專案</b><span data-tkv="pc">${done}／${total} 完成</span><div class="bar"><i style="width:${Math.round(100 * done / total)}%"></i></div><span class="tk-chip st-${r[0]}" data-tkv="pp">${r[1]}</span>`;
-      top.innerHTML = [["逾期", late], ["本週到期", wk], ["有風險", risk]].map((k, i) => `<div class="${k[1] ? "tk-hot" : ""}"><b data-tkv="n${i}">${k[1]}</b><span>${k[0]}</span></div>`).join("");
-      weekBtn.disabled = running || day >= TK_DAYMAX;
-      C = { late, wk, risk, done, total };
-    };
-    const snap = () => new Map([...root.querySelectorAll("[data-tkv]")].map(e => [e.dataset.tkv, e.textContent]));
-    const mark = prev => { let n = 0; root.querySelectorAll("[data-tkv]").forEach(e => { if (prev.get(e.dataset.tkv) !== e.textContent) { n++; (e.dataset.tkv[0] === "n" ? e.parentElement : e).classList.add("tk-chg"); } }); return n; };
-    const rebase = () => { base = snap(); baseDay = day; };
-    const halt = () => { clearTimeout(timer); running = false; };
-    const fresh = () => { halt(); S = TK.map(st => st[1].map(t => ({ done: !!t[4], risk: false }))); setDay(TK_DAY0); draw(); rebase(); say.textContent = TK_HELLO; };
-    const passWeek = () => {
-      rebase();
-      const goal = Math.min(TK_DAYMAX, day + 7), from = day, late0 = C.late, kb = document.activeElement === weekBtn, done = () => {
-        halt(); draw(); const n = mark(base); rebase();
-        say.textContent = C.late !== late0 ? `過了 ${day - from} 天，你一格都沒填，逾期從 ${late0} 項變成 ${C.late} 項。它每天自己重算。` : n ? `過了 ${day - from} 天，你一格都沒填，它自己改了 ${n} 個地方。` : `過了 ${day - from} 天，沒有東西需要它改。`;
-        if (day >= TK_DAYMAX) say.textContent += " 示範到 12/26 為止，按「重來」再玩一次。";
-        if (kb && (weekBtn.disabled || !document.activeElement || document.activeElement === document.body)) (weekBtn.disabled ? root.querySelector('[data-tk="reset"]') : weekBtn).focus();
-      };
-      if (RM) { setDay(goal); done(); return; }
-      running = true; weekBtn.disabled = true; say.textContent = "時間在走，你什麼都沒按。";
-      const step = () => { timer = setTimeout(() => { if (!root.isConnected || !root.getClientRects().length) { halt(); draw(); return; } setDay(day + 1); draw(); mark(base); if (day < goal) step(); else done(); }, 350); };
-      step();
-    };
-    root.addEventListener("click", e => {
-      const ck = e.target.closest("[data-tkck]"), fl = e.target.closest("[data-tkflag]"), bt = e.target.closest("[data-tk]");
-      if (bt) { if (bt.dataset.tk === "reset") fresh(); else if (!bt.disabled) passWeek(); return; }
-      const el = ck || fl; if (!el || !root.contains(el)) return;
-      halt();
-      const [a, b] = (ck ? ck.dataset.tkck : fl.dataset.tkflag).split("-").map(Number), x = S[a][b], prev = snap();
-      if (ck) { x.done = !x.done; if (x.done) x.risk = false; } else x.risk = !x.risk;
-      draw(); const n = mark(prev); rebase();
-      say.textContent = fl ? `${x.risk ? "你標了 1 面旗子" : "旗子拿掉了"}，「有風險」自己變成 ${C.risk}。` :
-        C.done === C.total ? "六個勾打完，兩個階段和整個專案都自己變成「完成」。你沒有碰任何公式。" : `你動了 1 格，它自己改了 ${n} 個地方（框起來的那些）。`;
-      (root.querySelector(ck ? `[data-tkck="${a}-${b}"]` : `[data-tkflag="${a}-${b}"]`) || root.querySelector(`[data-tkck="${a}-${b}"]`)).focus();
-    });
-    slider.addEventListener("input", () => {
-      halt(); setDay(+slider.value); draw(); const n = mark(base);
-      say.textContent = n ? `今天換成 12/${day}：你一格都沒動，它自己改了 ${n} 個地方。` : day === baseDay ? `回到 12/${baseDay}，畫面跟剛才一樣。` : `今天換成 12/${day}，沒有東西需要它改。`;
-    });
-    fresh();
+    root.addEventListener("click", e => { const im = e.target.closest(".tkw-row img"); if (im && root.contains(im)) openLight(im.src, im.dataset.tkwcap); });
   }
 };
 
-/* 14 狼人殺紀錄：同一局，玩家和主持人看到的不一樣（2026-12-16 她定：強調雙視角、玩家看得到每天誰投誰、上帝能記什麼、設計小細節。誰看得到什麼照站內說明「誰看得到什麼」「一天的順序與警徽票」；8 位都是虛構玩家。投狼率＝好人投給狼人的次數 ÷ 真的投出去的票，棄票不算） */
+/* 米花放映室（2026-12-17 她定：AI 做的影片獨立一張卡，只放成品、流程、心得；同日再定：影片檔不放進網站，她傳到 YouTube（不公開），這裡按了才載入播放器，沒按不會連到 YouTube） */
+const SCR = [
+  { k: "a", y: "3ohpNbzQi5M", t: "一封信的旅行", d: "1 分 38 秒", u: "決賽簡報的開場", c: "一封信從共用信箱出發：先遮個資，再分類、寫摘要，寄出前再檢查一次，最後送到承辦人手上。",
+    f: [[5, "大牛開場，帶大家看一封信的旅行"], [13, "兩個共用信箱，四個老問題"], [45, "AI 讀到的，是貼過貼紙的版本"], [55, "信分好類，每封寫一句重點"], [69, "寄出前再檢查一次，名字也換成王Ｏ明"], [77, "承辦人一分鐘看完"]] },
+  { k: "b", y: "el9X-pbZ8j4", t: "怎麼開始安裝", d: "2 分 17 秒", u: "示範別人怎麼開始用", c: "拿到起始包之後怎麼開始：回答八個問題、連上信箱、先手動跑一次，滿意了再改成定時。",
+    f: [[7, "從安裝到收到報告，大約二十分鐘"], [31, "八個問題，有三種答法"], [35, "可以一題一題聊，每題都有選項"], [53, "分類規則照你的回答寫好"], [89, "跑完，信箱裡的信貼好標籤"], [111, "報告寄到了，照人分區"]] }
+];
+const SCR_FLOW = [
+  ["定旁白", "一句話配一個畫面", "me", "我"],
+  ["排鏡頭表", "每一句用哪種鏡頭、要哪些圖", "ai", "AI 排，我看過"],
+  ["生圖", "角色、道具、背景", "me", "我"],
+  ["寫會動的畫面", "動畫寫在一個網頁上，打開就能播", "ai", "AI"],
+  ["逐格輸出", "每秒截 30 張圖，接成影片", "ai", "AI"],
+  ["配旁白", "聲音先定，畫面去配聲音", "me", "我的聲音，AI 對時間"]
+];
+const SCR_SHOTS = [
+  { s: "a", t: "分身主講", x: "鏡頭 A", a: "主持的角色站一邊，另一邊只放一張大字卡。", c: "鏡頭 A 分身主講：主持的角色站一邊，另一邊只放一張大字卡（片中資料皆為虛構）" },
+  { s: "b", t: "圖卡", x: "鏡頭 B", a: "只有卡片和字。講到哪一張，哪一張才亮起來。", c: "鏡頭 B 圖卡：只有卡片和字，講到才亮（片中資料皆為虛構）" },
+  { s: "c", t: "角色演出", x: "鏡頭 C", a: "小角色動手做一件事，例如把電話和學號一張一張貼起來。", c: "鏡頭 C 角色演出：小角色把電話和學號一張一張貼起來（片中資料皆為虛構）" }
+];
+const scrFace = v => `<button type="button" class="scr-ytgo" data-scrplay aria-label="播放《${v.t}》，${v.d}，會載入 YouTube 播放器"><img src="assets/screening-${v.k}-${String(v.f[0][0]).padStart(3, "0")}.webp" alt="" width="960" height="540" decoding="async"><span><b>▶ 看完整影片</b><small>${v.d}・有旁白</small></span></button>`;
+const scrOut = v => `按下去才會載入 YouTube 的播放器。不想在這裡播，也可以<a href="https://youtu.be/${v.y}" target="_blank" rel="noopener">到 YouTube 開這支片</a>。`;
+const scrTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const scrStrip = v => v.f.map(x => { const cap = `《${v.t}》${scrTime(x[0])}：${x[1]}（片中資料皆為虛構）`; return `<figure><img src="assets/screening-${v.k}-${String(x[0]).padStart(3, "0")}.webp" alt="${cap}" width="960" height="540" loading="lazy" decoding="async" data-scrcap2="${cap}"><figcaption><i>${scrTime(x[0])}</i>${x[1]}</figcaption></figure>`; }).join("");
+PLAY.screening = {
+  html: () => ph("兩支說明短片", "片中的信件、人名、學校都是虛構資料") +
+    `<div class="scr-list" role="group" aria-label="選一支短片">${SCR.map((v, i) => `<button type="button" class="scr-pick" data-scrf="${i}" aria-pressed="${i === 0}"><b>《${v.t}》</b><small>${v.d}・${v.u}</small></button>`).join("")}</div>
+     <div class="scr-yt" data-scryt>${scrFace(SCR[0])}</div>
+     <p class="scr-cap" data-scrcap aria-live="polite"><b>《${SCR[0].t}》</b>${SCR[0].c}</p>
+     <p class="scr-ytout" data-scrout>${scrOut(SCR[0])}</p>
+     <p class="scr-sub">片中的六格畫面</p>
+     <div class="scr-strip" data-scrstrip>${scrStrip(SCR[0])}</div>
+     <p class="note">照出現的時間排，點圖可以放大。</p>
+     <p class="scr-h">這兩支片怎麼做出來的</p>
+     <ol class="scr-flow">${SCR_FLOW.map(s => `<li><b>${s[0]}</b>${s[1]}<br><i class="is-${s[2]}">${s[3]}</i></li>`).join("")}</ol>
+     <p class="scr-h">畫面只有三種鏡頭輪流</p>
+     ${SCR_SHOTS.map(r => `<div class="scr-row"><img src="assets/screening-shot-${r.s}.webp" alt="${r.c}" width="1200" height="675" loading="lazy" decoding="async" data-scrcap2="${r.c}"><div class="scr-note"><b>${r.t}</b><p>${r.a}</p><span class="scr-hx">${r.x}</span></div></div>`).join("")}`,
+  init: root => {
+    const strip = root.querySelector("[data-scrstrip]"), cap = root.querySelector("[data-scrcap]"), yt = root.querySelector("[data-scryt]"), out = root.querySelector("[data-scrout]");
+    let cur = 0;
+    const face = () => { if (yt.querySelector("iframe")) yt.innerHTML = scrFace(SCR[cur]); };   /* 收掉播放器＝聲音停 */
+    root.addEventListener("click", e => {
+      const im = e.target.closest(".scr-row img, .scr-strip img"); if (im && root.contains(im)) { face(); openLight(im.src, im.dataset.scrcap2); return; }
+      if (e.target.closest("[data-scrplay]")) {
+        const v = SCR[cur];
+        yt.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.y}?autoplay=1&rel=0&playsinline=1" title="${esc(v.t)}（YouTube 影片）" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" tabindex="0"></iframe>`;
+        yt.querySelector("iframe").focus();
+        return;
+      }
+      const b = e.target.closest("[data-scrf]"); if (!b || !root.contains(b)) return;
+      const i = +b.dataset.scrf, v = SCR[i]; if (!v || b.getAttribute("aria-pressed") === "true") return;
+      cur = i;
+      root.querySelectorAll("[data-scrf]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      yt.innerHTML = scrFace(v);
+      out.innerHTML = scrOut(v);
+      strip.innerHTML = scrStrip(v);
+      cap.innerHTML = `<b>《${esc(v.t)}》</b>${esc(v.c)}`;
+    });
+    const stage = root.closest(".stage"), box = root.closest("dialog");   /* 換到故事分頁、關掉視窗時把播放器收掉 */
+    if (stage) new MutationObserver(() => { if (!stage.classList.contains("on")) face(); }).observe(stage, { attributes: true, attributeFilter: ["class"] });
+    if (box) box.addEventListener("close", face, { once: true });
+  }
+};
+
+/* 14 狼人殺紀錄：同一局，玩家和主持人看到的不一樣（2026-12-16 她定：強調雙視角、玩家看得到每天誰投誰、上帝能記什麼、設計小細節；同日看線上版後再定：視角是第一層、天數放進紀錄板當第二層，玩家視角不放上帝的按鈕，上帝功能改成六張看得到說明的卡。誰看得到什麼照站內說明「誰看得到什麼」「一天的順序與警徽票」；8 位都是虛構玩家。投狼率＝好人投給狼人的次數 ÷ 真的投出去的票，棄票不算） */
 const WW_SEATS = [["阿哲", "平民"], ["小魚", "預言家"], ["大頭", "狼人"], ["Momo", "獵人"], ["阿凱", "女巫"], ["芋圓", "平民"], ["Ray", "狼人"], ["小安", "平民"]];
 const WW_SHERIFF = 1;
 const WW_DAYS = [{ ballots: [{ t: 2, v: [0, 1, 3, 4] }, { t: 1, v: [2, 6, 7] }], out: 2, dead: [] },
                  { ballots: [{ t: 6, v: [0, 1, 4, 5] }, { t: 1, v: [6] }], out: 6, dead: [2, 3, 7] }];
 const WW_GOD = [
-  ["role", "入座與身分", "排座位、填每個人的身分。下一局會自動帶上一局的座位，不用重排。"],
-  ["vote", "每輪投票", "先點被投的人，再點舉手的人。票數自己加總，沒點到的就算棄票。"],
-  ["sheriff", "警長", "警長（★）的票算 1.5 票，所以 4 個人投出 4.5 票。警長把票歸給兩個人時，可以改回 1 票。"],
-  ["night", "死訊與技能", "點座位標成出局；昨天被投出局的人會自動帶到今天。獵人開槍帶走誰也記得下來，這一段只有上帝看得到。"],
-  ["end", "結果", "按好人勝或狼人勝、選 MVP，狼人可以記這局的打法和一句心得。勝負一填，身分與投狼率才對所有人公開。"],
-  ["undo", "按錯了", "按「復原」最多往回 30 步。每 10 分鐘和每次刪東西之前，還會自動留一份還原點。"]
+  ["role", "入座與身分", "排座位、填每個人的身分。下一局會自動帶上一局的座位，不用重排。", "排座位、填身分，下一局自動帶座位"],
+  ["vote", "每輪投票", "先點被投的人，再點舉手的人。票數自己加總，沒點到的就算棄票。", "點被投的和舉手的人，票數自己加"],
+  ["sheriff", "警長", "警長（★）的票算 1.5 票，所以 4 個人投出 4.5 票。警長把票歸給兩個人時，可以改回 1 票。", "★ 的票算 1.5 票"],
+  ["night", "死訊與技能", "點座位標成出局；昨天被投出局的人會自動帶到今天。獵人開槍帶走誰也記得下來，這一段只有上帝看得到。", "標出局、記誰開槍，只有上帝看得到"],
+  ["end", "結果", "按好人勝或狼人勝、選 MVP，狼人可以記這局的打法和一句心得。勝負一填，身分與投狼率才對所有人公開。", "填勝負與 MVP，填了才公開身分"],
+  ["undo", "按錯了", "按「復原」最多往回 30 步。每 10 分鐘和每次刪東西之前，還會自動留一份還原點。（這個示範沒有放復原鈕。）", "最多復原 30 步，還會自動留還原點"]
 ];
 PLAY.werewolf = {
   html: () => ph("同一局，玩家和主持人看到的不一樣", "8 位都是虛構玩家") +
-    `<div class="pbar ww-bar">
-       <span class="ww-seg" role="group" aria-label="切換視角"><button type="button" class="pb" data-wwv="p">玩家視角</button><button type="button" class="pb" data-wwv="g">上帝視角</button></span>
-       <span class="ww-seg" role="group" aria-label="切換天數"><button type="button" class="pb" data-wwd="0">第 1 天</button><button type="button" class="pb" data-wwd="1">第 2 天</button></span>
+    `<p class="ww-q">誰在看這一局？</p>
+     <div class="ww-views" role="group" aria-label="切換視角">
+       <button type="button" data-wwv="p"><b>🔒 玩家視角</b><small>一般人打開網站</small></button>
+       <button type="button" data-wwv="g"><b>🔓 上帝視角</b><small>主持人記錄用</small></button>
      </div>
      <p class="ww-mode" data-wwhint role="status"></p>
      <div class="ww-god" data-wwgod></div>
      <div class="ww-board" data-wwboard>
+       <div class="ww-days" role="group" aria-label="看第幾天"><span>看第幾天</span><button type="button" data-wwd="0">第 1 天</button><button type="button" data-wwd="1">第 2 天</button></div>
        <p class="ww-news" data-wwnews></p>
        <div class="ww-seats" data-wwseats></div>
        <div class="ww-tbl" data-wwtbl></div>
-       <div class="pbar ww-fin"><button type="button" class="pb" data-wwfin></button></div>
+       <div class="ww-fin" data-wwfinbox></div>
      </div>
      <div class="ww-panel" data-wwpanel></div>
      <p class="note">朋友原本用一張表記，票要自己數、比例要自己算。現在聚會現場用手機記，玩家隨時打開都能看，又不會提早看到身分。</p>`,
   init: root => {
     const q = s => root.querySelector(s), seats = q("[data-wwseats]"), hint = q("[data-wwhint]"), news = q("[data-wwnews]"), tbl = q("[data-wwtbl]"),
-      godBox = q("[data-wwgod]"), board = q("[data-wwboard]"), panel = q("[data-wwpanel]"), finBtn = q("[data-wwfin]");
+      godBox = q("[data-wwgod]"), board = q("[data-wwboard]"), panel = q("[data-wwpanel]"), finBox = q("[data-wwfinbox]");
     const nm = i => WW_SEATS[i][0], wolf = i => WW_SEATS[i][1] === "狼人", ids = WW_SEATS.map((s, i) => i);
     const rate = (i, last) => { let hit = 0, n = 0; WW_DAYS.slice(0, last + 1).forEach(d => d.ballots.forEach(b => { if (b.v.includes(i)) { n++; if (wolf(b.t)) hit++; } })); return [hit, n]; };
     const pct = r => `${Math.round(100 * r[0] / r[1])}%`;
-    let view = "p", day = 0, fin = false, feat = "", flip = false;
+    let view = "p", day = 0, fin = false, feat = "role", flip = false;
     const draw = () => {
       const D = WW_DAYS[day], god = view === "g", open = god || fin, last = fin ? WW_DAYS.length - 1 : day, voted = new Set();
       D.ballots.forEach(b => b.v.forEach(i => voted.add(i)));
@@ -2384,9 +2531,12 @@ PLAY.werewolf = {
       root.querySelectorAll("[data-wwd]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.wwd === day)));
       hint.className = `ww-mode ${fin ? "is-f" : god ? "is-g" : "is-p"}`;
       hint.textContent = fin ? (god ? "✓ 勝負填了。切回玩家視角，看那邊解鎖了什麼。" : "✓ 勝負填了，玩家這邊也解鎖：身分、投狼率、技能紀錄都看得到。") :
-        god ? "🔓 上帝視角（主持人）：8 個人的身分全開，也只有這裡能記錄。" : "🔒 玩家視角：這一局還在打。誰投誰、誰出局都看得到，身分鎖著。";
-      godBox.innerHTML = god ? `<b>上帝可以記的事和小細節，點一項看</b><div class="pbar">${WW_GOD.map(g => `<button type="button" class="pb" data-wwf="${g[0]}" aria-pressed="${feat === g[0]}">${g[1]}</button>`).join("")}</div><p class="ww-detail">${feat ? WW_GOD.find(g => g[0] === feat)[2] : "一局分三步記完：入座與身分、每輪投票、結果。"}</p>` : "";
-      board.className = `ww-board${god && feat ? ` hl-${feat}` : ""}`;
+        god ? "🔓 上帝視角（主持人）：8 個人的身分全開，也只有這裡能記錄。" : "🔒 玩家視角：這一局還在打。誰投誰、誰出局都看得到，身分鎖著，也不能改紀錄。";
+      const G = WW_GOD.find(g => g[0] === feat);
+      godBox.innerHTML = god ? `<b>上帝視角比玩家多 6 個功能</b><small>這些玩家看不到，也按不到。點一張看細節，下面紀錄裡對應的地方會框起來。</small>
+        <div class="ww-feats">${WW_GOD.map((g, i) => `<button type="button" class="ww-feat" data-wwf="${g[0]}" aria-pressed="${feat === g[0]}"><i>${i + 1}</i><b>${g[1]}</b><span>${g[3]}</span></button>`).join("")}</div>
+        <p class="ww-detail"><b>${G[1]}：</b>${G[2]}</p>` : "";
+      board.className = `ww-board${god ? ` is-g hl-${feat}` : ""}`;
       news.innerHTML = day === 0 ? "第 1 天：大家先選出警長小魚，再投票決定誰出局。" :
         `第 2 天死訊：Momo、小安出局。${open ? "<b>技能紀錄：Momo 發動「獵人開槍」，帶走小安。</b>" : "怎麼出局的，玩家現在看不到。"}`;
       seats.innerHTML = ids.map(i => {
@@ -2407,19 +2557,21 @@ PLAY.werewolf = {
       tbl.innerHTML = `<b>第 ${day + 1} 天誰投誰</b><ul>${D.ballots.map(b => `<li><b>${nm(b.t)}　${votes(b)} 票${b.t === D.out ? "<u>出局</u>" : ""}</b><span>← ${b.v.map(who).join("、")}</span></li>`).join("")}${abst.length ? `<li><b>棄票</b><span>${abst.map(who).join("、")}</span></li>` : ""}</ul>
         <p>★ 是警長，一票算 1.5 票。${open ? "投狼率＝好人投出去的票，有幾成投中狼人，網站自己算。" : ""}</p>
         <p class="ww-aha">${open ? (fooled ? (fw === fooled.v.length ? `身分一開，票就看得懂了：投給${nm(fooled.t)}的票全是狼人投的。` : `身分一開，票就看得懂了：投給${nm(fooled.t)}的 ${fooled.v.length} 票裡，有 ${fw} 票是狼人投的。`) : "") : "只看票，猜得出誰是狼人嗎？切到上帝視角對答案。"}</p>`;
-      finBtn.setAttribute("aria-pressed", String(fin)); finBtn.textContent = fin ? "✓ 勝負填了：好人勝（再按一次回到還在打）" : "▶ 這局打完了：上帝填勝負";
+      finBox.innerHTML = god ? `<button type="button" class="pb" data-wwfin aria-pressed="${fin}">${fin ? "✓ 勝負填了：好人勝（再按一次回到還在打）" : "▶ 這局打完了：填勝負"}</button>` :
+        `<p class="ww-wait${fin ? " is-f" : ""}">${fin ? "✓ 上帝填了勝負：好人勝。身分與投狼率公開了。" : "⏳ 這一局還在打。勝負只有上帝能填，填了之後身分才公開。"}</p>`;
       panel.innerHTML = god ? "" : `<b>玩家打開網站</b><div class="checks">${["每天誰投誰", "誰出局", "誰是警長"].map(t => `<span>✓ ${t}</span>`).join("")}${["身分", "號碼的紅綠色", "投狼率", "誰用了什麼技能"].map(t => `<span class="${fin ? "" : "ww-lock"}">${fin ? "✓" : "🔒"} ${t}</span>`).join("")}<span class="ww-lock">🔒 本名，只有上帝看得到</span></div>`;
     };
     root.addEventListener("click", e => {
       const b = e.target.closest("[data-wwv],[data-wwd],[data-wwfin],[data-wwf]"); if (!b || !root.contains(b)) return;
-      const was = view === "g" || fin, f = b.dataset.wwf;
+      const was = view === "g" || fin, f = b.dataset.wwf, isFin = b.hasAttribute("data-wwfin");
       if (b.dataset.wwv) view = b.dataset.wwv;
       else if (b.dataset.wwd) day = +b.dataset.wwd;
-      else if (f) { feat = feat === f ? "" : f; if (feat === "night") day = 1; }
+      else if (f) { feat = f; if (feat === "night") day = 1; }
       else fin = !fin;
       flip = !RM && !was && (view === "g" || fin);
       draw();
       if (f) godBox.querySelector(`[data-wwf="${f}"]`).focus();
+      else if (isFin) finBox.querySelector("[data-wwfin]").focus();
     });
     draw();
   }
@@ -2455,13 +2607,13 @@ function modalHTML(p) {
   const evidence = `${p.annotated ? `<h4>${p.annotTitle || "逐區段設計思維"}</h4>` + p.annotated.map(a => `<div class="annot"><img src="${a.s}" alt="${a.t}" loading="lazy" decoding="async" data-cap="${a.t}：${a.n.replace(/<[^>]+>/g, "")}"><div class="note"><b>${a.t}</b>${a.n}</div></div>`).join("") : ""}
     ${p.shots && p.shots.length ? `<h4>截圖（示範資料／去識別化）</h4><div class="shots">${p.shots.map(x => `<figure><img src="${x.s}" alt="${x.c}" loading="lazy" decoding="async" data-cap="${x.c}"><figcaption>${x.c}</figcaption></figure>`).join("")}</div>` : ""}`;
   const evCount = (p.annotated ? p.annotated.length : 0) + (p.shots ? p.shots.length : 0);
-  const staged = evCount >= 3 || !!p.demo;
+  const staged = evCount >= 3 || !!p.demo || !!p.staged;
   const nav = `<div class="m-next"><button type="button" class="btn btn-line" data-nav="-1">← ${prev.title}</button><button type="button" class="btn ${staged ? "btn-line" : "btn-main"}" data-nav="1">下一件：${next.title} →</button></div>`;   /* 內容長的才分段：先玩 → 故事 → 證據；短的一頁到底、互動置頂 */
   if (!staged) return head + `<p class="lede">${p.one}</p>` + linkRow(p) + (playPart ? `<h4>動手玩</h4>` + playPart : "") + story + evidence + nav;
   const hasEv = evCount > 0;
   return head + `
     <nav class="stages" role="tablist" aria-label="這件作品的三個部分">
-      <button type="button" role="tab" data-stage="1" aria-selected="true">① 動手玩</button>
+      <button type="button" role="tab" data-stage="1" aria-selected="true">① ${p.tab1 || "動手玩"}</button>
       <button type="button" role="tab" data-stage="2" aria-selected="false">② 故事</button>
       ${hasEv ? `<button type="button" role="tab" data-stage="3" aria-selected="false">③ 截圖</button>` : ""}
     </nav>
