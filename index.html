@@ -41,6 +41,7 @@ a{color:var(--blue-ink);text-decoration:none}
 :focus-visible{outline:3px solid var(--pink-deep);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .flower{color:var(--pink)}
+.ic{display:inline-block;width:16px;height:16px;flex:none;color:#826855;vertical-align:-3px}
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:50;padding:12px 16px 0;pointer-events:none}
@@ -79,6 +80,7 @@ header.shrunk .nav{height:56px;box-shadow:0 10px 28px rgba(60,50,40,.12)}
 .takeaway b{color:var(--pink-ink);margin-right:6px}
 .takeaway:hover{transform:translateY(-1px);background:#F3DEDA}
 .takeaway .tk-arr{color:var(--pink-ink);font-weight:700}
+.takeaway .tk-ico{display:inline-flex}.takeaway .tk-ico .ic{width:20px;height:20px}
 @media (max-width:640px){.proof span{padding:0 10px;font-size:12.5px}.proof span:nth-child(2){border-right:0}.takeaway{text-align:left;line-height:1.5;border-radius:18px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 28px 2px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.04em;transition:transform .15s,box-shadow .15s;cursor:pointer;border:1.5px solid transparent;font-family:inherit}
 @media (max-width:359px){.btn.mail-btn{max-width:100%;padding:0 14px 2px;font-size:13px;letter-spacing:0}}
@@ -159,11 +161,13 @@ svg:has(.house[href="#work/course"]:is(:hover,:focus-visible)) .resident[href="#
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 12px;margin-top:16px;font-size:14px}
 .legend a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink);padding:0 14px 1px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:border-color .15s,transform .15s}
 .legend a:hover{border-color:var(--head-ink);transform:translateY(-1px)}
-.sec-head p.gloss{order:4;display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
-.gloss b{font:600 11px/1.6 var(--sans);letter-spacing:.18em;color:var(--pink-ink)}
-.gloss i{font-style:normal;font-weight:700;color:var(--blue-ink);margin-right:4px}
-@media (max-width:640px){.sec-head p.gloss span{flex-basis:100%}}
-.legend i{font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.2em;color:var(--muted);margin-right:8px}
+.sec-head .gl{order:4;width:100%;margin-top:10px;font-size:13px;line-height:1.65;color:var(--muted)}
+.gl .gl-k{display:block;margin-bottom:6px;font:600 11px/1.6 var(--sans);letter-spacing:.18em;color:var(--pink-ink)}
+.gl .gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;margin:0}
+.gl .gl-list dt{font-weight:700;font-size:13.5px;color:var(--head-ink)}
+.gl .gl-list dd{margin:2px 0 0;text-wrap:pretty}
+@media (max-width:960px){.gl .gl-list{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}.gl .gl-item{display:contents}.gl .gl-list dd{margin:0}}
+.legend i{font:600 12px/1 var(--sans);font-style:normal;letter-spacing:.06em;color:var(--cocoa);margin-right:8px}
 .legend em{font-style:normal;color:var(--muted);font-size:13px;width:100%;text-align:center;margin-bottom:2px}
 
 /* ---------- sections ---------- */
@@ -188,7 +192,7 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .feat.flip .media{order:2}
 .door{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;height:22px;padding:0 9px 2px;border-radius:6px;background:rgba(255,255,255,.85);color:var(--muted);font-size:.72em;font-weight:600;letter-spacing:.14em;z-index:2;line-height:1}
 .meta-top{font:600 11.5px/1 var(--sans);letter-spacing:.24em;color:var(--muted)}
-.feat h3{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--head-ink);margin:12px 0 14px;letter-spacing:.03em;line-height:1.45}
+.feat h3{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--head-ink);margin:12px 0 14px;letter-spacing:.03em;line-height:1.45;text-wrap:pretty}
 .card-link{color:inherit}
 .card-link::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
 .kpi{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -196,7 +200,10 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .kpi span{font-size:14px;color:var(--muted)}
 .feat .txt{font-size:15px;color:var(--ink)}
 .feat .meta{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
-.pill-award{background:var(--butter);color:#6B4E1F}
+/* 得獎列：奶油牛奶糖底＋整圈細框；全名照原文，「特優」放大加粗 */
+.award-note{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:9px 14px 10px 12px;background:var(--butter);border:1px solid var(--line);border-radius:14px;color:#6B4E1F;font-size:13.5px;font-weight:600;line-height:1.55}
+.award-note .ic{width:26px;height:26px}
+.award-note b{font-family:var(--serif);font-size:18px;font-weight:600;margin-left:3px;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;height:26px;padding:0 12px 2px;background:var(--blue-50);color:var(--blue-ink);border-radius:999px;font-size:12.5px;font-weight:600}
 .open-link{display:inline-block;align-self:flex-start;margin-top:18px;color:var(--head-ink);font-weight:600;font-size:14.5px;border-bottom:1.5px solid var(--head-ink);padding-bottom:2px}
 .link-row{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:baseline}
@@ -212,26 +219,39 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .chip:hover{border-color:var(--head-ink)}
 .chip.on{background:var(--head-ink);border-color:var(--head-ink);color:#fff;font-weight:600}
 .chip.on .cnt{color:var(--butter)}
+.chip.on .ic{color:var(--butter)}
+.chip-gift:not(.on){background:var(--pink-50);border-color:#EBCDD0;color:var(--pink-ink);font-weight:600}
+.chip-gift:not(.on):hover{border-color:var(--pink-ink)}
+/* 按下「小禮物」才出現的外帶架說明（同卡片樣式，跟作品牆同寬） */
+.wk-gift{display:flex;align-items:center;gap:22px;margin:-6px 0 22px;padding:10px 22px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.wk-gift[hidden]{display:none}
+.wk-gift img{flex:none;width:220px;height:auto;border-radius:14px}
+.wk-gift b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--head-ink);line-height:1.5}
+.wk-gift p{margin:2px 0 10px;font-size:14px;color:var(--muted);line-height:1.7}
+.wk-gift .btn{min-height:40px;padding:0 20px 2px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .card .media{height:170px;background:var(--beige);overflow:hidden;position:relative}
 .card .media img{width:100%;height:100%;object-fit:cover;object-position:center}
 .card .media img.char{object-fit:contain;object-position:center;padding:16px}
-.award{position:absolute;top:12px;right:12px;width:84px;height:84px;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(80,60,40,.2))}
-.card .media img.award{top:8px;right:8px;width:56px;height:56px;object-fit:contain}
+.card .bdg{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.bdg-i{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 11px 1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 2px 6px rgba(80,60,40,.10)}
+.bdg-award{background:var(--butter);color:#6B4E1F;border:1px solid var(--line)}
+.bdg-gift{background:var(--pink-50);color:var(--pink-ink);border:1px solid #EBCDD0}
+.card .cmeta .bdg-m{display:none}
 .card .media svg{width:100%;height:100%}
+.card .media .bdg .ic{width:14px;height:14px}
 .card .media .card-slot{position:absolute;inset:10px;border-radius:12px;font-size:11px;padding:8px}
 .card .media:has(.card-slot){background:#fff}
 .card .body{padding:18px 20px 22px}
 .status{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;height:22px;border-radius:999px;padding:0 10px 2px;font-size:.74em;font-weight:600;background:rgba(246,233,230,.95);color:var(--pink-ink);z-index:2;line-height:1}
-.card h3{font-family:var(--serif);font-weight:600;font-size:18.5px;color:var(--head-ink);margin-bottom:7px;line-height:1.5}
+.card h3{font-family:var(--serif);font-weight:600;font-size:18.5px;color:var(--head-ink);margin-bottom:7px;line-height:1.5;text-wrap:pretty}
 .card .txt{font-size:14px;color:var(--muted)}
 .card .num{margin-top:10px;font-size:13px;color:var(--pink-ink);font-weight:600}
 .card .cmeta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
-.card .cmeta .get{margin-left:auto;border-radius:999px;padding:0 9px 1px;font-weight:700;white-space:nowrap}
-.card .cmeta .get-open{background:#E2EFE4;color:#2B6441}
-.card .cmeta .get-ask{background:var(--blue-50);color:var(--blue-ink)}
+.card .cmeta>span{display:inline-flex;align-items:center;gap:4px}
+.card .cmeta .ic{width:14px;height:14px}
 .reveal{opacity:0;transform:translateY(14px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
 .visited .media::after{content:"";position:absolute;right:10px;bottom:8px;width:58px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='26' fill='none' stroke='%239E5660' stroke-width='2.6'/%3E%3Ccircle cx='30' cy='30' r='21' fill='none' stroke='%239E5660' stroke-width='1.2' stroke-dasharray='2 2.4'/%3E%3Ctext x='30' y='27' text-anchor='middle' font-size='9.5' font-weight='700' fill='%239E5660' font-family='sans-serif'%3E%E5%B7%B2%E5%8F%83%E8%A7%80%3C/text%3E%3Ctext x='30' y='41' text-anchor='middle' font-size='12' fill='%23DB959C'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E") no-repeat center/contain;opacity:.85;transform:rotate(-10deg);z-index:2;pointer-events:none}
@@ -247,11 +267,14 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
   .card .door,.card .status{display:none}
   .card .body{padding:12px 14px 14px}
   .card h3{font-size:16.5px;margin-bottom:4px;line-height:1.45}
-  .card .txt,.card .cmeta span:first-child{display:none}
+  .card .txt,.card .cmeta>span:first-child{display:none}
   .card .num{margin-top:4px;font-size:12.5px;line-height:1.6}
   .card .cmeta{margin-top:6px;padding-top:0;border-top:0}
   .card.visited .media::after{width:34px;height:34px;right:3px;bottom:2px}
-  .card .media img.award{top:2px;right:2px;width:34px;height:34px}
+  .card .bdg{display:none}
+  .card .cmeta .bdg-m{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .card .cmeta .bdg-i{height:24px;font-size:12px;padding:0 9px 1px 7px;box-shadow:none}
+  .card .cmeta .bdg-i .ic{width:13px;height:13px}
   .dlg-bar{padding-left:16px}.dlg-bar .crumb-cat{display:none}
 }
 
@@ -266,21 +289,21 @@ section.wrap{padding:72px 24px 10px}   /* .wrap 的 padding 會蓋掉 section �
 .step b{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--head-ink)}
 .step p{font-size:.92em;color:var(--muted)}
 .routes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px;padding-top:22px;border-top:1px dashed var(--line)}
-.routes-k{grid-column:1/-1;margin:0;font-size:.86em;font-weight:700;color:var(--pink-ink)}
+.routes-head{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.routes-head h3{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--head-ink);line-height:1.5}
+.routes-head p{font-size:.88em;color:var(--muted)}
 .route{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:#FFFDFA;border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;transition:box-shadow .18s,transform .18s}
 .route:hover{box-shadow:0 6px 16px rgba(120,90,60,.12);transform:translateY(-2px)}
 .route img{display:block;width:100%;height:auto;aspect-ratio:1200/484;object-fit:contain;border-radius:12px}
 .route b{font-family:var(--serif);font-weight:600;font-size:15.5px;color:var(--head-ink)}
-.route span{font-size:.9em;color:var(--muted);line-height:1.7}
-.legend{display:flex;align-items:center;gap:18px;margin:0 0 18px;padding:12px 18px 12px 12px;max-width:720px;background:#FFFDFA;border:1px solid var(--line);border-radius:18px}
-.legend img{flex:none;display:block;width:240px;height:auto;border-radius:12px}
-.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.92em;color:var(--muted);line-height:1.6}
-.legend .get{display:inline-block;margin-right:8px;border-radius:999px;padding:0 9px 1px;font-size:.9em;font-weight:700;white-space:nowrap}
-.legend .get-open{background:#E2EFE4;color:#2B6441}
-.legend .get-ask{background:var(--blue-50);color:var(--blue-ink)}
+.rt-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:2px 0 0;font-size:.9em;line-height:1.7}
+.rt-dl dt{align-self:start;margin-top:2px;padding:0 9px 1px;border-radius:999px;background:var(--beige);color:var(--muted);font-size:.84em;font-weight:700;line-height:1.75;white-space:nowrap}
+.rt-dl dt.rt-new{background:var(--pink-50);color:var(--pink-ink)}
+.rt-dl dd{margin:0;color:var(--ink)}
+.rt-dl small{color:var(--muted);font-size:.9em}
 @media (max-width:1080px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){.steps{grid-template-columns:1fr}.band{padding:26px 22px}.routes{grid-template-columns:1fr}}
-@media (max-width:560px){.legend{flex-direction:column;align-items:flex-start;padding:12px}.legend img{width:100%;max-width:340px}}
+@media (max-width:640px){.wk-gift{flex-direction:column;align-items:stretch;gap:8px;padding:10px 10px 16px;margin-top:-2px}.wk-gift img{width:100%;max-width:none;aspect-ratio:2/1;object-fit:cover}.wk-gift>div{padding:0 6px}}
 .notes-head{margin:34px 0 14px}
 .notes-head h3{font-family:var(--serif);font-weight:600;font-size:1.3em;color:var(--head-ink)}
 .notes-head p{color:var(--muted);font-size:.92em;margin-top:4px}
@@ -330,6 +353,8 @@ footer .sub{color:var(--muted);font-size:.93em;margin-bottom:20px}
 footer .tagline{margin-top:22px;font-family:var(--serif);font-weight:600;color:var(--head-ink);font-size:1.02em}
 footer .sig{margin-top:6px;font-size:.85em;color:var(--muted)}
 footer .alt-mail{font-size:.9em;opacity:.8}
+.privacy .ic{margin-right:4px}
+footer .sig-mk{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-left:4px}
 
 /* ---------- 作品彈窗（原生 dialog：焦點鎖定、Esc、可分享網址 #work/xxx） ---------- */
 dialog{color:var(--ink)}
@@ -358,6 +383,35 @@ dialog{color:var(--ink)}
 .modal .learn b{color:var(--pink-ink)}
 .modal .tip b{color:var(--blue-ink)}
 .modal .learn p,.modal .tip p{margin:0}
+/* 改版心得「從第一版到現在」（v20）：時間軸用小圓點加細虛線（偽元素），不用單邊色條；顏色只用既有色票 */
+.modal .rev{margin:18px 0 14px;padding:16px 18px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:.92em;line-height:1.7}
+.modal .rev-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px}
+.modal .rev-k{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--sans);letter-spacing:.2em;color:var(--pink-ink)}
+.modal .rev-now{display:inline-flex;align-items:center;min-height:22px;padding:1px 10px;border-radius:999px;background:var(--butter);color:#6B4E1F;font-size:12px;font-weight:700;letter-spacing:.05em}
+.modal .rev-line{list-style:none;margin:0;padding:0}
+.modal .rev-item{position:relative;margin:0;padding:0 0 12px 22px;font-size:1em}
+.modal .rev-item::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:1.5px solid #826855;background:var(--card)}
+.modal .rev-item::after{content:"";position:absolute;left:4.5px;top:calc(.45em + 14px);bottom:2px;width:1px;background:repeating-linear-gradient(to bottom,var(--cocoa) 0 3px,transparent 3px 6px)}
+.modal .rev-item:last-child::after{display:none}
+.modal .rev-item.rev-cur::before{background:#826855}
+.modal .rev-d{display:block;font:600 12px/1.6 var(--sans);color:var(--muted);letter-spacing:.04em}
+.modal .rev-t{margin:0;color:var(--ink)}
+.modal .rev-w{margin:2px 0 0;color:var(--muted);font-size:.94em}
+.modal .rev:not(.rev-open) .rev-minor{display:none}
+.modal .rev-more{display:inline-flex;align-items:center;min-height:36px;margin:0 0 2px 22px;padding:0 14px 1px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:.9em;cursor:pointer;white-space:nowrap}
+.modal .rev-more:hover{border-color:var(--pink);background:var(--pink-50)}
+.modal .rev-more:focus-visible{outline:2px solid var(--pink-deep);outline-offset:2px}
+.modal .rev-sub{margin:12px 0 0}
+.modal .rev-sub>b{display:block;font:600 11.5px/1 var(--sans);letter-spacing:.2em;color:var(--pink-ink);margin-bottom:8px}
+.modal .rev-sub p{margin:0 0 4px}
+.modal .rev-pits{padding:12px 16px;background:var(--pink-50);border:1px solid #EBCDD0;border-radius:12px}
+.modal .rev-pits ul{margin:0;padding-left:1.2em}
+.modal .rev-pits li{margin:0 0 6px;font-size:1em}
+.modal .rev-pits li:last-child{margin-bottom:0}
+@media (max-width:640px){.modal .rev{padding:14px 14px 12px}.modal .rev-more{margin-left:0}.modal .rev-pits{padding:10px 12px}.modal .rev-pits ul{padding-left:1.1em}}
+/* 推測的句子：只給芷均在本機審稿用，推上公開網站前要全部確認或刪掉（check_no_guess.py 要是 0） */
+.modal .rev-guess{color:var(--blue-deep);text-decoration:underline dotted;text-underline-offset:3px}
+.modal .rev-guess small{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid var(--blue-deep);border-radius:999px;font-size:11px;line-height:1.5;text-decoration:none;vertical-align:1px}
 .modal .lede{font-size:1.02em;color:var(--head-ink);margin:4px 0 10px}
 .stages{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px;padding:4px;background:var(--beige);border-radius:999px;width:max-content;max-width:100%}
 .stages button{min-height:36px;padding:0 14px 1px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:600 .86em/1 inherit;font-family:inherit;cursor:pointer;transition:background .15s,color .15s}
@@ -366,7 +420,13 @@ dialog{color:var(--ink)}
 .stages button{white-space:nowrap}
 .play .two{align-items:start}
 .modal .links{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
-.modal .links.ask{align-items:center;gap:6px 10px;font-size:.92em;color:var(--muted)}
+.modal .award-note{margin:0 0 12px}
+.modal .m-cta{align-items:center;gap:8px 12px;padding:12px 14px 12px 16px;border-radius:16px;font-size:.94em;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.modal .m-cta>span{flex:1 1 220px;display:flex;align-items:center;gap:10px;line-height:1.6}
+.modal .m-cta .ic{width:22px;height:22px}
+.modal .m-cta .btn{min-height:42px;padding:0 22px 2px;font-size:14.5px}
+.modal .m-cta.gift{background:var(--pink-50);border-color:#EBCDD0}
+.modal .m-cta.gift b{display:block;color:var(--pink-ink);font-size:.95em}
 .modal .lineage{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:4px 0 12px;font-size:.9em;color:var(--muted);line-height:1.7}
 .modal .lineage .lg-k{font-size:.86em;font-weight:700;color:var(--pink-ink);background:#F6E9E6;border-radius:999px;padding:0 10px 1px}
 .modal .lineage a{color:var(--blue-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
@@ -1083,6 +1143,14 @@ dialog{color:var(--ink)}
     <g fill="#DB959C"><circle cx="15.5" cy="17.5" r="1.7"/><circle cx="17.4" cy="19" r="1.7"/><circle cx="16.7" cy="21.2" r="1.7"/><circle cx="14.3" cy="21.2" r="1.7"/><circle cx="13.6" cy="19" r="1.7"/></g>
     <circle cx="15.5" cy="19.4" r="1" fill="#F6E7C3"/>
   </symbol>
+  <!-- 線條小圖示（2026-12-17 取代按鈕與標籤上的 emoji）：線色由 .ic 的 color 決定，預設 #826855 -->
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4.5" rx="1.2"/><path d="M5.2 13v6.3a1.2 1.2 0 0 0 1.2 1.2h11.2a1.2 1.2 0 0 0 1.2-1.2V13M12 8.5v12M12 8.5C10.6 4.8 6.6 3.9 6.6 6.3c0 1.7 2.7 2.2 5.4 2.2zM12 8.5c1.4-3.7 5.4-4.6 5.4-2.2 0 1.7-2.7 2.2-5.4 2.2z"/></g></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.6"/><circle cx="12" cy="9" r="2.4"/><path d="M8.8 13.6 7 21l5-2.6 5 2.6-1.8-7.4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7.2 8.2 6 8.2-6"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6V12l2.9 1.9"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></g></symbol>
 </svg>
 
 <header>
@@ -1113,7 +1181,7 @@ dialog{color:var(--ink)}
     <a class="btn btn-main" href="#featured">看作品</a>
     <a class="tlink mail-btn" href="mailto:happinesswhatever1030@gmail.com" data-addr="happinesswhatever1030@gmail.com">寫信給我 →</a>
   </div>
-  <a class="takeaway" href="https://github.com/barefooty/mail-helper-starter-kit" target="_blank" rel="noopener"><span class="tk-ico" aria-hidden="true">📦</span><span><b>免費下載</b>信箱小幫手起始包：照 8 題訪談走，約 20 分鐘就能建好自己的一套</span><span class="tk-arr" aria-hidden="true">↗</span></a>
+  <a class="takeaway" href="https://github.com/barefooty/mail-helper-starter-kit" target="_blank" rel="noopener"><span class="tk-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><span><b>送你的小禮物</b>競賽特優的信箱小幫手起始包，約 20 分鐘建好自己的一套</span><span class="tk-arr" aria-hidden="true">↗</span></a>
 </section>
 <div class="cafe hero-art" role="group" aria-label="點角色看對應的作品（糰糰、粿粿、大牛、豬排）">
   <img class="cafe-bg" src="assets/cafe-bg.webp" alt="" width="1660" height="948" decoding="async" fetchpriority="high">
@@ -1122,35 +1190,36 @@ dialog{color:var(--ink)}
   <a class="res r-niubao" href="#work/nubao" aria-label="店長大牛：AI 助理牛寶系統"><img src="assets/res-niubao.webp" alt="" width="577" height="700" decoding="async"><span class="tag">大牛・AI 助理</span></a>
   <a class="res r-katsu" href="#work/course" aria-label="豬排：課程異動申請自動化"><img src="assets/res-katsu.webp" alt="" width="700" height="516" decoding="async"><span class="tag">豬排・課程異動</span></a>
 </div>
-<div class="legend"><em>點角色，直接看對應的作品</em><a href="#work/mail"><i>No.01</i>懂你工作的信箱小幫手 →</a><a href="#work/catlendar"><i>No.02</i>Catlendar →</a><a href="#work/course"><i>No.03</i>課程異動申請自動化 →</a><a href="#work/nubao"><i>No.04</i>我怎麼跟 AI 助理合作 →</a></div>
+<div class="legend"><em>點角色，直接看對應的作品</em><a href="#work/mail"><i>糰糰</i>懂你工作的信箱小幫手 →</a><a href="#work/catlendar"><i>粿粿</i>Catlendar →</a><a href="#work/nubao"><i>大牛</i>我怎麼跟 AI 助理合作 →</a><a href="#work/course"><i>豬排</i>課程異動申請自動化 →</a></div>
 </div>
 
 
 <section id="featured" class="wrap" style="padding-top:46px">
   <div class="sec-head">
     <h2>精選作品<span class="flower" aria-hidden="true">✿</span></h2><span class="kicker">FEATURED</span>
-    <p>最能代表我的四件作品：三個每天在跑的系統，加上我跟 AI 合作的方法。點卡片可以看完整說明與截圖。</p>
-    <p class="gloss"><b>名詞說明</b><span><i>SOS</i>暑期線上學院，我獨立營運的全國性大學暑期線上課程計畫</span><span><i>跨校通識</i>多所大學共享線上通識課，我負責名單、成績與各校窗口</span><span><i>ewant</i>育網，台灣的開放式線上課程平台，兩個計畫都在這上面跑</span></p>
+    <p>最能代表我的四件作品：三個正在工作上運轉的系統，加上我跟 AI 合作的方法。點卡片可以看完整說明與截圖。</p>
+    <div class="gl"><b class="gl-k">名詞說明</b><dl class="gl-list"><div class="gl-item"><dt>SOS</dt><dd>暑期線上學院，我獨立營運的全國性課程計畫</dd></div><div class="gl-item"><dt>跨校通識</dt><dd>多校共享的線上通識課，我負責名單、成績與窗口</dd></div><div class="gl-item"><dt>ewant</dt><dd>育網，台灣的開放式課程平台，兩個計畫都在上面</dd></div></dl></div>
   </div>
 
   <article class="feat reveal" data-id="mail">
-    <div class="media"><img class="cover" src="assets/cover-mail.webp" alt="信箱小幫手：糰糰與粿粿整理信件，中間放著一座小獎盃" width="1200" height="800" decoding="async"><span class="door">No.01</span><img class="award" src="assets/award-ribbon.webp" alt="國立陽明交通大學「應用 AI 提升行政效能徵件競賽」特優" width="240" height="240" decoding="async"></div>
+    <div class="media"><img class="cover" src="assets/cover-mail.webp" alt="信箱小幫手：糰糰與粿粿整理信件，中間放著一座小獎盃" width="1200" height="800" decoding="async"><span class="door">No.01</span></div>
     <div class="body">
+      <p class="award-note"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><span>國立陽明交通大學「應用 AI 提升行政效能徵件競賽」<b>特優</b></span></p>
       <div class="kpi"><b>918 封</b><span>通知信不用再一封封點開</span></div>
       <h3><a class="card-link" href="#work/mail">懂你工作的信箱小幫手</a></h3>
       <p class="txt">兩個計畫（SOS、跨校通識）的共用信箱，SOS 最忙一週有 333&nbsp;封，真正要回的信常被通知淹沒。現在每個工作日 8:00、15:00，兩個 AI 小幫手分工上場：遮遮先把個資蓋起來，信信再讀信分類，整理成一封報告寄給承辦人。我也把它做成公開起始包，作者自測約 20 分鐘就能建好一套。</p>
-      <div class="meta"><span class="pill pill-award">競賽特優</span><span class="pill">隱私先遮再讀</span><span class="pill">雲端排程</span><span class="pill">公開起始包</span></div>
+      <div class="meta"><span class="pill">隱私先遮再讀</span><span class="pill">雲端排程</span><span class="pill">公開起始包</span></div>
       <div class="link-row"><span class="open-link" aria-hidden="true">看信信怎麼工作 →</span><a class="ext-link" href="https://github.com/barefooty/mail-helper-starter-kit" target="_blank" rel="noopener">GitHub 起始包（20 分鐘自建）↗</a></div>
     </div>
   </article>
 
-  <article class="feat flip reveal" data-id="catlendar">
-    <div class="media"><img class="cover" src="assets/cover-catlendar.webp" alt="Catlendar：粿粿顧著桌曆" width="1200" height="800" loading="lazy" decoding="async"><span class="door">No.02</span></div>
+  <article class="feat flip reveal" data-id="desk">
+    <div class="media"><img class="cover" src="assets/cover-desk.webp" alt="交接工作站：豬排把文件送進工作站，粿粿拿著放大鏡檢查" width="1200" height="800" loading="lazy" decoding="async"><span class="door">No.02</span></div>
     <div class="body">
-      <div class="kpi"><b>v67</b><span>六天 27 版起家，至今仍在長大</span></div>
-      <h3><a class="card-link" href="#work/catlendar">Catlendar：可憐上班族的貓貓日曆</a></h3>
-      <p class="txt">我把任務、追案進度、月曆和記帳收進一個離線的 HTML 檔，讓每天早上打開電腦的第一眼，就知道今天輪到我做什麼、球在誰手上。它已經開源在 GitHub，還有十二隻奶油風貓狗吉祥物輪班陪上班，會跟著工作狀態換表情。</p>
-      <div class="meta"><span class="pill">個人工具</span><span class="pill">AI 結對開發</span></div>
+      <div class="kpi"><b>10 分鐘</b><span>做完原本四、五小時的工作量（我的估計）</span></div>
+      <h3><a class="card-link" href="#work/desk">交接工作站：新同事的一站式工作網站</a></h3>
+      <p class="txt">新同事接手兩個計畫，原本要在筆記、試算表和一支支巨集之間來回跳。我把這些收進同一個網站：名單照四個步驟帶著做，丟錯檔會被擋下並告訴你該拖去哪，學生個資不離開電腦。它是從 VBA 小工具箱改出來的，上線後又請三個角色挑毛病（AI 模擬），把畫面瘦到只剩要動手的東西。</p>
+      <div class="meta"><span class="pill">從 VBA 工具箱改版</span><span class="pill">49 種錯檔都擋下</span><span class="pill">個資不離開電腦</span></div>
       <span class="open-link" aria-hidden="true">看完整故事與截圖 →</span>
     </div>
   </article>
@@ -1183,16 +1252,16 @@ dialog{color:var(--ink)}
     <h2>全部作品<span class="flower" aria-hidden="true">✿</span></h2><span class="kicker">ALL WORKS</span>
     <p>每張截圖都是示範資料或去識別化版本。</p>
   </div>
-  <div class="legend"><img src="assets/get-shelf.webp" alt="左邊外帶架上放著兩個綁好緞帶的小盒子，右邊五花在櫃檯後面拿著一封信招手" width="1200" height="800" loading="lazy" decoding="async"><ul><li><span class="get get-open">可直接用</span>放在架上的，可以下載或試用</li><li><span class="get get-ask">未公開・可來信</span>收在櫃檯後的，有興趣歡迎寫信給我</li></ul></div>
   <div class="chips" id="chips" role="group" aria-label="篩選作品">
     <button class="chip on" data-f="all">全部</button>
+    <button class="chip chip-gift" data-f="open"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>小禮物</button>
     <button class="chip" data-f="flow">自動化流程</button>
     <button class="chip" data-f="web">網站</button>
     <button class="chip" data-f="doc">文件與數據</button>
     <button class="chip" data-f="tool">小工具</button>
     <button class="chip" data-f="make">內容與創作</button>
-    <button class="chip" data-f="open">可直接用</button>
   </div>
+  <div class="wk-gift" id="wkGift" hidden><img src="assets/get-shelf.webp" alt="外帶架上放著兩個綁好緞帶的小禮物盒，五花在櫃檯後面拿著一封信招手" width="1200" height="800" loading="lazy" decoding="async"><div><b>架上的小禮物，歡迎帶走</b><p>這幾件公開在網路上，點開就能下載或使用。其他作品想多了解，有興趣歡迎聯繫我！</p><a class="btn btn-line mail-btn" href="mailto:happinesswhatever1030@gmail.com?subject=%E6%83%B3%E4%BA%86%E8%A7%A3%EF%BC%9A%E4%BD%A0%E7%9A%84%E4%BD%9C%E5%93%81" data-addr="happinesswhatever1030@gmail.com">寫信給我</a></div></div>
   <p class="sr-only" id="gridStatus" role="status" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 </section>
@@ -1201,18 +1270,18 @@ dialog{color:var(--ink)}
   <div class="band">
     <div class="sec-head" style="margin-bottom:12px">
       <h2>我怎麼把工作做成系統<span class="flower" aria-hidden="true">✿</span></h2><span class="kicker">HOW I WORK</span>
-      <p>四個步驟：看見重複、和 AI 一起做、寫成手冊交出去、用了再改。每件作品的說明裡，都附上「這件事的通用做法」和「我踩過的坑」。</p>
+      <p>四個步驟：看見重複、和 AI 一起做、寫成手冊交出去、聽回饋再改一版。每件作品的說明裡，都附上「這件事的通用做法」和「我踩過的坑」。</p>
     </div>
     <div class="steps">
       <div class="step"><div class="ico"><img src="assets/ico-see.webp" alt="放大鏡檢視重複的單據" width="200" height="185" loading="lazy" decoding="async"></div><b>看見重複</b><p>每天都在做一樣的事，就不該由人來做。我會先把藏在腦中的業務規則一條一條寫清楚，這一步最花工夫，也最關鍵。</p></div>
       <div class="step"><div class="ico"><img src="assets/ico-brew.webp" alt="手沖咖啡" width="200" height="185" loading="lazy" decoding="async"></div><b>和 AI 一起做</b><p>我把需求拆解到 AI 做得出來、我驗收得了的程度。寄出鍵永遠在人手上：AI 負責整理與建議，人負責決策與把關。</p></div>
       <div class="step"><div class="ico"><img src="assets/ico-handover.webp" alt="打開的配方本與交接箭頭" width="200" height="185" loading="lazy" decoding="async"></div><b>寫成手冊交出去</b><p>每個系統都附操作手冊與 SOP，驗收標準是「新人照著做就能獨立運轉」。做完能交接，才算真的做完。</p></div>
-      <div class="step"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#826855" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="繞回來的箭頭"><polyline points="21 4.5 21 10 15.5 10"/><path d="M19 15a7.6 7.6 0 1 1-1.8-7.9L21 10"/></svg></div><b>用了再改</b><p>上線以後我自己天天用，哪裡卡就回頭改。功能太多反而少打開，就拆出只做一件事的；要會 Excel 才用得動，就搬上網站。</p></div>
+      <div class="step"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#826855" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="繞回來的箭頭"><polyline points="21 4.5 21 10 15.5 10"/><path d="M19 15a7.6 7.6 0 1 1-1.8-7.9L21 10"/></svg></div><b>聽回饋，再改一版</b><p>上線後我會看大家實際怎麼用、在哪裡卡住，聽完回饋就回頭改一版，讓它越用越順手。</p></div>
     </div>
     <div class="routes">
-      <p class="routes-k">用了再改的兩個例子</p>
-      <a class="route" href="#work/tracker"><img src="assets/line-catlendar-tracker.webp" alt="粿粿從堆滿便利貼、番茄鐘和小豬撲滿的桌曆裡抽出一張進度卡，走向一塊只有四個勾選格的小看板" width="1200" height="484" loading="lazy" decoding="async"><b>Catlendar → 專案追蹤</b><span>Catlendar 什麼都想做，自己反而少打開。把「追進度」單獨拿出來，做成只有一件事的小工具。</span></a>
-      <a class="route" href="#work/desk"><img src="assets/line-vba-desk.webp" alt="豬排從工具箱拿出一塊表格工具牌，跑向粿粿守著的桌上型工作站" width="1200" height="453" loading="lazy" decoding="async"><b>VBA 小工具箱 → 交接工作站</b><span>巨集要會 Excel 才用得動。把同一批工作搬上網站，新同事拖檔就能做。</span></a>
+      <div class="routes-head"><h3>聽了回饋，改出更好用的下一版</h3><p>點卡片看改版後的作品</p></div>
+      <a class="route" href="#work/tracker"><img src="assets/line-catlendar-tracker.webp" alt="粿粿從堆滿便利貼、番茄鐘和小豬撲滿的桌曆裡抽出一張進度卡，走向一塊只有四個勾選格的小看板" width="1200" height="484" loading="lazy" decoding="async"><b>Catlendar → 專案追蹤</b><dl class="rt-dl"><dt>卡在哪</dt><dd>功能越加越多，我自己反而少打開。</dd><dt class="rt-new">改成</dt><dd>把最常用的「追進度」拿出來，做成只做一件事的小工具。</dd></dl></a>
+      <a class="route" href="#work/desk"><img src="assets/line-vba-desk.webp" alt="豬排從工具箱拿出一塊表格工具牌，跑向粿粿守著的桌上型工作站" width="1200" height="453" loading="lazy" decoding="async"><b>VBA 小工具箱 → 交接工作站</b><dl class="rt-dl"><dt>卡在哪</dt><dd>巨集要會 Excel 才用得動。</dd><dt class="rt-new">改成</dt><dd>搬上網站，新同事拖檔就能做。</dd><dt class="rt-new">再改</dt><dd>請三個角色挑毛病後瘦身：標籤 132 個減到 6 個，一頁的按鈕從 214 顆減到 2 顆。<small>（AI 模擬，不是真人施測）</small></dd></dl></a>
     </div>
   </div>
   <div class="notes-head"><h3>可以帶走的方法筆記<span class="flower" aria-hidden="true">✿</span></h3><p>從每件作品整理出來的通用做法，換個單位、換個業務也適用。點「來自」可以看它在實際工作裡是怎麼來的。</p></div>
@@ -1269,9 +1338,9 @@ dialog{color:var(--ink)}
     <a class="btn btn-line" href="https://linkedin.com/in/chrissy-liu-nycu" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn btn-line" href="https://github.com/barefooty" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <div class="privacy">🔒 本站截圖皆為示範資料或去識別化版本，不含任何真實個資。</div>
+  <div class="privacy"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>本站截圖皆為示範資料或去識別化版本，不含任何真實個資。</div>
   <p class="tagline">重複的工作，做成會自己跑的系統 <span class="flower" aria-hidden="true">✿</span></p>
-  <div class="sig">© 2026 Chrissy Liu，和 AI 助理大牛一起做的 🐮<br><span class="alt-mail">主信箱收不到時，備援：chrissy.liu.ux@gmail.com</span></div>
+  <div class="sig">© 2026 Chrissy Liu，和 AI 助理大牛一起做的<img class="sig-mk" src="assets/logo-niubao.webp?v=2" alt="" width="256" height="256" loading="lazy"><br><span class="alt-mail">主信箱收不到時，備援：chrissy.liu.ux@gmail.com</span></div>
 </footer>
 
 <button class="to-top" id="toTop" aria-label="回到頂端"><img src="assets/logo-niubao.webp?v=2" alt="" width="256" height="256" loading="lazy"></button>
@@ -1309,12 +1378,23 @@ yahooux:`<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"><rect wid
 /* ---------- 作品資料 ---------- */
 const PROJECTS = [
  {id:"mail", cat:["flow"], get:"open", award:"國立陽明交通大學「應用 AI 提升行政效能徵件競賽」特優",
-  title:"懂你工作的信箱小幫手", status:"live", statusTxt:"✅ 營運中・兩個計畫信箱・每個工作日兩場・起始包已公開",
+  title:"懂你工作的信箱小幫手", status:"live", statusTxt:"營運中・兩個計畫信箱・每個工作日兩場・起始包已公開",
   one:"先遮個資再讀信，每天寄兩封摘要：要回的信排最前面，通知只留一句。",
   num:"653 封摘要報告・918 封通知免點開・排程寄出 96%",
   stats:[{n:"918",u:"封",t:"討論區通知不用點開"},{n:"653",u:"封",t:"摘要報告寄出"},{n:"96",u:"%",t:"排程寄出（318／332 場）"}],
   statsNote:"統計至 2026-11-26，兩個計畫信箱合計（SOS 7/4 起、跨校通識 9/2 起）。",
   role:"我的角色：從問題定義、分類規則、隱私設計到實作（和 AI 結對開發）都由我負責；一位同事一起發想，並負責兩輪使用者測試與回饋整理。",
+  rev:{nodes:[
+    {d:"7 月", key:1, t:"先在 SOS 信箱上線，每個工作日自動寄摘要報告", w:"要回的學生信夾在一大堆通知中間"},
+    {d:"9/2", t:"搬到跨校通識信箱，同一套程式只換設定檔", w:"程式是現成的，難的是把「這種信歸誰」寫清楚"},
+    {d:"9/29", key:1, t:"改成每個人用自己的信箱，再加上訪談式的起始包", w:"要通用的是建置流程和工作脈絡的訪談"},
+    {d:"10/20", key:1, t:"我們收到的報告上姓名還沒遮，補上寄出前再打碼一次；遮法定成「王O明」、號碼留頭尾", w:"全部碼掉，就看不出是誰的信了"},
+    {d:"12/02", t:"換成 Gemini 跑一次我自己的信箱：AI 只填內容，版面和數字交給程式", w:"想知道換一套工具，能不能一樣把信箱整理好"}
+  ],
+   saw:["要分享給別人的，不是我這一套程式，是「照自己的工作把它建起來」的流程。",
+        "第一次在另一套工具上跑成功的時候，我真的很感動。"],
+   pits:["以為遮好了，其實只遮了摘要，報告上的姓名和主旨還是原樣。驗收時只掃了號碼，沒把姓名算進去，是我們自己收到報告才發現。",
+         "兩個信箱的 Gmail 授權同時過期，有兩天沒寄報告。授權只能本人重新登入，所以報告沒來，先查授權。"]},
   learn:"第一版把「不要抄個資」寫成給 AI 的叮嚀，測試時就發現它只能靠自律。後來改成程式讀信當下先遮，AI 從頭到尾只看得到遮過的版本。學到：安全要寫進流程，不能寫在叮嚀裡。",
   tip:"要讓 AI 讀真實資料的自動化，先回答三個問題：它看得到什麼、它能做什麼、出錯誰收拾。答案是「遮過的」「只讀只報告」「人」，才可以上線。",
   desc:"<b>一句話結論｜每天兩封報告：該回的排最前，通知一句帶過，個資只寫類型。</b><br>兩個磨課師計畫各有一個多人共用的信箱。SOS 最忙的一週有 333&nbsp;封、最多一天 114&nbsp;封；跨校通識的來信有 66% 是長得都一樣的討論區通知，真正要回的學生信就夾在中間。我把困擾整理成四件事——信太多、分不清、追不到、怕個資外流——再做了一個每個工作日 8:00、15:00 自動跑的小幫手，由兩個 AI 角色分工：遮遮先把個資蓋起來，信信再讀信、照分工分類、每封寫一句摘要和建議，最後整理成一封報告寄給承辦人。它只讀、只報告：不回信、不刪信；已讀狀態也不動，只有公告信貼上標籤時會順手標成已讀。",
@@ -1334,7 +1414,7 @@ const PROJECTS = [
       "穩定運轉將近五個月：653 封摘要報告，排程寄出 96%（318／332 場）；垃圾信匣也一起掃，上線初期就撈回 2 封差點漏接的學生求助信",
       "決賽簡報用了兩支說明短片，影片和做法放在<a href=\"#work/screening\">米花放映室</a>：一封信怎麼被處理、別人怎麼開始安裝，各一支"],
   tech:["Python","Gmail API（唯讀＋貼標籤）","Claude 雲端排程","隱私遮罩＋41 項自動檢查","訪談式建置（8 題）"],
-  link:"https://github.com/barefooty/mail-helper-starter-kit", linkTxt:"看公開起始包（GitHub）",
+  link:"https://github.com/barefooty/mail-helper-starter-kit", linkTxt:"到 GitHub 下載起始包", gift:"免費下載，照 8 題訪談走，約 20 分鐘就能建好自己的一套。",
   annotTitle:"從一封信到一份報告・三張圖看懂",
   annotated:[
    {s:"assets/mail-privacy-flow.webp",t:"先遮再讀，個資在第一步就離開",n:"原本是讓 AI 讀完整原信，再叮嚀它不要抄個資，只能靠它自律、不保證。現在程式讀信當下就先遮，AI 只看得到遮好的版本，寄出前再打碼一次。<span class='hx'>隱私預設保護</span>"},
@@ -1352,176 +1432,26 @@ const PROJECTS = [
          {s:"assets/mail-story-p7.webp",t:"assets/mail-story-p7-s.webp",c:"第 7 頁：開始之前，先裝好瀏覽器擴充功能"},
          {s:"assets/mail-story-p8.webp",t:"assets/mail-story-p8-s.webp",c:"第 8 頁：常被問的四個問題"}]},
 
- {id:"catlendar", cat:["tool"], get:"open", line:{to:"tracker", note:"後來把「追進度」單獨拿出來，做成更精簡的專案追蹤。"}, svg:"catlendar",
-  title:"🐱 Catlendar 可憐上班族的貓貓日曆", status:"live", statusTxt:"✅ 營運中・v67・GitHub 開源",
-  one:"把任務、追案進度、月曆和記帳放進同一個離線網頁，每天早上一眼就知道今天該做什麼。",
-  num:"六天做了 27 版，現在到 v67",
-  role:"我的角色：唯一使用者兼產品經理。從需求、驗收到改版節奏全程主導，和 AI 結對開發。",
-  learn:"做到 v53 時體檢才發現：功能越加越多，自己反而越來越少打開。問題不是輸入麻煩，是它想做所有事。後來重新定位成「早上第一眼的駕駛艙」，其他功能退到第二層。學到：工具的敵人不是難用，是沒有非打開不可的理由。",
-  tip:"自己當唯一使用者的工具，用「一次只改一件事、每版真檔實測」的節奏迭代，比一次規劃完整需求快得多，也不會做出沒人用的功能。",
-  desc:"起點只是不想再用便條紙記待辦。我用「一次只加一個小改動、每版真檔實測」的節奏，六天內迭代 27 版、第一週長成 11 個模組的完整系統，至今演進到 v67。一個 HTML 檔、雙擊即開、完全離線，資料只存在自己電腦，還有十二隻奶油風手繪貓狗吉祥物輪班陪工作，會跟著待辦狀態換表情。",
-  hi:["追案看板「球在誰手上」一眼看完，21 所學校的交辦進度都在上面；v66 起分兩層：總覽表一列一案、一欄一條線，點進去才是那一案的細節","v65 奶油風改版：請美編與 UI 設計視角會診，把 1,258 個 emoji 換成線條圖示、按鈕層級收斂、色票提亮，再由模擬使用者跑 heuristic 複檢","v66 之後：十二位夥伴換成細線版頭像、各有六種表情，頁尾加上作者署名與聯絡名片","經歷資料清空事故後，把備份匯出與自動快照升級為一級功能","可以交接：改版歷程、維運手冊、連「給下一個 AI 的說明書」都寫好了"],
-  tech:["HTML/CSS/JS 單檔","localStorage","GAS 雲端同步","AI 結對開發"],
-  link:"https://barefooty.github.io/catlendar-app/", linkTxt:"🐱 立即試用 Catlendar",
-  shots:[{s:"assets/catlendar-home.png?v=67.2",c:"首頁儀表板（v67.2）：奶白卡片、截止／輪到我／等別人分區與局部日期色；內容為虛構示範資料"},{s:"assets/catlendar-board.png?v=67.2",c:"追案看板（v67.2）：一列一案、一欄一條線，綠色已完成、霧藍目前步驟；合作案皆為虛構示範"},{s:"assets/catlendar-theme.png?v=67.2",c:"設定頁（v67.2）：十二位奶油風夥伴、只有頭／全身、三種點綴色；少框線與展開跨欄"},{s:"assets/catlendar-mobile.png?v=67.2",c:"手機版（v67.2）：底部導覽，任務名稱與分類／日期分行；虛構示範資料"}]},
-
- {id:"course", cat:["flow"], get:"talk", svg:"course",
-  title:"📋 課程異動申請自動化", status:"live", statusTxt:"✅ 營運中・2026 暑期自動產出 37 份收執聯（統計到 7/31）",
-  one:"把紙本申請改成線上表單：送出就入庫，審核通過就自動出件，每件處理時間少了八成。",
-  num:"20 分鐘 → 3–5 分鐘，轉錄錯誤歸零",
-  role:"我的角色：流程再造的設計者。畫出 Before/After 整條流水線、定義驗證規則與隱私邊界，再指揮 AI 實作。",
-  learn:"最花時間的不是寫程式，是把「什麼情況能退費、什麼情況只能停修」這些原本在承辦人腦中的規則一條一條寫出來。規則寫清楚之後，實作反而是最快的一段。學到：自動化八成的工程是在整理規則。",
-  tip:"紙本流程要自動化，先把每一個「人工轉錄」圈出來。每個轉錄點都是錯誤的來源，也都是可以被表單驗證與自動同步取代的地方。",
-  desc:"學生的換課、停修、退費申請，過去是 Word 下載、Email 回傳、人工逐筆轉錄、手工排版收執聯，每一步都在複製貼上，每一步都可能出錯。重建後：表單條件分流加上帳號格式驗證，把錯誤擋在送出之前；送出瞬間四路同步（確認信、承辦通知、試算表、Notion 看板）；審核狀態改一格，官方收執聯自動生成、自動歸檔。",
-  hi:["格式錯誤 100% 攔截於送出前，補件往返大幅減少","隱私設計：身分證與銀行帳號刻意不同步到協作看板","年末一鍵封存加三道防呆，接手的人完全不用碰程式碼","出錯看得見：同步到協作看板失敗會跳提示並留下紀錄，選單裡有「診斷連線」和「補送」可以自己救"],
-  tech:["Google Apps Script","Notion API","表單驗證設計","事件驅動架構"],
-  shots:[{s:"assets/course-beforeafter.png",c:"Before／After 流程對比：紙本七步驟人工轉錄 vs 填表即入庫、審核即出件"},{s:"assets/course-validation.png",c:"把錯誤擋在源頭：銀行帳號碼數不對就送不出去，補件往返大減"},{s:"assets/course-kanban.png",c:"Notion 協作看板：tech／chrissy 分視圖，各角色只看自己的工作區（測試資料）"},{s:"assets/course-receipt.png",c:"審核狀態改一格，官方版型收執聯自動生成歸檔（測試資料）"},{s:"assets/grades-flow.png",c:"同一條學生異動自動化線的延伸：提前交成績案件的現行自動化流程"}]},
-
- {id:"nubao", cat:["flow"], get:"ask", svg:"nubao",
-  title:"🐮 AI 助理「牛寶」：把 AI 養成懂我工作的夥伴", status:"live", statusTxt:"✅ 每天在用・持續進化中（這個網站也是牛寶蓋的）",
-  one:"我給 AI 40 多本工作手冊、長期記憶、自動排程，還有白紙黑字的權限邊界，任何新的 AI 會話都能立刻接手我的工作。",
-  num:"40 多本工作手冊、長期記憶、雲端排程",
-  role:"我的角色：帶 AI 的人。寫它的工作手冊、定它的權限邊界、驗收它的每一次產出——哪些事永遠要回到人身上，由我決定。",
-  learn:"曾經讓 AI 自動貼信箱標籤，它會誤判；解法不是要求它更準，而是收回那個權限改成人工。學到：把 AI 養成夥伴，最重要的不是教它做更多，而是寫清楚哪些事永遠要回到人身上。",
-  tip:"把 AI 當團隊成員：給它工作手冊（規則與口吻）、讓它有記憶（踩過的坑）、定它的權限（只建議、只讀）。三件事做到，換模型、換電腦都能接手。",
-  desc:"我最大的差異化不是會用 AI 聊天，而是把「怎麼把 AI 用好」做成一套會自己長大的系統。40 多本技能手冊涵蓋三條業務線的規則、對學生／窗口／內部同事三種擬信口吻、我的視覺風格品味、檔案歸檔規範，甚至「交付前要用哪些專家視角自我檢查」；跨對話記憶讓每一次踩雷都變成防呆紀錄；雲端排程讓例行工作在我睡覺時也照跑。",
-  hi:["實際扛起來的工作：兩套信箱分流（SOS＋跨校通識）每日自動運轉、提前交成績主控台、報名分析報告、履歷雙視角總體檢、這個作品集網站——全部在手冊規範下產出，而不是每次重新教",
-   "權限治理白紙黑字：AI 只建議不代行、對外信件只建草稿、自動化只「讀＋報告」不寫入我手動管理的空間；發現自動貼標籤會誤判時，解法是收回權限改人工，而不是要求 AI 更準",
-   "踩雷必留紀錄：每次出錯寫成「症狀→原因→解法」存進手冊，新的 AI 會話不再重犯同一個坑",
-   "規則會自己長大：同一個錯犯兩次就升級成鐵則，現在有 8 條安全紅線；每週復盤一次，盤點重複犯的錯和該留下來的流程",
-   "外來的手冊先隔離檢查：網路上下載的技能包先放檢疫夾、跑掃描、人工讀過，我點頭才裝",
-   "交付品質制度化：完成前須自行生成該領域專家（主管、HR、美編、UX……）檢閱修正，我看到的第一版就是檢查過的版本",
-   "可攜性：手冊＋記憶一鍵打包成交接包，換電腦、換 AI 模型都能無痛搬家；Notion 上另有六庫鏡像給人看"],
-  tech:["Claude Code","Skill / Memory 架構","雲端排程","AI 治理"],
-  shots:[{s:"assets/handover-skills.png",c:"牛寶的「工作手冊書櫃」：40+ 本 skill 的 Notion 目錄鏡像（示意版）——業務規則、信件口吻、視覺品味、檔案規範全部成冊，這就是任何新 AI 會話能立刻接手的原因"}]},
-
- {id:"grades", cat:["flow"], get:"talk", svg:"grades",
-  title:"⏰ 提前交成績案件主控台", status:"live", statusTxt:"✅ 營運中・上線首日接管 15 件真實案件",
-  one:"每件案子牽涉 5 個角色、12 個步驟，期限各不相同。現在期限自動計算、交棒自動通知、要寄的信自動變成草稿。",
-  num:"期限全部由系統追蹤，不再有人工記期限",
-  role:"我的角色：把「全計畫最怕出錯的流程」翻譯成系統規格。案件模型、期限規則、人機分界都是我定義的。",
-  learn:"上線第一週就依實戰回饋改了 13 次：期限反推要跳過週末與暑休、一位學生修兩門課要拆成兩條案件線，這些都是真案件進來才看到的。學到：流程類系統要用真案子驗收，測試資料永遠太乾淨。",
-  tip:"多角色、多死線的流程，先畫狀態機：每個狀態誰負責、改到下一個狀態會自動發生什麼。狀態定清楚，通知與文件生成就只是接線。",
-  desc:"學生為了畢業、升學、入伍申請提前取得成績，過去靠一張手工表格加記憶力管理。改造後：申請進來自動建檔（一位學生修兩門課就自動拆成兩條案件線），期限引擎從「學生需要成績的日期」反推教師結算死線，自動跳過週末與全校暑休；我改一格狀態，同事就收到帶齊資料的交棒信，連詢問老師的信都已經寫好放在裡面。",
-  hi:["學生回信確認的瞬間：核章文件自動生成、檢送信草稿自動備好","對外信件一律只生成草稿，寄出鍵永遠在人手上","上線一週內依實戰回饋迭代 13 個修補，全程零停機"],
-  tech:["Google Apps Script","工作日演算法","狀態機設計","範本引擎"],
-  shots:[{s:"assets/grades-flow.png",c:"現行自動化流程：申請自動建檔 → 期限反推（跳週末與暑休）→ 狀態驅動交棒 → 核章文件自動生成"},{s:"assets/grades-guide.png",c:"給學校窗口的公版說明圖：無內部分工版本，來信直接套用"}]},
-
- {id:"vba", cat:["tool"], get:"talk", line:{to:"desk", note:"後來把這批巨集做的事搬上網站，變成交接工作站。"}, svg:"vba",
-  title:"🧰 VBA 小工具箱（62 支）", status:"live", statusTxt:"✅ 交接完成・單檔離線",
-  one:"原本散在 51 個筆記頁面、一半已經跑不動的巨集，重建成一個檔案裡的 62 支工具，照作業流程一步步帶著做。",
-  num:"51 頁散落的巨集整合成 1 個檔案，順手修掉 11 個會毀資料的問題",
-  role:"我的角色：先把每支巨集「在業務上是做什麼的」弄清楚，再和 AI 一支一支重建成瀏覽器工具，每一支都跟舊巨集的結果逐格對過才算完成。",
-  learn:"重建時找出 11 個會毀資料的地雷：永久刪檔、整欄爆填、同課重複匯入。它們之前沒出事，只是因為用的人都知道要避開。學到：接手老工具，先讀它會「做壞什麼」，再談它會做什麼。",
-  tip:"老巨集別直接修。先用白話寫下每一支在業務上是做什麼的，再決定重建、合併或淘汰；新工具的結果要跟舊巨集的結果逐格對過，才算驗收。",
-  desc:"接手業務時最可怕的資產：50 幾頁散落在筆記軟體裡的 Excel 巨集，沒人敢碰。我把繁瑣的行政流程重新整理，封裝成單檔 HTML 工具箱：免安裝、免帳號、完全離線，個資從頭到尾不離開電腦。工具不是按功能羅列，而是照作業流程編排，選一項業務就一步一步帶著做。",
-  hi:["重建過程修掉 11 個會毀資料的地雷：永久刪檔、整欄爆填、同課重複匯入……","上傳、處理、下載三步驟，永不修改原始檔案","交接手冊由流程定義檔自動生成，工具更新、文件自動跟上"],
-  tech:["HTML/JavaScript","SheetJS/ExcelJS","Python 建置管線","docs-as-code"],
-  shots:[{s:"assets/vba-home.jpg",c:"工具箱首頁：左側照「作業流程」導引，三步驟使用方式開門見山（空資料態實拍）"},{s:"assets/vba-tools.jpg",c:"62 支工具總覽：依功能屬性分組、卡片附白話說明與「原 VBA 已修正」標記"}]},
-
- {id:"deid", cat:["tool"], get:"ask",
-  title:"個資去識別化工具", status:"live", statusTxt:"✅ 完成・離線單機・已包成同事免安裝版",
-  one:"把 Word、PPT、Excel 裡的姓名、學號、電話、信箱、身分證字號遮掉，另存一份副本。不連網，檔案不離開電腦。",
-  num:"5 類個資一次遮；成績表編碼再回填，26,292 格與原檔 0 差異",
-  role:"我的角色：要遮哪些、怎麼遮、畫面怎麼排都是我定的，程式和 AI 一起寫。每加一條規則，先把「不該被遮的例子」寫進測試再改。",
-  learn:"Excel 的公式格會把上次算好的結果存在檔案裡，只改來源那一格，舊結果裡還留著原本的名字。後來副本一律清掉公式的舊結果，打開時重算。另一個坑是放寬一條規則就多一批誤判，所以改規則前先問：有哪些不該遮的字，也會被這條規則抓到。",
-  tip:"資料要交給別人或 AI 之前，先在自己電腦上遮好再傳。遮完產出的是副本，原檔不動；抓到的每一筆列成清單讓人勾，要不要遮由人決定。",
-  desc:"對外分享檔案，或把資料交給 AI 整理之前，我都先過這個工具。它掃過整份檔案，把抓到的姓名、學號、電話、信箱、身分證字號列成清單，逐筆可以勾選，確認後另存副本，原檔不動。全程在自己電腦上跑，不連網、不串任何服務。後來加了進階模式：把成績表裡每個學生換成一個代碼再交給 AI，對照表留在電腦，AI 做完再把真實資料填回去。",
-  hi:["遮完還看得出是哪一類資料：王小明變王O明、0912-345-678 變 0912-***-678，學號與身分證字號留頭尾",
-      "Word、PPT、Excel 都能遮，檔案屬性裡的作者、上次修改者、註解作者一併清掉",
-      "一次處理好幾個檔，副本集中放進新資料夾，原檔不動",
-      "「要遮哪些」可以整類開關，例如這次不遮姓名，產出按鈕旁會有一行字提醒",
-      "編碼給 AI 再回填：三個檔 14 張表、1,194 人實測，26,292 格填回後與原檔 0 差異",
-      "舊格式的 .xls 報表也能編碼；回填可以一次選好幾個檔，逐檔列出結果",
-      "包成免安裝版，同事解壓縮後點兩下就能用"],
-  tech:["Python","桌面視窗程式（Tk）","PyInstaller 免安裝包","Excel／Word／PPT 檔案處理","自動測試"],
-  tab1:"看動畫",
-  shots:[{s:"assets/deid-scan.webp",c:"掃好了：抓到的每一筆列成清單，寫出遮成什麼、出現在哪裡；點一列，下面顯示它在原文的前後文（測試用的假資料）"},
-         {s:"assets/deid-toggle.webp",c:"這次不遮姓名：整類關掉後清單還在，只是預設不勾，右下角產出按鈕旁有一行提醒（測試用的假資料）"},
-         {s:"assets/deid-done.webp",c:"產出完：副本集中放進原檔旁邊的新資料夾，原檔沒動；圖片裡的個資，工具遮不到，會提醒要自己處理（測試用的假資料）"},
-         {s:"assets/deid-refill.webp",c:"回填：AI 做完的檔加上留在電腦裡的對照表，把代碼換回真實資料，另存一份（測試用的假資料）"}]},
- {id:"tracker", cat:["tool"], get:"ask", line:{from:"catlendar", note:"Catlendar 什麼都想做，自己反而少打開。這一個只留「追專案進度」一件事。"},
-  title:"專案追蹤：只填任務，其他它自己算", status:"live", statusTxt:"✅ 個人版 v0.4 可以用・單一網頁檔・還沒對外發布",
-  one:"任務以前散在各處，誰負責、什麼時候到期都不清楚。現在收進一個點兩下就能用的網頁小工具：只填任務和日期，逾期幾天、階段完成數、專案進度都是算出來的，重複的工作複製一份就能再用。",
-  num:"自動點按測試 193 項，三種螢幕寬度都過",
-  role:"我的角色：要做成什麼樣、哪些先不做由我決定，程式和 AI 一起寫。每一版照同一套流程檢查：先用可用性原則逐條看，再請 AI 扮演專門搗蛋的人亂按一輪，修完回頭再戳一次（AI 模擬，不是真人施測）。",
-  learn:"舊版和新版共用同一份瀏覽器儲存區。拿舊檔去開新資料，一存檔就把新版才有的「封存」洗掉，救不回來。後來替資料加上版本號，舊檔讀到新資料會停在救援畫面、不存檔。另一個坑是打日期：每湊成一個合法日期就存一次，想打 12/15 會先被存成 12/01，後來改成離開欄位或按 Enter 才存。",
-  tip:"把試算表改成工具時，先分清楚哪些是人要填的、哪些是算出來的。算出來的，不要讓人改得到。",
-  desc:"原本的追蹤表是專案、階段、任務三層，完成數與狀態靠公式一層層彙總，要懂公式才不會弄壞，而很多人對 Excel 不熟。我把它改成單一個網頁檔：任務打勾就是完成，過了到期日自動變成逾期幾天，人只需要手動標「有風險」和「這項不做了」。打開先看到三個提醒數字（逾期、本週到期、有風險），再看每個專案做到幾成。資料存在使用者自己的瀏覽器裡，可以匯出備份。",
-  hi:["狀態不用人選：打勾是完成，過了到期日是逾期幾天，還沒到期顯示剩幾天，還沒開始就是未開始",
-      "總覽之外有五種清單：我的任務、本週到期、逾期、有風險、還沒排日期",
-      "複製專案或階段時，任務名稱與負責人照搬，日期、打勾和標記清空，可以拿來當範本",
-      "用 Excel 批量新增：下載範例檔、填好、選檔，先看預覽，確定才加入，一次最多 500 筆",
-      "按錯救得回來：可以復原好幾步；資料檔壞掉會停在救援畫面，不會默默蓋掉原本的內容",
-      "請 AI 扮演搗蛋的人戳了三輪：第一輪 11 個洞都補上，第二輪找到 5 個因為補洞才冒出來的新洞，第三輪沒有新洞"],
-  tech:["單檔 HTML／JavaScript","瀏覽器本機儲存","Excel 檔在瀏覽器裡讀","自動測試","可用性評估"],
-  staged:true, tab1:"前後對照", shots:[]},
-
- {id:"sos-site", cat:["web"], svg:"sossite",
-  title:"🌐 SOS 學生指南一站式網站", status:"live", statusTxt:"✅ 公開上線中",
-  one:"原本的 Notion 長頁寫了學生還是來信問，重做成手機優先、能幫學生判斷該怎麼做的網站。",
-  num:"7 個主頁、30 題常見問答，上線前 14 條待確認事項全部核清",
-  role:"我的角色：資訊架構與內容全由我規劃，AI 代理負責瀏覽器自動化施工；我把過程沉澱成明年可複用的維運手冊。",
-  learn:"上線前列了 14 條待確認紅字，每一條都是「規則我以為我懂，寫出來才發現有例外」。學到：對外說明寫不出來的地方，通常就是流程本身還沒定清楚的地方。",
-  tip:"學生指南的核心不是把規則列完整，而是幫學生做判斷：先問「你的情況是哪一種」，再給答案。一張決策圖勝過三頁說明。",
-  desc:"學生不是不看指南，是資訊埋在層層折疊的長頁面裡、手機上讀不下去。我重新設計「學生怎麼找到答案」：首頁六張導覽卡一眼分流、自製課程異動決策圖讓學生回答兩個問題就知道能退選還是停修、每一頁的結尾都找得到人。網站和申請自動化系統無縫銜接，端到端零紙本。",
-  hi:["Notion 直接當網頁的四個問題：沒有側欄與上方分類、摺疊小三角太小看不出能展開、可點的連結變淺色反而最不明顯、資訊散在各段；改版後上方先分類，每一項裡都有 FAQ，同學先看問題再看答案","四張自製 HTML 互動決策流程圖，規則不用讀、用「判斷」的","刻意選 Google Sites：零費用、團隊任何人都能維護，不留技術債","「繳費後 1 到 2 天會出現在我的課程」：明確的時間預期，就少一封焦慮的信"],
-  tech:["Google Sites","HTML/CSS 流程圖","資訊架構","AI 瀏覽器自動化"],
-  shots:[{s:"assets/site-before-notion.jpg",c:"Before：原 Notion 指南的手機畫面——深色長頁＋層層折疊，學生讀不下去"},{s:"assets/site-sos-mobile.jpg",c:"After：新網站手機版首頁——公告置頂＋柯基主題導覽卡，響應式直排"},{s:"assets/site-sos-nav.jpg",c:"手機導覽選單：7 頁架構一目了然，依學生旅程排序"}],
-  link:"https://sites.google.com/ewant.org/sos-ewant/", linkTxt:"網站是公開的，點此逛逛"},
-
- {id:"ewant", cat:["web"], svg:"ewant",
-  title:"🎨 ewant 平台首頁改版", status:"paused", statusTxt:"⏸ 暫停中：設計與實作完成，停在內部審閱，還沒上線",
-  one:"兩個工作天內，為全國性線上課程平台的首頁交出三套完整方案，從資訊架構做到 WordPress 實作。",
-  num:"2 個工作天，3 套完整方案",
-  role:"我的角色：設計決策者。拍板設計原則、親擬 slogan「想學的一切，ewant 打盡」、抓跑版、守住原站 100% 功能。",
-  learn:"做完才發現頁面編輯器的欄寬、背景分頁節流這些細節會讓畫面在不同情況下走樣，14 條踩雷全部記進維運手冊。學到：改版真正的交付物，是讓接手的人不會重踩的紀錄。",
-  tip:"改大型網站首頁，先守住「原站功能 100% 不掉」再談美感；資訊架構用「使用者是誰」分流，比用「機構有哪些計畫」分區更容易被找到。",
-  desc:"主導百萬學習人次平台的首頁改版：淘汰不符品牌調性的方案，確立「品牌藍為主、清晰專業、對成人受眾親切」的原則；把原站七個並列專區重組為「依身分找入口」，讓大學生、社會人士、高中生各自一眼找到自己的路。過程中發現站內可疑外掛，依分際回報技術同事處理，不越權、有留痕。",
-  hi:["slogan 以品牌名諧音「一網打盡」，是我自己想出來的","14 條實戰踩雷紀錄沉澱為維運手冊，廠商、技術端、同事三種受眾三種文件","目前階段：E 版主線完成，停在內部審閱；專案暫停中，還沒上線"],
-  tech:["WordPress/Elementor","資訊架構","品牌設計","AI 協作實作"],
-  annotTitle:"完整版首頁・逐區段設計思維",
-  annotated:[
-   {s:"assets/ewant-s1.png",t:"第一屏：品牌主張＋搜尋先行",n:"slogan「想學的一切，ewant 打盡」開門見山；搜尋框直接放第一屏，因為使用者的目標就是「找課」——用學習者的語言而不是機構視角。右側輪播框保留活動檔期的位置。<span class='hx'>Heuristic：貼近真實世界</span>"},
-   {s:"assets/ewant-s2.png",t:"信任數字帶",n:"520+ 課程、40+ 合作大學、100 萬+ 學習人次——先用三個大數字建立「這是全國級平台」的可信度，再邀請往下逛。<span class='hx'>社會證明</span>"},
-   {s:"assets/ewant-s3.png",t:"課程快報：時效內容前置",n:"即將開課的課程放最前段，卡片統一版型（封面、分類標籤、日期、單一「看課程」按鈕），降低逐卡重新理解的成本。<span class='hx'>Heuristic：一致性與標準</span>"},
-   {s:"assets/ewant-s4.png",t:"依主題探索：給瀏覽型使用者",n:"12 個主題色卡窮盡分類，服務「還不知道要學什麼」的人——選項攤在眼前用認的，不用憑記憶想關鍵字。<span class='hx'>Heuristic：識別優於回憶</span>"},
-   {s:"assets/ewant-s5.png",t:"最新消息＋合作夥伴",n:"公告降級成輕量列表、不佔版面主軸；合作夥伴區回扣上方數字帶的 40+ 校，形成證據閉環。"},
-   {s:"assets/ewant-s6.png",t:"依你的身分，找到起點（本次改版核心）",n:"把原站 7 個並列專區重組為大學生／高中生／社會學習者三個身分入口——使用者不必先懂機構的計畫分類，選「我是誰」就能找到路。這是整次資訊架構重組的主決策。<span class='hx'>IA：依身分分流、降低認知負荷</span>"},
-   {s:"assets/ewant-s7.png",t:"三步驟上手＋收尾 CTA",n:"免費註冊→挑選課程→開始上課，把行動門檻拆成三小步；頁尾大字 EDUCATION YOU WANT 回扣品牌原意，CTA 與第一屏首尾呼應。<span class='hx'>行動召喚：首尾一致</span>"}
-  ]},
-
- {id:"analysis", cat:["doc"], get:"talk", svg:"analysis",
-  title:"📊 報名數據分析報告", status:"live", statusTxt:"✅ 完成・關鍵數字經人工驗算",
-  one:"把幾千列的系統原始檔，整理成主管在會議上可以直接講的決策報告。",
-  num:"約 2,900 人次、近 60 校、30 多門課完整對帳",
-  role:"我的角色：分析口徑的定義者與最後把關的人。退款怎麼互抵、手續費怎麼算，動工前全部列出來確認，關鍵數字親手驗算。",
-  learn:"早期版本差點把金額和人次放在同一張圖跨年比較，被自己抓到：學分費調漲過的年度不能直接換算。學到：數字好不好看是其次，口徑錯一次，整份報告就不能再被相信。",
-  tip:"報告做三件套：資料表只放資料、圖表另外放、方法寫成一頁。數字被問到時，能指出它從哪一格算出來，才算做完。",
-  desc:"報名季結束，主管要的從來不是下載檔。我產出三件套：乾淨資料表（Excel）、互動視覺化報告（HTML）、歷年比較資料庫。計算方法寫成「方法說明」分頁，數字才經得起問；每張圖旁邊附「重點觀察」，報告自己會簡報。格式分工也是學來的細節：Excel 只放資料，圖表全放 HTML，因為報告最怕的不是醜，是壞。",
-  hi:["三份檔案數字完全一致，收入口徑用詞精確、不含糊","用詞倫理：不對合作教師的課程做熱門冷門的排行式呈現","歷年資料庫涵蓋 2020 到 2026，明年比較零重工"],
-  tech:["資料清理與對帳","Excel 資料建模","HTML/JS 圖表","方法論文件化"],
-  shots:[{s:"assets/analysis-kpi.png",c:"報告頭：資料截止時間與每個數字的口徑小字都寫清楚——數字要經得起問（含金額的區塊不在此展示；展示版數字為示意值）"},{s:"assets/analysis-trend.png",c:"歷年報名人次（2020–2026）：只比人次、不混金額——學分費有調漲的年度不可跨年直接換算，口徑紀律的實例（示意值）"},{s:"assets/analysis-class.png",c:"班級規模分佈：各門課依報名人數分級，給成班決策一眼可讀的依據（示意值）"},{s:"assets/analysis-supply.png",c:"課程供需對比：自創「選讀指數」（人次占比 ÷ 門數占比）標紅藍示警，給明年開課規劃一把尺——分析不只是畫圖，是給決策工具（示意值）"}]},
-
- {id:"handover", cat:["doc"], get:"talk", svg:"handover",
-  title:"📚 年度交接系統（一份原稿、三種版本）", status:"live", statusTxt:"✅ 持續維護中",
-  one:"同一份業務知識，自動輸出成三種版本：給 AI 讀的手冊、自動產生的 Word 手冊、填三個日期就展開整年的時程表。",
-  num:"16 章手冊，驗收標準是「新人照著做就能跑完一年」",
-  role:"我的角色：知識架構的設計者。決定「單一資料來源」長什麼樣、三種輸出各給誰用。",
-  learn:"一開始手寫 Word 手冊，寫完沒多久就過期。改成「寫一份原始碼、三種輸出用程式生成」之後，更新變成跑一次腳本。學到：文件落後現況不是人懶，是用錯了生產方式。",
-  tip:"交接文件用「新人照著做能不能跑完一年」來驗收，而不是「有沒有寫到」。每條規則附上什麼時候做、做完有什麼、地雷在哪。",
-  desc:"行政最大的隱形成本是交接：規則存在承辦人腦中，文件永遠落後現況。我把整年度業務寫成「原始碼」：給會用 AI 的人，是 16 章 Claude Skill，新的 AI 會話能直接回答「現在幾月、該做什麼」；給習慣紙本的人，是腳本自動生成的 Word 手冊；給要排時程的人，是填三個錨點日期、整年時程自動展開的 Excel 主檔。內容更新重跑一次，三種輸出同步。",
-  hi:["軟體業的 single source of truth，完全適用於行政","文件不用手排、用生成：交接從「祈禱文件是新的」變成「跑一次腳本」","交接包一鍵打包，附給不熟 AI 的同事的兩分鐘安裝說明","第四種介面是 Notion：六個資料庫鏡像（Skill 目錄、流程卡、待辦與進度…），給習慣 Notion 的接手者看，正本仍在本機"],
-  tech:["Markdown/JSON 原始碼","Python 產檔腳本","Claude Skill","知識架構設計"],
-  shots:[{s:"assets/handover-notion.png",c:"Notion「牛寶工作台」入口（示意版）：六個資料庫鏡像的總覽，頁面裡就寫明「規則正本仍在手冊，Notion 只是鏡像」——單一資料來源的原則貫徹到每個出口"},{s:"assets/handover-skills.png",c:"Skill 目錄（示意版，欄位同真實版、內容為示範）：40+ 本手冊依「工具與技術／本人與業務」分組，每本標註什麼時候用、管哪條業務線、管什麼——接手的人用這張表就能找到所有規則"},{s:"assets/handover-flowcards.png",c:"流程卡（示意版，內容為示範）：一卡一流程的索引——何時做、做完會有什麼、先要有什麼、地雷在哪、對應時程月份；全文在手冊，這裡是給人快速翻的卡片層"},{s:"assets/handover-sop-grade.jpg",c:"對學生端的圖解 SOP：「成績單下載教學」四步驟說明圖——交接不只對同事，對使用者的說明也要圖解到照著走就會（AI 協作製圖）"},{s:"assets/handover-sop-system.jpg",c:"對接手者的系統操作圖解：「已繳款學生統計教學」——後台在哪裡點、每週做一次、統計口徑的提醒都畫進圖裡（畫面為空資料示範）"}]},
-
  {id:"desk", cat:["web"], get:"talk", line:{from:"vba", note:"巨集要會 Excel 才用得動。把同一批工作搬上網站後，新同事拖檔就能做。"}, svg:"desk",
-  title:"交接工作站：給新同事的一站式工作網站", status:"live", statusTxt:"✅ 已上線・內部使用中（要登入，不對外公開）",
+  title:"交接工作站：給新同事的一站式工作網站", status:"live", statusTxt:"已上線・內部使用中",
   one:"把兩個計畫的名單轉檔、進度追蹤和信件範本收進同一個網站，新同事不用再在筆記、試算表和巨集之間跳來跳去。",
   num:"49 種錯檔情境全部擋下，整條流程都用假資料測過",
   stats:[{n:"18",u:"頁",t:"分共用、跨校通識、開課端、SOS 四區"},{n:"13",u:"種",t:"認得出的檔案，丟錯頁會指路"},{n:"10",u:"分鐘",t:"原本四、五小時的工作量（我的估計）"}],
   role:"我的角色：要做什麼、刻意不做什麼由我決定，每一輪都自己看過再回饋，和 AI 結對開發。",
   why:"我剛接工作時連 XLOOKUP 都不會。前承辦人留下的 RPA 我不懂底層邏輯，後來改請 AI 教我寫 VBA，再後來有了能直接幫忙整理資料的 AI 工具，卻卡在學校的資料有個資。所以我換一個做法：AI 只寫程式，我用假資料確認它的思路，再用易用性測試和啟發式評估反覆檢查。AI 從頭到尾沒有碰過原始資料，交接工作站就是這樣做出來的。",
+  rev:{now:"還在改", nodes:[
+    {d:"10/30", key:1, t:"第一版一天建好：名單四步驟、學校庫、窗口庫，當晚再加上報價與收據、信件範本", w:"把散在筆記、試算表和巨集裡的工作收進同一個網站"},
+    {d:"11/03", t:"做減法：名單工作區不留紀錄，上傳後只下載兩個檔，拿掉批次紀錄和學期總覽", w:"我想要工具單純一點"},
+    {d:"11/17", t:"故意把錯的檔丟進每個工具，錯誤提醒統一成三段：哪裡不對、這頁要的檔、怎麼修", w:"轉檔的錯誤提醒非常重要"},
+    {d:"11/25", t:"信件範本拿掉底色框、黃底和表情符號，回到純文字加簡要排版", w:"花俏的美編，新人接手不好維護"},
+    {d:"12/15 到 12/17", key:1, t:"說明文字先收進折疊，再改成標題旁的圓形問號，點開是圖解；也請三個角色一起挑毛病（AI 模擬，不是真人施測）", w:"我看了覺得字太多，沒做到極簡和美感"},
+    {d:"現在", key:1, t:"開課端成績區剛加了批次改字和四捨五入", w:"下一步：在大家共用的資料上，把「復原上一步」實際走一次"}
+  ],
+   saw:["說明收進折疊不等於變少，點開還是一大段字。畫成流程放在標題旁邊，要用的時候點一下就看得懂。",
+        "給新人接手的東西，越樸素越好維護。",
+        "改到第三十幾輪才發現，最難的不是加功能，是讓第一次打開的人不被一堆字嚇跑。"],
+   pits:["原本有本機和共用兩種模式。從本機切到共用的那一刻，本機的資料會被共用的內容換掉，畫面卻沒有提醒。後來只留共用模式，按錯了靠「復原上一步」。",
+         "建站時信件範本沒照我定過的版本寫，把我糾正過的一句又寫了回去：請學校「用印後回傳報價單」。後來給學校的信一律照定版逐句套。"]},
   learn:"一開始只確認「對的檔案轉得對不對」。後來故意把錯的檔案丟進每一個工具，才發現有幾處會安靜地產出錯的結果：丟錯檔還顯示轉換成功，名單少讀了學生卻照樣能下載。學到：使用者經驗課教的啟發式評估真的很重要。讓使用者知道現在的狀態（十大原則的第一條）、預防出錯、做錯了可以復原，這幾點只從行政需求出發很容易漏掉，還好我上過這門課。",
   tip:"轉檔工具上線前，先拿錯的檔案丟一輪。每一種錯都要有看得懂的提醒：哪裡不對、這裡要的是哪種檔、怎麼修。",
   desc:"新同事接手兩個計畫時，每天要在筆記、試算表和一支支巨集之間來回：名單要整理成固定格式，各校進度記在試算表，信件範本散在各處。我把這些收進一個要登入才能用的工作網站。名單工作區用四個步驟帶著做（選學校、拖檔、看檢查報告、下載），另外有學習報表整理、報價與收據追蹤、年度時間線、系統地圖和信件範本庫。學生名單全程只在瀏覽器裡處理，共用的資料只有學校、窗口和進度。",
@@ -1559,11 +1489,247 @@ const PROJECTS = [
          {s:"assets/desk-grades.webp",c:"開課端成績區（12 月新增）：可以選整個資料夾，也可以直接挑檔案。第一區處理分頁與名單，第二區批次改字、四捨五入，原本的檔不會被改（還沒選檔的畫面）"},
          {s:"assets/desk-guide.webp",c:"圖解頁「補學號」：用一個假例子從頭走一遍，先講在做什麼，再給公式，最後照著做（姓名與信箱皆為虛構）"}]},
 
+ {id:"course", cat:["flow"], get:"talk", svg:"course",
+  title:"課程異動申請自動化", status:"live", statusTxt:"營運中・2026 暑期自動產出 37 份收執聯（統計到 7/31）",
+  one:"把紙本申請改成線上表單：送出就入庫，審核通過就自動出件，每件處理時間少了八成。",
+  num:"20 分鐘 → 3–5 分鐘，轉錄錯誤歸零",
+  role:"我的角色：流程再造的設計者。畫出 Before/After 整條流水線、定義驗證規則與隱私邊界，再指揮 AI 實作。",
+  rev:{nodes:[
+    {d:"7/3", t:"三份線上表單上線，取代下載 Word 再 Email 回傳", w:"不用再一份一份轉錄申請書"},
+    {d:"7/4", key:1, t:"退選和退費分流，銀行帳號碼數不對就送不出去；審核狀態改「資料確認無誤」就自動產收執聯", w:"把錯誤擋在送出之前"},
+    {d:"7/20", t:"年度封存：先打包再清空，加三道防呆", w:"表單、試算表和看板每年沿用同一套，新承辦不用碰設定"},
+    {d:"7/22", t:"改成「資料確認無誤」之後才同步到 Notion 看板", w:"看板只放確認過的案件；還在補件的申請不會出現，這個取捨我同意"},
+    {d:"8/11", key:1, t:"停修截止日防呆：不拿掉表單的選項，改成自動標「符合」或「超出時限」", w:"每門課的停修截止日不一樣，從 7/29 到 8/14"},
+    {d:"11/19", key:1, t:"同步到看板失敗會跳提示、留紀錄，選單加「診斷連線」和「補送」", w:"我測一筆以為沒同步，其實早就建好，只是被看板的篩選藏住"}
+  ],
+   saw:["自動化之後，我花時間的地方從轉錄變成看例外：補件、超出時限、同步失敗。"],
+   pits:["課名的連字號有全形、半形好幾種，同一門課會比對不到，比對前要先把符號統一。"]},
+  learn:"最花時間的不是寫程式，是把「什麼情況能退費、什麼情況只能停修」這些原本在承辦人腦中的規則一條一條寫出來。規則寫清楚之後，實作反而是最快的一段。學到：自動化八成的工程是在整理規則。",
+  tip:"紙本流程要自動化，先把每一個「人工轉錄」圈出來。每個轉錄點都是錯誤的來源，也都是可以被表單驗證與自動同步取代的地方。",
+  desc:"學生的換課、停修、退費申請，過去是 Word 下載、Email 回傳、人工逐筆轉錄、手工排版收執聯，每一步都在複製貼上，每一步都可能出錯。重建後：表單條件分流加上帳號格式驗證，把錯誤擋在送出之前；送出瞬間四路同步（確認信、承辦通知、試算表、Notion 看板）；審核狀態改一格，官方收執聯自動生成、自動歸檔。",
+  hi:["格式錯誤 100% 攔截於送出前，補件往返大幅減少","隱私設計：身分證與銀行帳號刻意不同步到協作看板","年末一鍵封存加三道防呆，接手的人完全不用碰程式碼","出錯看得見：同步到協作看板失敗會跳提示並留下紀錄，選單裡有「診斷連線」和「補送」可以自己救"],
+  tech:["Google Apps Script","Notion API","表單驗證設計","事件驅動架構"],
+  shots:[{s:"assets/course-beforeafter.png",c:"Before／After 流程對比：紙本七步驟人工轉錄 vs 填表即入庫、審核即出件"},{s:"assets/course-validation.png",c:"把錯誤擋在源頭：銀行帳號碼數不對就送不出去，補件往返大減"},{s:"assets/course-kanban.png",c:"Notion 協作看板：tech／chrissy 分視圖，各角色只看自己的工作區（測試資料）"},{s:"assets/course-receipt.png",c:"審核狀態改一格，官方版型收執聯自動生成歸檔（測試資料）"},{s:"assets/grades-flow.png",c:"同一條學生異動自動化線的延伸：提前交成績案件的現行自動化流程"}]},
+
+ {id:"nubao", cat:["flow"], get:"ask", svg:"nubao",
+  title:"AI 助理「牛寶」：把 AI 養成懂我工作的夥伴", status:"live", statusTxt:"每天在用・持續進化中（這個網站也是牛寶蓋的）",
+  one:"我給 AI 40 多本工作手冊、長期記憶、自動排程，還有白紙黑字的權限邊界，任何新的 AI 會話都能立刻接手我的工作。",
+  num:"40 多本工作手冊、長期記憶、雲端排程",
+  role:"我的角色：帶 AI 的人。寫它的工作手冊、定它的權限邊界、驗收它的每一次產出——哪些事永遠要回到人身上，由我決定。",
+  rev:{nodes:[
+    {d:"8/30", key:1, t:"桌面的資料夾升級成 AI 分身的家：一份規則檔、一份長期記憶，工作手冊集中成一份母版", w:"任何新的 AI 對話都從同一個地方開始"},
+    {d:"8/30", t:"加安全攔截，危險的指令先擋下來；第一版在真的對話裡沒作用，修好之後實際擋下一次強制覆蓋", w:"規則寫了不等於有在跑，要實際試過"},
+    {d:"9/21", key:1, t:"推送前固定查四件事：推到哪、用哪個帳號和信箱、有沒有金鑰與個資、有沒有大檔", w:"有一次公開的提交，作者欄露出了公用信箱"},
+    {d:"10/24 到 10/26", t:"讓另外兩套 AI 工具也讀得到同一份手冊，並約好交接：誰改了什麼，都寫進當天的紀錄", w:"幾套工具一起動同一批檔案，會看不懂彼此的改動"},
+    {d:"12/09", t:"長期記憶越長越大，330 條逐條查哪些已經寫進手冊，分批搬去封存", w:"每次開場只讀得完前面一段，記憶要保持精簡"},
+    {d:"12/15", key:1, t:"有公開網址的東西不直接刪，升成安全紅線", w:"一個停用的網址被別人註冊走了，我覺得這很嚴重"}
+  ],
+   saw:["我發現自己很愛亂備份，其實只改一點點，所以舊版後來一律收進同一個地方。",
+        "AI 寫的字很喜歡用一堆句號和破折號，太多就很有 AI 味。"],
+   pits:["長對話被壓縮之後，前面交代的規則會被忘掉。所以規則檔最上面放了一段安全紅線摘要，記不清就回來重讀。"]},
+  learn:"曾經讓 AI 自動貼信箱標籤，它會誤判；解法不是要求它更準，而是收回那個權限改成人工。學到：把 AI 養成夥伴，最重要的不是教它做更多，而是寫清楚哪些事永遠要回到人身上。",
+  tip:"把 AI 當團隊成員：給它工作手冊（規則與口吻）、讓它有記憶（踩過的坑）、定它的權限（只建議、只讀）。三件事做到，換模型、換電腦都能接手。",
+  desc:"我最大的差異化不是會用 AI 聊天，而是把「怎麼把 AI 用好」做成一套會自己長大的系統。40 多本技能手冊涵蓋三條業務線的規則、對學生／窗口／內部同事三種擬信口吻、我的視覺風格品味、檔案歸檔規範，甚至「交付前要用哪些專家視角自我檢查」；跨對話記憶讓每一次踩雷都變成防呆紀錄；雲端排程讓例行工作在我睡覺時也照跑。",
+  hi:["實際扛起來的工作：兩套信箱分流（SOS＋跨校通識）每日自動運轉、提前交成績主控台、報名分析報告、履歷雙視角總體檢、這個作品集網站——全部在手冊規範下產出，而不是每次重新教",
+   "權限治理白紙黑字：AI 只建議不代行、對外信件只建草稿、自動化只「讀＋報告」不寫入我手動管理的空間；發現自動貼標籤會誤判時，解法是收回權限改人工，而不是要求 AI 更準",
+   "踩雷必留紀錄：每次出錯寫成「症狀→原因→解法」存進手冊，新的 AI 會話不再重犯同一個坑",
+   "規則會自己長大：同一個錯犯兩次就升級成鐵則，現在有 8 條安全紅線；每週復盤一次，盤點重複犯的錯和該留下來的流程",
+   "外來的手冊先隔離檢查：網路上下載的技能包先放檢疫夾、跑掃描、人工讀過，我點頭才裝",
+   "交付品質制度化：完成前須自行生成該領域專家（主管、HR、美編、UX……）檢閱修正，我看到的第一版就是檢查過的版本",
+   "可攜性：手冊＋記憶一鍵打包成交接包，換電腦、換 AI 模型都能無痛搬家；Notion 上另有六庫鏡像給人看"],
+  tech:["Claude Code","Skill / Memory 架構","雲端排程","AI 治理"],
+  shots:[{s:"assets/handover-skills.png",c:"牛寶的「工作手冊書櫃」：40+ 本 skill 的 Notion 目錄鏡像（示意版）——業務規則、信件口吻、視覺品味、檔案規範全部成冊，這就是任何新 AI 會話能立刻接手的原因"}]},
+
+ {id:"catlendar", cat:["tool"], get:"open", line:{to:"tracker", note:"後來把「追進度」單獨拿出來，做成更精簡的專案追蹤。"}, svg:"catlendar",
+  title:"Catlendar 可憐上班族的貓貓日曆", status:"live", statusTxt:"營運中・v67・GitHub 開源",
+  one:"把任務、追案進度、月曆和記帳放進同一個離線網頁，每天早上一眼就知道今天該做什麼。",
+  num:"六天做了 27 版，現在到 v67",
+  role:"我的角色：唯一使用者兼產品經理。從需求、驗收到改版節奏全程主導，和 AI 結對開發。",
+  rev:{nodes:[
+    {d:"7/23・v1 到 v8", key:1, t:"一天長出骨架：一句話記待辦，自動判斷分類和期限，等回覆的會提醒催", w:"起點只是不想再用便條紙記待辦"},
+    {d:"8/8・v43", t:"資料防災：打開發現資料全空，會跳出警告、一鍵從快照還原", w:"瀏覽器的儲存空間已經被無預警清空好幾次"},
+    {d:"8/24 到 8/25・v47 到 v52", t:"做手機版，拿真機用過之後做減法", w:"手機上要的跟電腦不一樣，東西一多反而難用"},
+    {d:"9/21・v53 到 v55", key:1, t:"拿 60 筆真實待辦實測，才看到 9 月只新增了 1 件任務；首頁不再一條條紅字列逾期，任務改成一行一件", w:"我原本用得很上手，後來越用越迷惘，不清楚它的定位"},
+    {d:"9/22・v61 到 v63", t:"加追案看板，把「球在誰手上」畫出來；匯入 21 校之後改成我只看，跟 AI 講它就更新", w:"我覺得很酷炫，但學習成本偏高"},
+    {d:"10/25 到 10/27・v64 到 v66", key:1, t:"奶油風改版：1,258 處 emoji 換成線條圖示、色票提亮，追案看板分成總覽表和案子頁兩層", w:"我覺得追案看板非常不直觀，整體統一但黯淡"}
+  ],
+   saw:["字一多、排版醜醜的，我就更不想打開。"],
+   pits:["瀏覽器的儲存空間會被無預警清空，前後四次。從此每次大改之前，一定先留一份硬碟備份。",
+         "一打開就被罵，也會讓人不想用：首頁一整排紅字逾期，備份提醒佔掉一整屏。v54 起，擱太久的只留一行灰字。"]},
+  learn:"做到 v53 時體檢才發現：功能越加越多，自己反而越來越少打開。問題不是輸入麻煩，是它想做所有事。後來重新定位成「早上第一眼的駕駛艙」，其他功能退到第二層。學到：工具的敵人不是難用，是沒有非打開不可的理由。",
+  tip:"自己當唯一使用者的工具，用「一次只改一件事、每版真檔實測」的節奏迭代，比一次規劃完整需求快得多，也不會做出沒人用的功能。",
+  desc:"起點只是不想再用便條紙記待辦。我用「一次只加一個小改動、每版真檔實測」的節奏，六天內迭代 27 版、第一週長成 11 個模組的完整系統，至今演進到 v67。一個 HTML 檔、雙擊即開、完全離線，資料只存在自己電腦，還有十二隻奶油風手繪貓狗吉祥物輪班陪工作，會跟著待辦狀態換表情。",
+  hi:["追案看板「球在誰手上」一眼看完，21 所學校的交辦進度都在上面；v66 起分兩層：總覽表一列一案、一欄一條線，點進去才是那一案的細節","v65 奶油風改版：請美編與 UI 設計視角會診，把 1,258 個 emoji 換成線條圖示、按鈕層級收斂、色票提亮，再由模擬使用者跑 heuristic 複檢","v66 之後：十二位夥伴換成細線版頭像、各有六種表情，頁尾加上作者署名與聯絡名片","經歷資料清空事故後，把備份匯出與自動快照升級為一級功能","可以交接：改版歷程、維運手冊、連「給下一個 AI 的說明書」都寫好了"],
+  tech:["HTML/CSS/JS 單檔","localStorage","GAS 雲端同步","AI 結對開發"],
+  link:"https://barefooty.github.io/catlendar-app/", linkTxt:"立即試用 Catlendar", gift:"點開就能用，資料只存在你自己的電腦。",
+  shots:[{s:"assets/catlendar-home.png?v=67.2",c:"首頁儀表板（v67.2）：奶白卡片、截止／輪到我／等別人分區與局部日期色；內容為虛構示範資料"},{s:"assets/catlendar-board.png?v=67.2",c:"追案看板（v67.2）：一列一案、一欄一條線，綠色已完成、霧藍目前步驟；合作案皆為虛構示範"},{s:"assets/catlendar-theme.png?v=67.2",c:"設定頁（v67.2）：十二位奶油風夥伴、只有頭／全身、三種點綴色；少框線與展開跨欄"},{s:"assets/catlendar-mobile.png?v=67.2",c:"手機版（v67.2）：底部導覽，任務名稱與分類／日期分行；虛構示範資料"}]},
+
+ {id:"grades", cat:["flow"], get:"talk", svg:"grades",
+  title:"提前交成績案件主控台", status:"live", statusTxt:"營運中・上線首日接管 15 件真實案件",
+  one:"每件案子牽涉 5 個角色、12 個步驟，期限各不相同。現在期限自動計算、交棒自動通知、要寄的信自動變成草稿。",
+  num:"期限全部由系統追蹤，不再有人工記期限",
+  role:"我的角色：把「全計畫最怕出錯的流程」翻譯成系統規格。案件模型、期限規則、人機分界都是我定義的。",
+  rev:{nodes:[
+    {d:"8/3", key:1, t:"內部通知信改成 HTML", w:"純文字信在 Outlook 會被自動折行，排版亂掉"},
+    {d:"8/3", t:"案件明細自動照「需要成績日期」排序；同事常用的 12 欄排前面，我專用的 16 欄收起來", w:"照同事平常看表的習慣排"},
+    {d:"8/4", key:1, t:"工作交接到誰就自動通知誰；同事改成「學生已確認」，核章表和窗口信草稿就自動產好", w:"我只剩補資料、核章、附檔寄出"},
+    {d:"8/4", t:"寄給學生的信，開頭一律加上學生的姓名", w:"「同學您好」改成「某某同學您好」"},
+    {d:"8/11 到 8/21", key:1, t:"通知信裡的網址改成能點的連結，對外草稿改成 HTML，簽名檔的亂碼修掉", w:"我回報連結打不開、草稿是純文字很醜、簽名檔跑出一堆問號"}
+  ],
+   saw:["串接不同產品的 API，溝通效率可以提升很多。"],
+   pits:["借用另一個專案的程式時，執行的帳號沒有那個專案的權限，整個專案會直接載入失敗，所有自動執行連續三天全部失敗。"]},
+  learn:"上線第一週就依實戰回饋改了 13 次：期限反推要跳過週末與暑休、一位學生修兩門課要拆成兩條案件線，這些都是真案件進來才看到的。學到：流程類系統要用真案子驗收，測試資料永遠太乾淨。",
+  tip:"多角色、多死線的流程，先畫狀態機：每個狀態誰負責、改到下一個狀態會自動發生什麼。狀態定清楚，通知與文件生成就只是接線。",
+  desc:"學生為了畢業、升學、入伍申請提前取得成績，過去靠一張手工表格加記憶力管理。改造後：申請進來自動建檔（一位學生修兩門課就自動拆成兩條案件線），期限引擎從「學生需要成績的日期」反推教師結算死線，自動跳過週末與全校暑休；我改一格狀態，同事就收到帶齊資料的交棒信，連詢問老師的信都已經寫好放在裡面。",
+  hi:["學生回信確認的瞬間：核章文件自動生成、檢送信草稿自動備好","對外信件一律只生成草稿，寄出鍵永遠在人手上","上線一週內依實戰回饋迭代 13 個修補，全程零停機"],
+  tech:["Google Apps Script","工作日演算法","狀態機設計","範本引擎"],
+  shots:[{s:"assets/grades-flow.png",c:"現行自動化流程：申請自動建檔 → 期限反推（跳週末與暑休）→ 狀態驅動交棒 → 核章文件自動生成"},{s:"assets/grades-guide.png",c:"給學校窗口的公版說明圖：無內部分工版本，來信直接套用"}]},
+
+ {id:"vba", cat:["tool"], get:"talk", line:{to:"desk", note:"後來把這批巨集做的事搬上網站，變成交接工作站。"}, svg:"vba",
+  title:"VBA 小工具箱（62 支）", status:"live", statusTxt:"交接完成・單檔離線",
+  one:"原本散在 51 個筆記頁面、一半已經跑不動的巨集，重建成一個檔案裡的 62 支工具，照作業流程一步步帶著做。",
+  num:"51 頁散落的巨集整合成 1 個檔案，順手修掉 11 個會毀資料的問題",
+  role:"我的角色：先把每支巨集「在業務上是做什麼的」弄清楚，再和 AI 一支一支重建成瀏覽器工具，每一支都跟舊巨集的結果逐格對過才算完成。",
+  learn:"重建時找出 11 個會毀資料的地雷：永久刪檔、整欄爆填、同課重複匯入。它們之前沒出事，只是因為用的人都知道要避開。學到：接手老工具，先讀它會「做壞什麼」，再談它會做什麼。",
+  tip:"老巨集別直接修。先用白話寫下每一支在業務上是做什麼的，再決定重建、合併或淘汰；新工具的結果要跟舊巨集的結果逐格對過，才算驗收。",
+  desc:"接手業務時最可怕的資產：50 幾頁散落在筆記軟體裡的 Excel 巨集，沒人敢碰。我把繁瑣的行政流程重新整理，封裝成單檔 HTML 工具箱：免安裝、免帳號、完全離線，個資從頭到尾不離開電腦。工具不是按功能羅列，而是照作業流程編排，選一項業務就一步一步帶著做。",
+  hi:["重建過程修掉 11 個會毀資料的地雷：永久刪檔、整欄爆填、同課重複匯入……","上傳、處理、下載三步驟，永不修改原始檔案","交接手冊由流程定義檔自動生成，工具更新、文件自動跟上"],
+  tech:["HTML/JavaScript","SheetJS/ExcelJS","Python 建置管線","docs-as-code"],
+  shots:[{s:"assets/vba-home.jpg",c:"工具箱首頁：左側照「作業流程」導引，三步驟使用方式開門見山（空資料態實拍）"},{s:"assets/vba-tools.jpg",c:"62 支工具總覽：依功能屬性分組、卡片附白話說明與「原 VBA 已修正」標記"}]},
+
+ {id:"deid", cat:["tool"], get:"ask",
+  title:"個資去識別化工具", status:"live", statusTxt:"完成・離線單機・已包成同事免安裝版",
+  one:"把 Word、PPT、Excel 裡的姓名、學號、電話、信箱、身分證字號遮掉，另存一份副本。不連網，檔案不離開電腦。",
+  num:"5 類個資一次遮；成績表編碼再回填，26,292 格與原檔 0 差異",
+  role:"我的角色：要遮哪些、怎麼遮、畫面怎麼排都是我定的，程式和 AI 一起寫。每加一條規則，先把「不該被遮的例子」寫進測試再改。",
+  rev:{nodes:[
+    {d:"12/08", key:1, t:"第一版：Word 和 PPT 裡的姓名、電話、學號、信箱、身分證，遮成「王O明」這種樣子，另存副本", w:"對外分享或交給 AI 之前，要先在自己電腦上遮好"},
+    {d:"12/08", key:1, t:"請 AI 扮演搗蛋鬼戳了四輪（AI 模擬，不是真人施測），第一輪最嚴重的 6 條都是「以為遮了，其實沒遮」", w:"原則改成：不確定就不勾，但一定列出來"},
+    {d:"12/09", t:"加 Excel，也包成同事解壓縮、點兩下就能用的免安裝版", w:"我想分享給同事用"},
+    {d:"12/09", t:"加「要遮哪些」的整類開關", w:"有些資料我不想遮學生姓名，例如開課資料"},
+    {d:"12/14", key:1, t:"加進階模式：成績表換成代碼再交給 AI，做完再把真實資料填回去", w:"編碼寧可多遮，回填寧可不填"}
+  ],
+   saw:["遮個資的規則只留在這一個工具，別的工具不再各做一套。兩套規則重工，出錯會不好管理。"],
+   pits:["關掉某一類，別類的個資可能還藏在字串裡。信箱常常就是「學號@學校」，關掉信箱等於把學號留下來，產出後的自我檢查用同一套比對，也看不出來。"]},
+  learn:"Excel 的公式格會把上次算好的結果存在檔案裡，只改來源那一格，舊結果裡還留著原本的名字。後來副本一律清掉公式的舊結果，打開時重算。另一個坑是放寬一條規則就多一批誤判，所以改規則前先問：有哪些不該遮的字，也會被這條規則抓到。",
+  tip:"資料要交給別人或 AI 之前，先在自己電腦上遮好再傳。遮完產出的是副本，原檔不動；抓到的每一筆列成清單讓人勾，要不要遮由人決定。",
+  desc:"對外分享檔案，或把資料交給 AI 整理之前，我都先過這個工具。它掃過整份檔案，把抓到的姓名、學號、電話、信箱、身分證字號列成清單，逐筆可以勾選，確認後另存副本，原檔不動。全程在自己電腦上跑，不連網、不串任何服務。後來加了進階模式：把成績表裡每個學生換成一個代碼再交給 AI，對照表留在電腦，AI 做完再把真實資料填回去。",
+  hi:["遮完還看得出是哪一類資料：王小明變王O明、0912-345-678 變 0912-***-678，學號與身分證字號留頭尾",
+      "Word、PPT、Excel 都能遮，檔案屬性裡的作者、上次修改者、註解作者一併清掉",
+      "一次處理好幾個檔，副本集中放進新資料夾，原檔不動",
+      "「要遮哪些」可以整類開關，例如這次不遮姓名，產出按鈕旁會有一行字提醒",
+      "編碼給 AI 再回填：三個檔 14 張表、1,194 人實測，26,292 格填回後與原檔 0 差異",
+      "舊格式的 .xls 報表也能編碼；回填可以一次選好幾個檔，逐檔列出結果",
+      "包成免安裝版，同事解壓縮後點兩下就能用"],
+  tech:["Python","桌面視窗程式（Tk）","PyInstaller 免安裝包","Excel／Word／PPT 檔案處理","自動測試"],
+  tab1:"看動畫",
+  shots:[{s:"assets/deid-scan.webp",c:"掃好了：抓到的每一筆列成清單，寫出遮成什麼、出現在哪裡；點一列，下面顯示它在原文的前後文（測試用的假資料）"},
+         {s:"assets/deid-toggle.webp",c:"這次不遮姓名：整類關掉後清單還在，只是預設不勾，右下角產出按鈕旁有一行提醒（測試用的假資料）"},
+         {s:"assets/deid-done.webp",c:"產出完：副本集中放進原檔旁邊的新資料夾，原檔沒動；圖片裡的個資，工具遮不到，會提醒要自己處理（測試用的假資料）"},
+         {s:"assets/deid-refill.webp",c:"回填：AI 做完的檔加上留在電腦裡的對照表，把代碼換回真實資料，另存一份（測試用的假資料）"}]},
+
+ {id:"tracker", cat:["tool"], get:"ask", line:{from:"catlendar", note:"Catlendar 什麼都想做，自己反而少打開。這一個只留「追專案進度」一件事。"},
+  title:"專案追蹤：只填任務，其他它自己算", status:"live", statusTxt:"個人版 v0.4 可以用・單一網頁檔",
+  one:"任務以前散在各處，誰負責、什麼時候到期都不清楚。現在收進一個點兩下就能用的網頁小工具：只填任務和日期，逾期幾天、階段完成數、專案進度都是算出來的，重複的工作複製一份就能再用。",
+  num:"自動點按測試 193 項，三種螢幕寬度都過",
+  role:"我的角色：要做成什麼樣、哪些先不做由我決定，程式和 AI 一起寫。每一版照同一套流程檢查：先用可用性原則逐條看，再請 AI 扮演專門搗蛋的人亂按一輪，修完回頭再戳一次（AI 模擬，不是真人施測）。",
+  rev:{nodes:[
+    {d:"12/02・v0.1", key:1, t:"把一份三層的 Excel 追蹤表改成單一網頁檔：只填任務，完成數和狀態都用算的", w:"很多人對 Excel 不熟，怕弄壞公式"},
+    {d:"12/02・v0.2", key:1, t:"請 AI 扮演搗蛋鬼亂按（AI 模擬，不是真人施測），找到 20 個洞、3 個致命：匯入會悄悄蓋掉全部，壞資料會讓整頁空白", w:"改成先檢查，讀不懂就停在救援畫面，不蓋掉原本的內容"},
+    {d:"12/02・v0.3", t:"加複製專案、複製階段、調順序、封存，複製時日期清空", w:"我問了才知道前三樣當時還做不到，就四個都加"},
+    {d:"12/02・v0.3.2", t:"空的階段不再跳完成小卡，範例資料上方加「移除範例資料」", w:"我試用時覺得完成小卡一直在很怪，載入範例之後也不知道怎麼退出"},
+    {d:"12/04・v0.4", key:1, t:"加「用 Excel 批量新增」：下載範例檔、填好，先看預覽才加入", w:"想把各校的清單一次放進階段；選上傳 Excel 不選貼上，怕格式跑掉"}
+  ],
+   saw:["AI 搗蛋鬼戳過之後，我自己試用還是找到兩個怪地方。",
+        "重點是維持功能簡潔，不要太複雜，大家才都可以用。"],
+   pits:["讀進來的資料只檢查外層不夠，裡面一個空的節點就能讓整頁空白，重新整理也回不來。後來讀進來的資料都先檢查過才用。"]},
+  learn:"舊版和新版共用同一份瀏覽器儲存區。拿舊檔去開新資料，一存檔就把新版才有的「封存」洗掉，救不回來。後來替資料加上版本號，舊檔讀到新資料會停在救援畫面、不存檔。另一個坑是打日期：每湊成一個合法日期就存一次，想打 12/15 會先被存成 12/01，後來改成離開欄位或按 Enter 才存。",
+  tip:"把試算表改成工具時，先分清楚哪些是人要填的、哪些是算出來的。算出來的，不要讓人改得到。",
+  desc:"原本的追蹤表是專案、階段、任務三層，完成數與狀態靠公式一層層彙總，要懂公式才不會弄壞，而很多人對 Excel 不熟。我把它改成單一個網頁檔：任務打勾就是完成，過了到期日自動變成逾期幾天，人只需要手動標「有風險」和「這項不做了」。打開先看到三個提醒數字（逾期、本週到期、有風險），再看每個專案做到幾成。資料存在使用者自己的瀏覽器裡，可以匯出備份。",
+  hi:["狀態不用人選：打勾是完成，過了到期日是逾期幾天，還沒到期顯示剩幾天，還沒開始就是未開始",
+      "總覽之外有五種清單：我的任務、本週到期、逾期、有風險、還沒排日期",
+      "複製專案或階段時，任務名稱與負責人照搬，日期、打勾和標記清空，可以拿來當範本",
+      "用 Excel 批量新增：下載範例檔、填好、選檔，先看預覽，確定才加入，一次最多 500 筆",
+      "按錯救得回來：可以復原好幾步；資料檔壞掉會停在救援畫面，不會默默蓋掉原本的內容",
+      "請 AI 扮演搗蛋的人戳了三輪：第一輪 11 個洞都補上，第二輪找到 5 個因為補洞才冒出來的新洞，第三輪沒有新洞"],
+  tech:["單檔 HTML／JavaScript","瀏覽器本機儲存","Excel 檔在瀏覽器裡讀","自動測試","可用性評估"],
+  staged:true, tab1:"前後對照", shots:[]},
+
+ {id:"sos-site", cat:["web"], svg:"sossite",
+  title:"SOS 學生指南一站式網站", status:"live", statusTxt:"公開上線中",
+  one:"原本的 Notion 長頁寫了學生還是來信問，重做成手機優先、能幫學生判斷該怎麼做的網站。",
+  num:"7 個主頁、30 題常見問答，上線前 14 條待確認事項全部核清",
+  role:"我的角色：資訊架構與內容全由我規劃，AI 代理負責瀏覽器自動化施工；我把過程沉澱成明年可複用的維運手冊。",
+  learn:"上線前列了 14 條待確認紅字，每一條都是「規則我以為我懂，寫出來才發現有例外」。學到：對外說明寫不出來的地方，通常就是流程本身還沒定清楚的地方。",
+  tip:"學生指南的核心不是把規則列完整，而是幫學生做判斷：先問「你的情況是哪一種」，再給答案。一張決策圖勝過三頁說明。",
+  desc:"學生不是不看指南，是資訊埋在層層折疊的長頁面裡、手機上讀不下去。我重新設計「學生怎麼找到答案」：首頁六張導覽卡一眼分流、自製課程異動決策圖讓學生回答兩個問題就知道能退選還是停修、每一頁的結尾都找得到人。網站和申請自動化系統無縫銜接，端到端零紙本。",
+  hi:["Notion 直接當網頁的四個問題：沒有側欄與上方分類、摺疊小三角太小看不出能展開、可點的連結變淺色反而最不明顯、資訊散在各段；改版後上方先分類，每一項裡都有 FAQ，同學先看問題再看答案","四張自製 HTML 互動決策流程圖，規則不用讀、用「判斷」的","刻意選 Google Sites：零費用、團隊任何人都能維護，不留技術債","「繳費後 1 到 2 天會出現在我的課程」：明確的時間預期，就少一封焦慮的信"],
+  tech:["Google Sites","HTML/CSS 流程圖","資訊架構","AI 瀏覽器自動化"],
+  shots:[{s:"assets/site-before-notion.jpg",c:"Before：原 Notion 指南的手機畫面——深色長頁＋層層折疊，學生讀不下去"},{s:"assets/site-sos-mobile.jpg",c:"After：新網站手機版首頁——公告置頂＋柯基主題導覽卡，響應式直排"},{s:"assets/site-sos-nav.jpg",c:"手機導覽選單：7 頁架構一目了然，依學生旅程排序"}],
+  link:"https://sites.google.com/ewant.org/sos-ewant/", linkTxt:"網站是公開的，點此逛逛"},
+
+ {id:"ewant", cat:["web"], svg:"ewant",
+  title:"ewant 平台首頁改版", status:"paused", statusTxt:"暫停中：設計與實作完成，停在內部審閱，還沒上線",
+  one:"兩個工作天內，為全國性線上課程平台的首頁交出三套完整方案，從資訊架構做到 WordPress 實作。",
+  num:"2 個工作天，3 套完整方案",
+  role:"我的角色：設計決策者。拍板設計原則、親擬 slogan「想學的一切，ewant 打盡」、抓跑版、守住原站 100% 功能。",
+  learn:"做完才發現頁面編輯器的欄寬、背景分頁節流這些細節會讓畫面在不同情況下走樣，14 條踩雷全部記進維運手冊。學到：改版真正的交付物，是讓接手的人不會重踩的紀錄。",
+  tip:"改大型網站首頁，先守住「原站功能 100% 不掉」再談美感；資訊架構用「使用者是誰」分流，比用「機構有哪些計畫」分區更容易被找到。",
+  desc:"主導百萬學習人次平台的首頁改版：淘汰不符品牌調性的方案，確立「品牌藍為主、清晰專業、對成人受眾親切」的原則；把原站七個並列專區重組為「依身分找入口」，讓大學生、社會人士、高中生各自一眼找到自己的路。過程中發現站內可疑外掛，依分際回報技術同事處理，不越權、有留痕。",
+  hi:["slogan 以品牌名諧音「一網打盡」，是我自己想出來的","14 條實戰踩雷紀錄沉澱為維運手冊，廠商、技術端、同事三種受眾三種文件","目前階段：E 版主線完成，停在內部審閱；專案暫停中，還沒上線"],
+  tech:["WordPress/Elementor","資訊架構","品牌設計","AI 協作實作"],
+  annotTitle:"完整版首頁・逐區段設計思維",
+  annotated:[
+   {s:"assets/ewant-s1.png",t:"第一屏：品牌主張＋搜尋先行",n:"slogan「想學的一切，ewant 打盡」開門見山；搜尋框直接放第一屏，因為使用者的目標就是「找課」——用學習者的語言而不是機構視角。右側輪播框保留活動檔期的位置。<span class='hx'>Heuristic：貼近真實世界</span>"},
+   {s:"assets/ewant-s2.png",t:"信任數字帶",n:"520+ 課程、40+ 合作大學、100 萬+ 學習人次——先用三個大數字建立「這是全國級平台」的可信度，再邀請往下逛。<span class='hx'>社會證明</span>"},
+   {s:"assets/ewant-s3.png",t:"課程快報：時效內容前置",n:"即將開課的課程放最前段，卡片統一版型（封面、分類標籤、日期、單一「看課程」按鈕），降低逐卡重新理解的成本。<span class='hx'>Heuristic：一致性與標準</span>"},
+   {s:"assets/ewant-s4.png",t:"依主題探索：給瀏覽型使用者",n:"12 個主題色卡窮盡分類，服務「還不知道要學什麼」的人——選項攤在眼前用認的，不用憑記憶想關鍵字。<span class='hx'>Heuristic：識別優於回憶</span>"},
+   {s:"assets/ewant-s5.png",t:"最新消息＋合作夥伴",n:"公告降級成輕量列表、不佔版面主軸；合作夥伴區回扣上方數字帶的 40+ 校，形成證據閉環。"},
+   {s:"assets/ewant-s6.png",t:"依你的身分，找到起點（本次改版核心）",n:"把原站 7 個並列專區重組為大學生／高中生／社會學習者三個身分入口——使用者不必先懂機構的計畫分類，選「我是誰」就能找到路。這是整次資訊架構重組的主決策。<span class='hx'>IA：依身分分流、降低認知負荷</span>"},
+   {s:"assets/ewant-s7.png",t:"三步驟上手＋收尾 CTA",n:"免費註冊→挑選課程→開始上課，把行動門檻拆成三小步；頁尾大字 EDUCATION YOU WANT 回扣品牌原意，CTA 與第一屏首尾呼應。<span class='hx'>行動召喚：首尾一致</span>"}
+  ]},
+
+ {id:"analysis", cat:["doc"], get:"talk", svg:"analysis",
+  title:"報名數據分析報告", status:"live", statusTxt:"完成・關鍵數字經人工驗算",
+  one:"把幾千列的系統原始檔，整理成主管在會議上可以直接講的決策報告。",
+  num:"約 2,900 人次、近 60 校、30 多門課完整對帳",
+  role:"我的角色：分析口徑的定義者與最後把關的人。退款怎麼互抵、手續費怎麼算，動工前全部列出來確認，關鍵數字親手驗算。",
+  learn:"早期版本差點把金額和人次放在同一張圖跨年比較，被自己抓到：學分費調漲過的年度不能直接換算。學到：數字好不好看是其次，口徑錯一次，整份報告就不能再被相信。",
+  tip:"報告做三件套：資料表只放資料、圖表另外放、方法寫成一頁。數字被問到時，能指出它從哪一格算出來，才算做完。",
+  desc:"報名季結束，主管要的從來不是下載檔。我產出三件套：乾淨資料表（Excel）、互動視覺化報告（HTML）、歷年比較資料庫。計算方法寫成「方法說明」分頁，數字才經得起問；每張圖旁邊附「重點觀察」，報告自己會簡報。格式分工也是學來的細節：Excel 只放資料，圖表全放 HTML，因為報告最怕的不是醜，是壞。",
+  hi:["三份檔案數字完全一致，收入口徑用詞精確、不含糊","用詞倫理：不對合作教師的課程做熱門冷門的排行式呈現","歷年資料庫涵蓋 2020 到 2026，明年比較零重工"],
+  tech:["資料清理與對帳","Excel 資料建模","HTML/JS 圖表","方法論文件化"],
+  shots:[{s:"assets/analysis-kpi.png",c:"報告頭：資料截止時間與每個數字的口徑小字都寫清楚——數字要經得起問（含金額的區塊不在此展示；展示版數字為示意值）"},{s:"assets/analysis-trend.png",c:"歷年報名人次（2020–2026）：只比人次、不混金額——學分費有調漲的年度不可跨年直接換算，口徑紀律的實例（示意值）"},{s:"assets/analysis-class.png",c:"班級規模分佈：各門課依報名人數分級，給成班決策一眼可讀的依據（示意值）"},{s:"assets/analysis-supply.png",c:"課程供需對比：自創「選讀指數」（人次占比 ÷ 門數占比）標紅藍示警，給明年開課規劃一把尺——分析不只是畫圖，是給決策工具（示意值）"}]},
+
+ {id:"handover", cat:["doc"], get:"talk", svg:"handover",
+  title:"年度交接系統（一份原稿、三種版本）", status:"live", statusTxt:"持續維護中",
+  one:"同一份業務知識，自動輸出成三種版本：給 AI 讀的手冊、自動產生的 Word 手冊、填三個日期就展開整年的時程表。",
+  num:"16 章手冊，驗收標準是「新人照著做就能跑完一年」",
+  role:"我的角色：知識架構的設計者。決定「單一資料來源」長什麼樣、三種輸出各給誰用。",
+  learn:"一開始手寫 Word 手冊，寫完沒多久就過期。改成「寫一份原始碼、三種輸出用程式生成」之後，更新變成跑一次腳本。學到：文件落後現況不是人懶，是用錯了生產方式。",
+  tip:"交接文件用「新人照著做能不能跑完一年」來驗收，而不是「有沒有寫到」。每條規則附上什麼時候做、做完有什麼、地雷在哪。",
+  desc:"行政最大的隱形成本是交接：規則存在承辦人腦中，文件永遠落後現況。我把整年度業務寫成「原始碼」：給會用 AI 的人，是 16 章 Claude Skill，新的 AI 會話能直接回答「現在幾月、該做什麼」；給習慣紙本的人，是腳本自動生成的 Word 手冊；給要排時程的人，是填三個錨點日期、整年時程自動展開的 Excel 主檔。內容更新重跑一次，三種輸出同步。",
+  hi:["軟體業的 single source of truth，完全適用於行政","文件不用手排、用生成：交接從「祈禱文件是新的」變成「跑一次腳本」","交接包一鍵打包，附給不熟 AI 的同事的兩分鐘安裝說明","第四種介面是 Notion：六個資料庫鏡像（Skill 目錄、流程卡、待辦與進度…），給習慣 Notion 的接手者看，正本仍在本機"],
+  tech:["Markdown/JSON 原始碼","Python 產檔腳本","Claude Skill","知識架構設計"],
+  shots:[{s:"assets/handover-notion.png",c:"Notion「牛寶工作台」入口（示意版）：六個資料庫鏡像的總覽，頁面裡就寫明「規則正本仍在手冊，Notion 只是鏡像」——單一資料來源的原則貫徹到每個出口"},{s:"assets/handover-skills.png",c:"Skill 目錄（示意版，欄位同真實版、內容為示範）：40+ 本手冊依「工具與技術／本人與業務」分組，每本標註什麼時候用、管哪條業務線、管什麼——接手的人用這張表就能找到所有規則"},{s:"assets/handover-flowcards.png",c:"流程卡（示意版，內容為示範）：一卡一流程的索引——何時做、做完會有什麼、先要有什麼、地雷在哪、對應時程月份；全文在手冊，這裡是給人快速翻的卡片層"},{s:"assets/handover-sop-grade.jpg",c:"對學生端的圖解 SOP：「成績單下載教學」四步驟說明圖——交接不只對同事，對使用者的說明也要圖解到照著走就會（AI 協作製圖）"},{s:"assets/handover-sop-system.jpg",c:"對接手者的系統操作圖解：「已繳款學生統計教學」——後台在哪裡點、每週做一次、統計口徑的提醒都畫進圖裡（畫面為空資料示範）"}]},
+
  {id:"werewolf", cat:["web"], get:"ask",
-  title:"狼人殺紀錄網站：幫朋友團記每一局", status:"live", statusTxt:"✅ 已上線・朋友團自己用（要密碼，不對外公開）",
+  title:"狼人殺紀錄網站：幫朋友團記每一局", status:"live", statusTxt:"已上線・朋友團自己用",
   one:"朋友團每次聚會打狼人殺，要記誰出席、誰拿什麼身分、每一輪怎麼投票。我把它做成三步記完一局的網站，勝率和投狼率自動算。",
   num:"記一局三步；勝率、投狼率自動算；站內說明 10 章 58 條",
   role:"我的角色：幫朋友做的私人專案。規則是朋友定的，我負責把規則問清楚，和 AI 一起做成網站；上線後請 AI 模擬資深玩家、設計師、專門搗蛋的人各走一輪，回報的 38 條全部修掉（模擬，不是真人施測）。",
+  rev:{nodes:[
+    {d:"12/04 上午", t:"先用試算表做雛形，下午改成有站台密碼和資料庫的網站", w:"我本來就是團員，手上的帳號和做過的程式都能沿用"},
+    {d:"12/04", key:1, t:"朋友邊玩邊回饋，一天改好幾輪：出席改成打字找人，警徽票分成投對、投錯、不算", w:"人一多，用點的找不到人"},
+    {d:"12/04 晚上", key:1, t:"有人誤刪了一整天，加上「刪除這局」，整天刪除寫明後果，再加復原和還原點", w:"按錯了要救得回來"},
+    {d:"12/04 深夜", key:1, t:"加「遊戲開始」鎖局：這一局還沒結束，其他裝置看不到身分", w:"我怕其他管理員作弊"},
+    {d:"12/05", t:"版型的每個角色標「必」或「擇」，上帝不佔座位", w:"我們打 12 人局，畫面卻出現 13 個人"},
+    {d:"12/13", t:"記票頁收成一行摘要加一顆主按鈕，介面重新整理行距和縮排", w:"我覺得介面有點亂，紀錄也要照我畫的圖"}
+  ],
+   saw:["每一局都不一樣。自己做工具，除了做得全面，還要讓大家都能用，功能盡量能套到每一局。",
+        "不同的人，需要看到不同的視角。"],
+   pits:["身分只在畫面上藏起來不夠。沒有權限的裝置，伺服器一開始就不能把身分傳過去。",
+         "規則是邊玩邊補的：警長算 1.5 票、放逐平票要再投一次，都是 12/06 才補上。"]},
   learn:"有人想刪一局，結果連當天的出席名單一起不見。程式照寫的做，問題出在那顆鈕叫「刪除這天的紀錄」，旁邊沒寫會連名單一起刪，真正只刪一局的鈕在另一頁。後來加了「復原上一步」（最多 30 步）和伺服器端的還原點（最多 60 份）。學到：會刪東西的按鈕，名字和位置比確認視窗重要。",
   tip:"多人共用的資料，先想「按錯了怎麼救回來」再想功能。復原留給當下發現的人，還原點留給隔天才發現的人。",
   desc:"朋友原本有一張紀錄表，網站裡的身分紀錄表就照那張表排。月曆上有開團的日子標出人數與局數，點進去是當天的出席與各局清單。記一局分三步：入座與身分、每輪投票、結果，下一局會自動帶上一局的座位。名冊上的場數、勝率、投狼率（好人投票投中狼人的比例）、警徽投對率（選警長時把票投給好人的比例）、最佳玩家次數都是自動算的。每一團的規則不同，所以版型與角色說明都能自己改。",
@@ -1582,7 +1748,7 @@ const PROJECTS = [
          {s:"assets/werewolf-mobile.webp",c:"手機版月曆：聚會現場用手機記，下方是固定的導覽列（示範資料）"}]},
 
  {id:"marketing", cat:["make"], svg:"mkt",
-  title:"🎀 行銷 × 內容作品系列", status:"live", statusTxt:"✅ 已上線：四大系列 13 件作品，持續擴充中",
+  title:"行銷 × 內容作品系列", status:"live", statusTxt:"已上線：四大系列 13 件作品，持續擴充中",
   one:"年度主視覺、四格漫畫說故事、搭節慶與倒數的檔期、集點抽籤的互動企劃，共四個系列，有專屬頁面。",
   num:"4 個系列、13 件作品",
   role:"我的角色：從視覺、文案到企劃全系列親手產出（Canva、Adobe Illustrator、AI 生圖；GDSC 海報用 Illustrator 畫）。",
@@ -1591,14 +1757,22 @@ const PROJECTS = [
   desc:"我喜歡用創意講行政：用四格漫畫說故事、搭節慶做檔期、大活動配小活動（集點卡、運勢抽籤週邊）把學生拉進來，而不是只發一張公告圖；同時守住一套視覺語言，讓整季看起來是同一個人做的。行銷與內容作品有自己的專屬子頁：手繪溫暖拼貼風的年度主視覺與時程圖、創意敘事企劃（四格漫畫、LINE 多頁訊息、IG 加開檔期）、把行政 SOP 圖解化的開課指引系列，以及 GDSC 社群經營案（粉專成長 124%、集點企劃、運勢抽籤週邊）——四大系列 13 件已上架，每件附設計思維說明。HTML 信件模板集與更多檔期整理中。",
   hi:["創意是主菜：故事型四格、節慶與倒數檔期，讓學生主動靠過來","把遊戲化融入宣傳：集點卡要答題和尋寶才能蓋章、抽籤要先打卡，獎品是我設計的週邊（鑰匙圈、籤卡）","一套視覺語言跑完整個招生檔期：預告→報名→倒數→開課","資訊五層架構＋吉祥物雙角色敘事，資訊多也有秩序","各平台用原生比例：IG 4:5、LINE 1.11:1，不硬裁","所有展出作品皆為實際公開發布過的文宣"],
   tech:["Canva","Adobe Illustrator","AI 生圖","創意敘事","遊戲化宣傳","社群經營"],
-  link:"marketing.html", linkTxt:"🎀 進入行銷作品專區", shots:[]},
+  link:"marketing.html", linkTxt:"進入行銷作品專區", shots:[]},
 
  {id:"screening", cat:["make"], get:"ask",
-  title:"米花放映室：一句旁白配一個畫面的說明短片", status:"live", statusTxt:"✅ 兩支成品・做給競賽決賽的簡報用",
+  title:"米花放映室：一句旁白配一個畫面的說明短片", status:"live", statusTxt:"兩支成品・做給競賽決賽的簡報用",
   one:"替信箱小幫手做的兩支說明短片：一支講一封信從信箱到承辦人手上會經過哪些關卡，一支示範別人要怎麼開始安裝。旁白和角色圖是我的，畫面由程式一格一格產出來。",
   num:"2 支短片，共 3 分 55 秒",
   why:"信箱小幫手進了競賽決賽。簡報第 2 頁要讓評審先看懂一封信會經過哪些關卡，第 12 頁要示範別人怎麼開始安裝，這兩段做成短片放進簡報。",
   role:"我的角色：主題、旁白、角色與道具的圖、每一版過不過都由我決定，聲音也是我的。AI 負責把旁白拆成鏡頭表、寫出會動的畫面、逐格輸出成影片，還有每一輪的檢查。",
+  rev:{nodes:[
+    {d:"11/25・初版", key:1, t:"一個畫面同時塞了角色、道具、文件框和集點卡", w:"我看了覺得有點醜、非常單調，動畫也不流暢"},
+    {d:"11/25・第二版", key:1, t:"先做幾格方向稿：一個鏡頭一個主角，字放很大，跟著旁白一個一個亮起", w:"參考一支我覺得清楚又舒服的教學影片；看完方向稿，我覺得風格很好"},
+    {d:"11/25・第三版", t:"沒有配音的段落，分身不再動嘴，改成微笑、眨眼、點頭", w:"嘴巴一直動，跟字又對不上，看起來非常怪"},
+    {d:"11/27", t:"配上旁白，剪掉句子之間的空白：試了兩種剪法，我選比較緊湊的那一種", w:"同一場句子之間最多 0.7 秒，換場 1.5 秒"},
+    {d:"11/28", key:1, t:"第二支操作片前半段放慢，句子間隔拉長", w:"字多的段落剪得太緊，我看不清楚"}
+  ],
+   saw:["字多的段落和字少的段落，要用不一樣的節奏。"]},
   learn:"第一版一個畫面同時塞了角色、道具、文件框和集點卡，字又小，看起來醜、單調，動畫也不順，而且是整支做完才看，只好整支重做。後來改成先看幾格方向稿，方向對了才換素材、補聲音。",
   tip:"說明型的短片先把旁白定下來，一句話配一個畫面排成表，再決定要畫什麼。整支做完才看很容易整支重來，先看幾格靜態的方向稿比較省。",
   desc:"做法是一句旁白配一個畫面。我先定旁白，AI 把它拆成鏡頭表，列出需要哪些圖：圓滾滾的角色和道具由我生圖，卡片、信紙和字由程式畫。動畫寫在一個網頁上，瀏覽器打開就能播，確定沒問題才讓程式每秒截 30 張圖接成影片。最後配上旁白，聲音先定，畫面再去配聲音。兩支片介紹的是<a href=\"#work/mail\">信箱小幫手</a>，片中的信件、人名、學校都是虛構資料。",
@@ -1613,7 +1787,7 @@ const PROJECTS = [
   staged:true, tab1:"看影片", shots:[]},
 
  {id:"yahoo-ux", cat:["web"], svg:"yahooux",
-  title:"Yahoo 拍賣 App 使用者研究（課堂專案）", status:"live", statusTxt:"✅ 完成・2023 課堂產學專案",
+  title:"Yahoo 拍賣 App 使用者研究（課堂專案）", status:"live", statusTxt:"完成・2023 課堂產學專案",
   one:"和四位同學一起研究年輕使用者怎麼用拍賣 App，從互動地圖、訪談、問卷、類競品分析、啟發式評估做到易用性測試，最後向產品經理報告。",
   num:"15 場訪談、320 份問卷、9 個類競品、5 人易用性測試",
   stats:[{n:"15",u:"場",t:"使用者訪談"},{n:"320",u:"份",t:"有效問卷"},{n:"6",u:"種",t:"研究方法走完一輪"}],
@@ -1631,13 +1805,12 @@ const PROJECTS = [
 
 
 /* ---------- 整理資料：標題拿掉開頭 emoji（品牌只留手繪與 ✿）、配門牌號碼 ---------- */
-const FEATURED = ["mail", "catlendar", "course", "nubao"];
+const FEATURED = ["mail", "desk", "course", "nubao"];
 const stripEmoji = t => t.replace(/^\p{Extended_Pictographic}️?\s*/u, "");
 PROJECTS.forEach((p, i) => { p.title = stripEmoji(p.title); p.no = "No." + String(i + 1).padStart(2, "0"); });
 const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
-/* 精選卡與咖啡廳下方連結的門牌號碼一律照資料順序填，不寫死在 HTML */
+/* 精選卡的門牌號碼照資料順序填，不寫死在 HTML。咖啡廳下方那排連結用角色名字，順序跟角色一樣（12/18 改） */
 document.querySelectorAll(".feat[data-id] .door").forEach(d => { const p = byId[d.closest(".feat").dataset.id]; if (p) d.textContent = p.no; });
-document.querySelectorAll('.legend a[href^="#work/"] i').forEach(i => { const p = byId[i.parentElement.getAttribute("href").slice(6)]; if (p) i.textContent = p.no; });
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 小鎮護照：看過的作品蓋「已參觀」章（記在這台瀏覽器；被擋就不記，頁面照常） ---------- */
@@ -1669,16 +1842,18 @@ let curFilter = "all";
 const navList = id => { const l = PROJECTS.filter(p => inFilter(p, curFilter)); return l.length > 1 && l.some(p => p.id === id) ? l : PROJECTS; };
 const statusName = { wip: "進行中", paused: "暫停中", soon: "Coming soon" };
 const readMin = p => Math.max(1, Math.round(((p.desc || "").replace(/<[^>]+>/g, "").length + (p.hi || []).join("").length + (p.learn || "").length + (p.tip || "").length) / 220));
-const shortStatus = p => { const m = p.statusTxt.match(/^(\S+)\s*([^・：（]+)/); return m ? `${m[1]} ${m[2].trim()}` : p.statusTxt; };
-const GET_TXT = { open: "可直接用", ask: "未公開・可來信" };
-const getTag = p => GET_TXT[p.get] ? `<span class="get get-${p.get}">${GET_TXT[p.get]}</span>` : "";
+const shortStatus = p => p.statusTxt.split(/[・：（]/)[0].trim();
+/* 線條小圖示（symbol 在 body 最上面的 sprite） */
+const ico = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+/* 牆上標示只留兩種好消息：得獎、送大家的小禮物（公開可下載或試用）。沒公開的不標，改在彈窗裡邀請聯繫 */
+const badges = p => [p.award ? `<span class="bdg-i bdg-award">${ico("medal")}競賽特優</span>` : "", p.get === "open" ? `<span class="bdg-i bdg-gift">${ico("gift")}小禮物</span>` : ""].join("");
 function cardHTML(p) {
   /* 卡片圖＝她生的貓咪咖啡廳封面（assets/cover-<id>.webp，1200×800） */
   const media = p.cover === false ? SVGS[p.svg]   /* 還沒有封面圖的作品先用手繪風示意 SVG */
     : `<img class="cover" src="assets/cover-${p.id}.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">`;
-  return `<div class="media">${media}<span class="door">${p.no}</span>${p.award ? `<img class="award" src="assets/award-ribbon.webp" alt="${p.award}" width="240" height="240" loading="lazy" decoding="async">` : ""}${statusName[p.status] ? `<span class="status">${statusName[p.status]}</span>` : ""}</div>
+  return `<div class="media">${media}<span class="door">${p.no}</span>${badges(p) ? `<span class="bdg">${badges(p)}</span>` : ""}${statusName[p.status] ? `<span class="status">${statusName[p.status]}</span>` : ""}</div>
     <div class="body"><h3><a class="card-link" href="#work/${p.id}">${p.title}</a></h3><p class="txt">${p.one}</p><div class="num">✿ ${p.num}</div>
-    <div class="cmeta"><span>⏱ 約 ${readMin(p)} 分鐘讀完</span><span>${shortStatus(p)}</span>${getTag(p)}</div></div>`;
+    <div class="cmeta"><span>${ico("clock")}約 ${readMin(p)} 分鐘讀完</span><span>${ico(p.status === "paused" ? "pause" : "check")}${shortStatus(p)}</span>${badges(p) ? `<span class="bdg-m">${badges(p)}</span>` : ""}</div></div>`;
 }
 function render(filter) {
   curFilter = filter;
@@ -1697,6 +1872,7 @@ function render(filter) {
     requestAnimationFrame(() => setTimeout(() => el.classList.add("in"), 40 * n));
   });
   document.getElementById("gridStatus").textContent = `顯示 ${n} 件作品`;
+  document.getElementById("wkGift").hidden = filter !== "open";
 }
 /* 篩選鈕：件數由程式算，鈕上直接顯示 */
 document.querySelectorAll("#chips .chip").forEach(c => {
@@ -2644,10 +2820,10 @@ PLAY.werewolf = {
 function playHTML(p, heading = true) { const P = PLAY[p.id]; return P ? `${heading ? "<h4>動手玩</h4>" : ""}<div class="play" data-play="${p.id}">${P.html()}</div>` : ""; }
 const MAIL_ADDR = "happinesswhatever1030@gmail.com";
 const shortTitle = p => p.title.replace(/^[^\p{L}\p{N}]+/u, "").split("：")[0];
-const ASK_TXT = { ask: "這件沒有公開，有興趣歡迎", talk: "工作內部用，不對外提供。想聊做法歡迎" };
+const ASK_TXT = { ask: "有興趣歡迎聯繫我！", talk: "有興趣歡迎聯繫我！" };
 const NICK = { catlendar: "Catlendar", tracker: "專案追蹤", vba: "VBA 小工具箱", desk: "交接工作站" };
 const nick = p => NICK[p.id] || shortTitle(p);
-const askRow = p => ASK_TXT[p.get] ? `<div class="links ask"><span>${ASK_TXT[p.get]}</span><a class="btn btn-line mail-btn" href="mailto:${MAIL_ADDR}?subject=${encodeURIComponent("想了解：" + shortTitle(p))}" data-addr="${MAIL_ADDR}">寫信給我</a></div>` : "";
+const askRow = p => ASK_TXT[p.get] ? `<div class="links ask m-cta"><span>${ico("mail")}${ASK_TXT[p.get]}</span><a class="btn btn-line mail-btn" href="mailto:${MAIL_ADDR}?subject=${encodeURIComponent("想了解：" + shortTitle(p))}" data-addr="${MAIL_ADDR}">寫信給我</a></div>` : "";
 const LINE_IMG = { "catlendar>tracker": ["line-catlendar-tracker", 484, "粿粿從堆滿便利貼、番茄鐘和小豬撲滿的桌曆裡抽出一張進度卡，走向一塊只有四個勾選格的小看板"], "vba>desk": ["line-vba-desk", 453, "豬排從工具箱拿出一塊表格工具牌，跑向粿粿守著的桌上型工作站"] };
 const lineRow = p => {
   const l = p.line, o = l ? PROJECTS.find(x => x.id === (l.from || l.to)) : null;
@@ -2657,7 +2833,27 @@ const lineRow = p => {
   const pic = im ? `<img class="lg-img" src="assets/${im[0]}.webp" alt="${im[2]}" width="1200" height="${im[1]}" loading="lazy" decoding="async">` : "";
   return pic + `<p class="lineage"><span class="lg-k">一路改過來</span>${l.from ? other + "<i>→</i>" + me : me + "<i>→</i>" + other}<span class="lg-n">${l.note}</span></p>`;
 };
-const linkRow = p => (p.link ? `<div class="links"><a class="btn btn-line" href="${p.link}" target="_blank" rel="noopener">${p.linkTxt}</a></div>` : "") + lineRow(p) + askRow(p);
+/* 送大家的小禮物：下載或試用的按鈕包進一張粉色小卡，旁邊一句說明 */
+const giftRow = p => `<div class="links m-cta gift"><span>${ico("gift")}<span><b>送大家的小禮物</b>${p.gift}</span></span><a class="btn btn-main" href="${p.link}" target="_blank" rel="noopener">${p.linkTxt}</a></div>`;
+const linkRow = p => (p.link ? (p.get === "open" && p.gift ? giftRow(p) : `<div class="links"><a class="btn btn-line" href="${p.link}" target="_blank" rel="noopener">${p.linkTxt}</a></div>`) : "") + lineRow(p) + askRow(p);
+const awardNote = p => p.award ? `<p class="award-note">${ico("medal")}<span>${p.award.replace(/特優$/, "<b>特優</b>")}</span></p>` : "";
+/* 改版心得（v20）：rev:{now, nodes:[{d, key, t, w}], saw:[], pits:[]}。加一個節點就在 nodes 加一筆，不用動版面。
+   key:1 的節點預設露出，其他收進「看完整改版紀錄」；pits 接在原本的 learn 後面，合成一塊「我踩過的坑」。
+   {?…?} 包起來的是推測，顯示成藍字加「推測」小標，只給本機審稿，推上公開網站前要確認或刪掉。 */
+const revTxt = t => String(t).replace(/\{\?([\s\S]*?)\?\}/g, '<span class="rev-guess">$1<small>推測</small></span>');
+function revHTML(p) {
+  const r = p.rev; if (!r || !r.nodes || !r.nodes.length) return "";
+  const minor = r.nodes.filter(n => !n.key).length, last = r.nodes.length - 1;
+  const items = r.nodes.map((n, i) => `<li class="rev-item${n.key ? "" : " rev-minor"}${r.now && i === last ? " rev-cur" : ""}"><span class="rev-d">${n.d}</span><p class="rev-t">${revTxt(n.t)}</p>${n.w ? `<p class="rev-w">${revTxt(n.w)}</p>` : ""}</li>`).join("");
+  const more = minor ? `<button type="button" class="rev-more" aria-expanded="false" data-rev-more="看完整改版紀錄（還有 ${minor} 次）">看完整改版紀錄（還有 ${minor} 次）</button>` : "";
+  const saw = (r.saw || []).filter(Boolean), pits = [p.learn, ...(r.pits || [])].filter(Boolean);
+  return `<section class="rev" aria-label="從第一版到現在">
+      <div class="rev-head"><b class="rev-k">${ico("clock")}從第一版到現在</b>${r.now ? `<span class="rev-now">${r.now}</span>` : ""}</div>
+      <ol class="rev-line">${items}</ol>${more}
+      ${saw.length ? `<div class="rev-sub rev-saw"><b>我觀察到的</b>${saw.map(x => `<p>${revTxt(x)}</p>`).join("")}</div>` : ""}
+      ${pits.length ? `<div class="rev-sub rev-pits"><b>我踩過的坑</b><ul>${pits.map(x => `<li>${revTxt(x)}</li>`).join("")}</ul></div>` : ""}
+    </section>`;
+}
 function playInit(scope) { scope.querySelectorAll(".play[data-play]").forEach(el => { const P = PLAY[el.dataset.play]; if (P && !el.dataset.ready) { el.dataset.ready = "1"; P.init(el); } }); }
 
 /* ---------- 作品彈窗：原生 dialog＋可分享網址 #work/xxx（返回鍵＝關掉彈窗，不會離開網站） ---------- */
@@ -2665,7 +2861,7 @@ const dlg = document.getElementById("workDlg"), modal = document.getElementById(
 let lastFocus = null, pushed = false, curId = null;
 function modalHTML(p) {
   const list = navList(p.id), i = list.indexOf(p), prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
-  const head = `<span class="m-status">${p.statusTxt}</span>
+  const head = `${awardNote(p)}<span class="m-status">${p.statusTxt}</span>
     <h3 id="dlgTitle" tabindex="-1">${p.title}</h3>
     ${p.stats ? `<div class="stats">${p.stats.map(s => `<div><b>${s.n}<small>${s.u}</small></b><span>${s.t}</span></div>`).join("")}</div>${p.statsNote ? `<p class="stats-note">${p.statsNote}</p>` : ""}` : ""}`;
   const playPart = playHTML(p, false) + (p.demo === "mask" ? MASK_DEMO : "");
@@ -2677,7 +2873,7 @@ function modalHTML(p) {
     <h4>亮點</h4>
     <ul>${p.hi.map(h => `<li>${h}</li>`).join("")}</ul>
     ${p.details ? `<h4>藏在細節裡的設計</h4><div class="fmap fmap-list">${p.details.map(g => `<div><b>${g.name}</b><ul>${g.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
-    ${p.learn ? `<div class="learn"><b>我踩過的坑</b><p>${p.learn}</p></div>` : ""}
+    ${p.rev ? revHTML(p) : p.learn ? `<div class="learn"><b>我踩過的坑</b><p>${p.learn}</p></div>` : ""}
     ${p.tip ? `<div class="tip"><b>這件事的通用做法</b><p>${p.tip}</p></div>` : ""}
     <h4>技術與方法</h4>
     <div class="tech-tags">${p.tech.map(t => `<span class="pill">${t}</span>`).join("")}</div>
@@ -2722,6 +2918,11 @@ function openModal(p, { push = true } = {}) {
   modal.querySelectorAll(".shots").forEach(box => { const ims = [...box.querySelectorAll("img")], g = ims.map(im => ({ s: im.dataset.full || im.getAttribute("src"), c: im.dataset.cap })); ims.forEach((im, i) => im.addEventListener("click", () => openLight(g[i].s, g[i].c, g, i))); });
   modal.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => navBy(+b.dataset.nav)));
   playInit(modal);
+  modal.querySelectorAll(".rev").forEach(box => box.addEventListener("click", e => {
+    const b = e.target.closest("[data-rev-more]"); if (!b) return;
+    const on = box.classList.toggle("rev-open");
+    b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "收起來" : b.dataset.revMore;
+  }));
   modal.querySelectorAll(".stages [data-stage][role=tab], .stage-next [data-go]").forEach(b => b.addEventListener("click", () => setStage(b.dataset.stage || b.dataset.go)));
   const demo = modal.querySelector(".mask-demo");
   if (demo) { setMask(demo, 0); demo.addEventListener("click", e => { const b = e.target.closest("[data-mstep]"); if (b) setMask(demo, +b.dataset.mstep); }); }
